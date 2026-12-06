@@ -37,7 +37,7 @@ export default {
     newsletterButton: `Subscribe`,
     emailLabel: `Email`,
     privacy: `Privacy policy`,
-    footerNote: `Part of Retreatech · a project by Saron Paz`,
+    footerNote: `RetreaTech · Building Entities · a project by Saron Paz`,
     formSent: `Thank you. We received your message and will reply by email.`,
     formNotConnected: `The form is not connected yet. Please check back soon.`,
     formError: `Something went wrong. Please try again in a moment.`,

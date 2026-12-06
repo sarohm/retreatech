@@ -262,3 +262,7 @@ html[lang='he'] .fine { font: 400 0.82rem var(--sans); }
 html[lang='he'] .meta, html[lang='he'] .mono { font-family: var(--sans); font-size: 0.88rem; letter-spacing: 0; }
 .sec-idx .num, .cell .num, .stat b { direction: ltr; unicode-bidi: isolate; }
 .facts li { flex: 1 1 auto; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-text b { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; font-family: 'IBM Plex Sans', var(--sans); }
+.brand-text small { font: 400 0.68rem var(--mono); opacity: 0.75; letter-spacing: 0.02em; }
+html[lang='he'] .brand-text small { font: 400 0.75rem var(--sans); letter-spacing: 0; }

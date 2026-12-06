@@ -15,7 +15,7 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
   <section class="hero">
     <div class="wrap">
       <div class="hero-main gridded">
-        <span class="label"><span class="n">●</span>{c.siteName} · {c.siteTagline}</span>
+        <span class="label"><span class="n">●</span>RetreaTech · {c.siteName} · {c.siteTagline}</span>
         <h1>{lines.map((l, i) => <>{i === lines.length - 1 ? <span class="amber">{l}</span> : l}{i < lines.length - 1 && <br />}</>)}</h1>
         <p class="lead">{h.sub}</p>
         <div>{h.comments.map((x) => <div class="comment">{x}</div>)}</div>

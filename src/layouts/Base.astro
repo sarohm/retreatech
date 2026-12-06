@@ -19,7 +19,8 @@ interface Props { lang: Lang; page: string; path?: string; closing?: boolean }
 const { lang, page, path = '', closing = true } = Astro.props;
 const c = t(lang);
 const seo = (c.seo as Record<string, { title: string; description: string }>)[page];
-const title = page === 'home' ? seo.title : `${seo.title} · ${c.siteName}`;
+const brand = 'RetreaTech';
+const title = page === 'home' ? `${seo.title} · ${brand}` : `${seo.title} · ${c.siteName} · ${brand}`;
 const other: Lang = lang === 'en' ? 'he' : 'en';
 const nav = Object.entries(c.ui.nav) as [string, string][];
 const active = (key: string) => (page === key || (key === 'formats' && ['intro', 'series', 'retreat', 'organisations'].includes(page)) ? 'page' : undefined);
@@ -37,6 +38,7 @@ const canonical = new URL(url(lang, path), Astro.site).href;
     <link rel="alternate" hreflang="he" href={new URL(url('he', path), Astro.site).href} />
     <link rel="alternate" hreflang="x-default" href={new URL(url('en', path), Astro.site).href} />
     <meta property="og:title" content={title} />
+    <meta property="og:site_name" content={brand} />
     <meta property="og:description" content={seo.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
@@ -47,7 +49,7 @@ const canonical = new URL(url(lang, path), Astro.site).href;
     <a class="skip" href="#main">{c.ui.skip}</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={url(lang)}><Entity small />{c.siteName}</a>
+        <a class="brand" href={url(lang)}><Entity small /><span class="brand-text"><b>{brand}</b><small>{c.siteName}</small></span></a>
         <nav class="nav" aria-label="Main">
           {nav.map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}><span class="n">{num(key)}</span>{label}</a>)}
         </nav>
