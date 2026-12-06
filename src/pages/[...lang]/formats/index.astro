@@ -1,0 +1,15 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { t, url, langFrom, getStaticPaths as paths } from '../../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+import FormatCards from '../../../components/FormatCards.astro';
+---
+<Base lang={lang} page="formats" path="formats">
+  <header class="page-head wrap">
+    <h1>{c.formats.title}</h1>
+    <p class="lead">{c.formats.intro}</p>
+  </header>
+  <section class="wrap" style="padding-bottom:4rem"><FormatCards lang={lang} /></section>
+</Base>

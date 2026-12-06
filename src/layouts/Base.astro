@@ -1,0 +1,119 @@
+---
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans-hebrew/400.css';
+import '@fontsource/ibm-plex-sans-hebrew/500.css';
+import '@fontsource/ibm-plex-sans-hebrew/600.css';
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '../styles/global.css';
+import Entity from '../components/Entity.astro';
+import site from '../data/site.json';
+import { t, url, asset, type Lang } from '../lib/i18n';
+
+interface Props { lang: Lang; page: string; path?: string; closing?: boolean }
+const { lang, page, path = '', closing = true } = Astro.props;
+const c = t(lang);
+const seo = (c.seo as Record<string, { title: string; description: string }>)[page];
+const title = page === 'home' ? seo.title : `${seo.title} · ${c.siteName}`;
+const other: Lang = lang === 'en' ? 'he' : 'en';
+const nav = Object.entries(c.ui.nav) as [string, string][];
+const active = (key: string) => (page === key || (key === 'formats' && ['intro', 'series', 'retreat', 'organisations'].includes(page)) ? 'page' : undefined);
+const canonical = new URL(url(lang, path), Astro.site).href;
+---
+<!doctype html>
+<html lang={lang} dir={c.dir}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={seo.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL(url('en', path), Astro.site).href} />
+    <link rel="alternate" hreflang="he" href={new URL(url('he', path), Astro.site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL(url('en', path), Astro.site).href} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_GB'} />
+    <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{c.ui.skip}</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={url(lang)}><Entity small />{c.siteName}</a>
+        <nav class="nav" aria-label="Main">
+          {nav.map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}>{label}</a>)}
+        </nav>
+        <a class="lang-switch" href={url(other, path)} hreflang={other} lang={other} title={c.ui.switchTitle}>{c.ui.switchLabel}</a>
+        <details class="menu">
+          <summary>{c.ui.menu}</summary>
+          <nav aria-label="Main">
+            {nav.map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}>{label}</a>)}
+          </nav>
+        </details>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    {closing && (
+      <section class="closing section">
+        <div class="wrap">
+          <h2>{c.home.closing}</h2>
+          <a class="btn" href={url(lang, 'contact')}>{c.home.ctaJoin}</a>
+        </div>
+      </section>
+    )}
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="newsletter">
+          <strong>{c.ui.newsletterTitle}</strong>
+          <p class="muted" style="margin:0.25rem 0 0">{c.ui.newsletterText}</p>
+          <form class="js-newsletter" method="post" action={site.newsletterEndpoint || '#'}
+            data-endpoint={site.newsletterEndpoint} data-sent={c.ui.formSent} data-off={c.ui.formNotConnected} data-error={c.ui.formError}>
+            <input type="hidden" name="form" value="newsletter" />
+            <input type="hidden" name="language" value={lang} />
+            <input name="email" type="email" required aria-label={c.ui.emailLabel} placeholder="name@example.com" />
+            <button class="btn" type="submit">{c.ui.newsletterButton}</button>
+            <p class="status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+        <nav aria-label="Footer">
+          {nav.map(([key, label]) => <a href={url(lang, key)}>{label}</a>)}
+          <a href={url(lang, 'privacy')}>{c.ui.privacy}</a>
+        </nav>
+        <div class="fine">
+          <span>{c.ui.footerNote}</span>
+          {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      document.querySelectorAll<HTMLFormElement>('form.js-form, form.js-newsletter').forEach((form) => {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const status = form.querySelector('.status')!;
+          const endpoint = form.dataset.endpoint;
+          if (!endpoint) { status.textContent = form.dataset.off!; return; }
+          try {
+            const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+            if (!res.ok) throw new Error(String(res.status));
+            form.reset();
+            status.textContent = form.dataset.sent!;
+          } catch {
+            status.textContent = form.dataset.error!;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>

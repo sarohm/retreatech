@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+import Table from '../../components/Table.astro';
+const r = c.research;
+---
+<Base lang={lang} page="research" path="research">
+  <header class="page-head wrap">
+    <h1>{r.title}</h1>
+    <p class="lead">{r.intro}</p>
+  </header>
+  <section class="wrap prose" style="padding-bottom:4rem">
+    <h2>{r.expTitle}</h2>
+    <Table head={r.expHead} rows={r.experiments} />
+    <div class="split">
+      <div><h2>{r.toolsTitle}</h2><ul>{r.tools.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2>{r.docTitle}</h2><ul>{r.doc.map((x) => <li>{x}</li>)}</ul>
+        <p>{r.consent}</p>
+        <p class="note">{r.reading}</p>
+      </div>
+    </div>
+  </section>
+</Base>

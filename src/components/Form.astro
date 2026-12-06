@@ -1,0 +1,58 @@
+---
+// Registration or organisations form. Posts to site.json "formEndpoint" (e.g. Formspree).
+// Until an endpoint is set, submitting shows a "not connected yet" note.
+import site from '../data/site.json';
+import { t, type Lang } from '../lib/i18n';
+const { lang, kind = 'registration', format } = Astro.props as { lang: Lang; kind?: 'registration' | 'organisations'; format?: string };
+const c = t(lang);
+const f = c.forms.registration;
+const o = c.forms.organisations;
+const keys = ['intro', 'series', 'retreat'];
+---
+<form class="form js-form" method="post" action={site.formEndpoint || '#'}
+  data-endpoint={site.formEndpoint} data-sent={c.ui.formSent} data-off={c.ui.formNotConnected} data-error={c.ui.formError}>
+  <input type="hidden" name="form" value={kind} />
+  <input type="hidden" name="language" value={lang} />
+  {kind === 'registration' ? (
+    <>
+      <h3>{f.title}</h3>
+      <p class="note">{f.intro}</p>
+      <div class="row">
+        <label>{f.name}<input name="name" required autocomplete="name" /></label>
+        <label>{f.email}<input name="email" type="email" required autocomplete="email" /></label>
+      </div>
+      <div class="row">
+        <label>{f.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
+        <label>{f.format}
+          <select name="format" required>
+            {f.formatOptions.map((opt, i) => <option value={keys[i]} selected={format === keys[i]}>{opt}</option>)}
+          </select>
+        </label>
+      </div>
+      <label>{f.cycle}<input name="cycle" placeholder={f.cyclePlaceholder} /></label>
+      <label>{f.why}<textarea name="message"></textarea></label>
+      <div><button class="btn" type="submit">{f.submit}</button></div>
+    </>
+  ) : (
+    <>
+      <h3>{o.title}</h3>
+      <p class="note">{o.intro}</p>
+      <div class="row">
+        <label>{o.org}<input name="organisation" required autocomplete="organization" /></label>
+        <label>{o.contact}<input name="name" required autocomplete="name" /></label>
+      </div>
+      <div class="row">
+        <label>{o.email}<input name="email" type="email" required autocomplete="email" /></label>
+        <label>{o.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
+      </div>
+      <div class="row">
+        <label>{o.participants}<input name="participants" type="number" min="1" inputmode="numeric" /></label>
+        <label>{o.dates}<input name="dates" /></label>
+      </div>
+      <label>{o.goal}<textarea name="message"></textarea></label>
+      <div><button class="btn" type="submit">{o.submit}</button></div>
+    </>
+  )}
+  <p class="status" role="status" aria-live="polite"></p>
+</form>
+

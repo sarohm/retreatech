@@ -1,0 +1,32 @@
+---
+// Plutchik's wheel of emotions, redrawn: 8 basic emotions, 3 intensity rings.
+const { labels, caption } = Astro.props; // labels: 8 strings, clockwise from top
+const colours = ['#f2c230', '#8fc95c', '#2f9a5f', '#3aa9c4', '#4f74d6', '#8b5fbf', '#d9483b', '#ee8a2f'];
+const cx = 200, cy = 200;
+const rings = [[30, 80, 1], [80, 130, 0.65], [130, 170, 0.35]];
+const step = (Math.PI * 2) / 8;
+function arc(r0: number, r1: number, a0: number, a1: number) {
+  const p = (r: number, a: number) => `${(cx + r * Math.cos(a)).toFixed(1)} ${(cy + r * Math.sin(a)).toFixed(1)}`;
+  return `M${p(r0, a0)} L${p(r1, a0)} A${r1} ${r1} 0 0 1 ${p(r1, a1)} L${p(r0, a1)} A${r0} ${r0} 0 0 0 ${p(r0, a0)}Z`;
+}
+const petals = colours.map((c, i) => {
+  const a0 = -Math.PI / 2 - step / 2 + i * step + 0.03;
+  const a1 = a0 + step - 0.06;
+  const mid = (a0 + a1) / 2;
+  return { c, a0, a1, lx: cx + 192 * Math.cos(mid), ly: cy + 192 * Math.sin(mid), label: labels[i] };
+});
+---
+<figure class="wheel">
+  <svg viewBox="-40 -10 480 420" role="img" aria-label={caption}>
+    {petals.map((p) => rings.map(([r0, r1, o]) => <path d={arc(r0, r1, p.a0, p.a1)} fill={p.c} fill-opacity={o} />))}
+    {petals.map((p) => (
+      <text x={p.lx} y={p.ly} text-anchor="middle" dominant-baseline="middle" font-size="15" font-weight="500" fill="var(--ink)">{p.label}</text>
+    ))}
+  </svg>
+  <figcaption class="note">{caption}</figcaption>
+</figure>
+<style>
+  .wheel { margin: 0; }
+  .wheel svg { width: 100%; max-width: 420px; margin-inline: auto; }
+  .wheel figcaption { text-align: center; margin-top: 0.5rem; }
+</style>

@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+import Table from '../../components/Table.astro';
+const p = c.pricing;
+---
+<Base lang={lang} page="pricing" path="pricing">
+  <header class="page-head wrap"><h1>{p.title}</h1><p class="lead">{p.note}</p></header>
+  <section class="wrap prose" style="padding-bottom:4rem">
+    <Table head={p.head} rows={p.rows.map((r) => r.cells)} />
+    <div class="split">
+      <div><h2>{p.discountsTitle}</h2><ul>{p.discounts.map((x) => <li>{x}</li>)}</ul></div>
+      <div><h2>{p.cancelTitle}</h2><ul>{p.cancel.map((x) => <li>{x}</li>)}</ul></div>
+    </div>
+  </section>
+</Base>

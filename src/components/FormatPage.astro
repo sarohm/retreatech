@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Table from './Table.astro';
+import Form from './Form.astro';
+import { t, url, type Lang } from '../lib/i18n';
+const { lang, key } = Astro.props as { lang: Lang; key: 'intro' | 'series' | 'retreat' | 'organisations' };
+const c = t(lang);
+const f = c.formats.items[key] as any;
+const rows = c.pricing.rows.filter((r) => r.format === key);
+const orgs = key === 'organisations';
+---
+<Base lang={lang} page={key} path={`formats/${key}`}>
+  <header class="page-head wrap">
+    <a class="label" href={url(lang, 'formats')}>{c.ui.nav.formats} /</a>
+    <h1>{f.name}</h1>
+    <p class="lead">{f.subtitle}</p>
+  </header>
+  <section class="wrap prose" style="padding-bottom:3rem">
+    {f.text.map((p: string) => <p class="lead">{p}</p>)}
+    {f.facts.length > 0 && <ul class="facts">{f.facts.map((x: string) => <li>{x}</li>)}</ul>}
+    {f.table && <Table head={f.tableHead} rows={f.table} />}
+    <h2>{c.pricing.title}</h2>
+    <Table head={c.pricing.head} rows={rows.map((r) => r.cells)} />
+    <p class="note">{c.pricing.note} <a href={url(lang, 'pricing')}>{c.ui.readMore}</a></p>
+  </section>
+  <section class="section">
+    <div class="wrap" style="max-width:760px">
+      <Form lang={lang} kind={orgs ? 'organisations' : 'registration'} format={key} />
+    </div>
+  </section>
+</Base>

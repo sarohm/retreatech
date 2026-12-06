@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+import Form from '../../components/Form.astro';
+import site from '../../data/site.json';
+---
+<Base lang={lang} page="contact" path="contact" closing={false}>
+  <header class="page-head wrap">
+    <h1>{c.contact.title}</h1>
+    <p class="lead">{c.contact.intro}</p>
+    {site.email && <p><a href={`mailto:${site.email}`}>{site.email}</a></p>}
+  </header>
+  <section class="wrap grid two" style="padding-bottom:4rem;align-items:start">
+    <Form lang={lang} kind="registration" />
+    <Form lang={lang} kind="organisations" />
+  </section>
+</Base>

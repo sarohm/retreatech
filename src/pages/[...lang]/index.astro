@@ -1,0 +1,56 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+import Entity from '../../components/Entity.astro';
+import StageCards from '../../components/StageCards.astro';
+import FormatCards from '../../components/FormatCards.astro';
+---
+<Base lang={lang} page="home">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <h1>{c.home.headline}</h1>
+        <p class="lead">{c.home.sub}</p>
+        <ul class="words">{c.home.words.map((w, i) => <li class={`s${i + 1}`}><span class="dot"></span>{w}</li>)}</ul>
+        <div class="actions">
+          <a class="btn" href={url(lang, 'contact')}>{c.home.ctaJoin}</a>
+          <a class="btn ghost" href={url(lang, 'formats/organisations')}>{c.home.ctaTeam}</a>
+        </div>
+      </div>
+      <div class="hero-figure"><Entity /></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="label">{c.idea.title}</span>
+        <h2>{c.home.ideaTitle}</h2>
+      </div>
+      <div>
+        <p>{c.home.intro}</p>
+        <p class="muted">{c.idea.sections[0].text}</p>
+        <a href={url(lang, 'idea')}>{c.ui.readMore}</a>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <span class="label">{c.ui.nav.method}</span>
+      <h2>{c.home.stagesTitle}</h2>
+      <p class="muted">{c.method.intro}</p>
+      <div style="margin-top:2rem"><StageCards lang={lang} /></div>
+      <p style="margin-top:1.5rem"><a href={url(lang, 'method')}>{c.ui.readMore}</a></p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <span class="label">{c.ui.nav.formats}</span>
+      <h2>{c.home.formatsTitle}</h2>
+      <p class="muted">{c.formats.intro}</p>
+      <div style="margin-top:2rem"><FormatCards lang={lang} /></div>
+    </div>
+  </section>
+</Base>

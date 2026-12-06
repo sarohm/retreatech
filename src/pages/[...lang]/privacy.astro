@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+---
+<Base lang={lang} page="privacy" path="privacy" closing={false}>
+  <header class="page-head wrap"><h1>{c.privacy.title}</h1></header>
+  <section class="wrap" style="padding-bottom:4rem"><p class="lead">{c.privacy.text}</p></section>
+</Base>

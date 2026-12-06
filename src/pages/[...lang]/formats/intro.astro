@@ -1,0 +1,6 @@
+---
+import FormatPage from '../../../components/FormatPage.astro';
+import { langFrom, getStaticPaths as paths } from '../../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+---
+<FormatPage lang={langFrom(Astro.params.lang)} key="intro" />

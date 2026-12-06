@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/i18n';
+---
+<Base lang="en" page="home" closing={false}>
+  <header class="page-head wrap">
+    <h1>Page not found · העמוד לא נמצא</h1>
+    <p class="actions"><a class="btn" href={url('en')}>Home</a><a class="btn ghost" href={url('he')}>לדף הבית</a></p>
+  </header>
+</Base>

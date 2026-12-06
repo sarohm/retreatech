@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+import site from '../../data/site.json';
+const a = c.about;
+---
+<Base lang={lang} page="about" path="about">
+  <header class="page-head wrap"><h1>{a.title}</h1></header>
+  <section class="wrap prose split" style="padding-bottom:3rem">
+    <div><h2>{a.whoTitle}</h2><ul>{a.who.map((x) => <li>{x}</li>)}</ul><p class="note">{a.whoNote}</p></div>
+    <div><h2>{a.takeTitle}</h2><ul>{a.take.map((x) => <li>{x}</li>)}</ul></div>
+  </section>
+  <section class="section" id="facilitator">
+    <div class="wrap prose">
+      <h2>{a.facTitle}</h2>
+      {a.fac.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+      <p>{a.website}: <a href={site.facilitatorSite}>saronpaz.com</a></p>
+    </div>
+  </section>
+</Base>
