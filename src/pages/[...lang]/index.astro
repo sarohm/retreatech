@@ -25,7 +25,7 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
         </div>
       </div>
       <div class="hero-side">
-        <div class="hero-figure"><Entity /></div>
+        <div class="hero-figure"><Entity lang={lang} /></div>
         <div class="stats">{h.stats.map(([n, l]) => <div class="stat"><b>{n}</b><span>{l}</span></div>)}</div>
       </div>
     </div>
