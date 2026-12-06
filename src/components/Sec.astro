@@ -1,0 +1,10 @@
+---
+// A numbered section: index column (number + name) and body.
+const { num, name, id, head = false } = Astro.props;
+---
+<section class:list={['sec', { 'page-head': head }]} id={id}>
+  <div class="wrap">
+    <div class="sec-idx"><div class="sticky"><span class="num">{num}</span><span class="name">{name}</span></div></div>
+    <div class="sec-body"><slot /></div>
+  </div>
+</section>

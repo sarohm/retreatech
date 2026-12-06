@@ -1,7 +1,9 @@
 ---
+import '@fontsource/ibm-plex-sans/300.css';
 import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/500.css';
 import '@fontsource/ibm-plex-sans/600.css';
+import '@fontsource/ibm-plex-sans-hebrew/300.css';
 import '@fontsource/ibm-plex-sans-hebrew/400.css';
 import '@fontsource/ibm-plex-sans-hebrew/500.css';
 import '@fontsource/ibm-plex-sans-hebrew/600.css';
@@ -11,7 +13,7 @@ import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
 import Entity from '../components/Entity.astro';
 import site from '../data/site.json';
-import { t, url, asset, type Lang } from '../lib/i18n';
+import { t, url, asset, num, type Lang } from '../lib/i18n';
 
 interface Props { lang: Lang; page: string; path?: string; closing?: boolean }
 const { lang, page, path = '', closing = true } = Astro.props;
@@ -47,13 +49,13 @@ const canonical = new URL(url(lang, path), Astro.site).href;
       <div class="wrap">
         <a class="brand" href={url(lang)}><Entity small />{c.siteName}</a>
         <nav class="nav" aria-label="Main">
-          {nav.map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}>{label}</a>)}
+          {nav.map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}><span class="n">{num(key)}</span>{label}</a>)}
         </nav>
         <a class="lang-switch" href={url(other, path)} hreflang={other} lang={other} title={c.ui.switchTitle}>{c.ui.switchLabel}</a>
         <details class="menu">
           <summary>{c.ui.menu}</summary>
           <nav aria-label="Main">
-            {nav.map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}>{label}</a>)}
+            {nav.map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}><span class="n">{num(key)}</span>{label}</a>)}
           </nav>
         </details>
       </div>
@@ -64,8 +66,8 @@ const canonical = new URL(url(lang, path), Astro.site).href;
     </main>
 
     {closing && (
-      <section class="closing section">
-        <div class="wrap">
+      <section class="closing">
+        <div class="wrap gridded">
           <h2>{c.home.closing}</h2>
           <a class="btn" href={url(lang, 'contact')}>{c.home.ctaJoin}</a>
         </div>
@@ -76,7 +78,7 @@ const canonical = new URL(url(lang, path), Astro.site).href;
       <div class="wrap">
         <div class="newsletter">
           <strong>{c.ui.newsletterTitle}</strong>
-          <p class="muted" style="margin:0.25rem 0 0">{c.ui.newsletterText}</p>
+          <p class="comment" style="margin:0.5rem 0 0">{c.ui.newsletterText}</p>
           <form class="js-newsletter" method="post" action={site.newsletterEndpoint || '#'}
             data-endpoint={site.newsletterEndpoint} data-sent={c.ui.formSent} data-off={c.ui.formNotConnected} data-error={c.ui.formError}>
             <input type="hidden" name="form" value="newsletter" />
@@ -87,11 +89,11 @@ const canonical = new URL(url(lang, path), Astro.site).href;
           </form>
         </div>
         <nav aria-label="Footer">
-          {nav.map(([key, label]) => <a href={url(lang, key)}>{label}</a>)}
-          <a href={url(lang, 'privacy')}>{c.ui.privacy}</a>
+          {nav.map(([key, label]) => <a href={url(lang, key)}><span class="n">{num(key)}</span>{label}</a>)}
+          <a href={url(lang, 'privacy')}><span class="n">—</span>{c.ui.privacy}</a>
         </nav>
         <div class="fine">
-          <span>{c.ui.footerNote}</span>
+          <span>{c.ui.footerNote}</span><span>retreatech.com</span>
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
         </div>
       </div>

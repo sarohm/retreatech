@@ -1,31 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
+import Sec from './Sec.astro';
 import Table from './Table.astro';
 import Form from './Form.astro';
-import { t, url, type Lang } from '../lib/i18n';
+import { t, url, num, type Lang } from '../lib/i18n';
 const { lang, key } = Astro.props as { lang: Lang; key: 'intro' | 'series' | 'retreat' | 'organisations' };
 const c = t(lang);
+const keys = ['intro', 'series', 'retreat', 'organisations'];
+const letter = String.fromCharCode(65 + keys.indexOf(key));
 const f = c.formats.items[key] as any;
 const rows = c.pricing.rows.filter((r) => r.format === key);
-const orgs = key === 'organisations';
+const n = `${num('formats')}.${letter}`;
 ---
 <Base lang={lang} page={key} path={`formats/${key}`}>
-  <header class="page-head wrap">
-    <a class="label" href={url(lang, 'formats')}>{c.ui.nav.formats} /</a>
+  <Sec num={n} name={c.ui.nav.formats} head>
+    <a class="label" href={url(lang, 'formats')}><span class="n">{lang === 'he' ? '→' : '←'}</span>{c.ui.nav.formats}</a>
     <h1>{f.name}</h1>
-    <p class="lead">{f.subtitle}</p>
-  </header>
-  <section class="wrap prose" style="padding-bottom:3rem">
+    <p class="comment">{f.subtitle}</p>
     {f.text.map((p: string) => <p class="lead">{p}</p>)}
     {f.facts.length > 0 && <ul class="facts">{f.facts.map((x: string) => <li>{x}</li>)}</ul>}
-    {f.table && <Table head={f.tableHead} rows={f.table} />}
+  </Sec>
+  {f.table && (
+    <Sec num={`${n}.1`} name={f.name}>
+      <Table head={f.tableHead} rows={f.table} />
+    </Sec>
+  )}
+  <Sec num={`${n}.${f.table ? 2 : 1}`} name={c.pricing.title}>
     <h2>{c.pricing.title}</h2>
     <Table head={c.pricing.head} rows={rows.map((r) => r.cells)} />
     <p class="note">{c.pricing.note} <a href={url(lang, 'pricing')}>{c.ui.readMore}</a></p>
-  </section>
-  <section class="section">
-    <div class="wrap" style="max-width:760px">
-      <Form lang={lang} kind={orgs ? 'organisations' : 'registration'} format={key} />
-    </div>
-  </section>
+  </Sec>
+  <Sec num={`${n}.${f.table ? 3 : 2}`} name={key === 'organisations' ? c.forms.organisations.title : c.forms.registration.title}>
+    <div style="max-width:720px"><Form lang={lang} kind={key === 'organisations' ? 'organisations' : 'registration'} format={key} /></div>
+  </Sec>
 </Base>

@@ -1,23 +1,25 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+import Sec from '../../components/Sec.astro';
+import { t, url, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
 const c = t(lang);
 import site from '../../data/site.json';
 const a = c.about;
+const n = num('about');
 ---
 <Base lang={lang} page="about" path="about">
-  <header class="page-head wrap"><h1>{a.title}</h1></header>
-  <section class="wrap prose split" style="padding-bottom:3rem">
-    <div><h2>{a.whoTitle}</h2><ul>{a.who.map((x) => <li>{x}</li>)}</ul><p class="note">{a.whoNote}</p></div>
-    <div><h2>{a.takeTitle}</h2><ul>{a.take.map((x) => <li>{x}</li>)}</ul></div>
-  </section>
-  <section class="section" id="facilitator">
-    <div class="wrap prose">
-      <h2>{a.facTitle}</h2>
-      {a.fac.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
-      <p>{a.website}: <a href={site.facilitatorSite}>saronpaz.com</a></p>
+  <Sec num={n} name={c.ui.nav.about} head><h1>{a.title}</h1></Sec>
+  <Sec num={`${n}.1`} name={a.whoTitle}>
+    <div class="split prose">
+      <div><h2>{a.whoTitle}</h2><ul>{a.who.map((x) => <li>{x}</li>)}</ul><p class="note">{a.whoNote}</p></div>
+      <div><h2>{a.takeTitle}</h2><ul>{a.take.map((x) => <li>{x}</li>)}</ul></div>
     </div>
-  </section>
+  </Sec>
+  <Sec num={`${n}.2`} name={a.facTitle.split(':')[0]} id="facilitator">
+    <h2>{a.facTitle}</h2>
+    {a.fac.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+    <p class="comment">{a.website}: <a href={site.facilitatorSite}>saronpaz.com</a></p>
+  </Sec>
 </Base>

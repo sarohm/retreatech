@@ -90,6 +90,8 @@ export default {
     headline: `Build an entity. Meet it. Create with it.`,
     sub: `Workshops, series and retreats where you build a small artificial entity with your own hands — with a body, a voice, light and movement — and learn about it, and about yourself, through the encounter.`,
     intro: `Everyone talks to AI through a screen. Here it gets a body. Over the workshop each participant or team builds one physical entity, teaches it to express emotion, gives it a character, and finally makes music, drawings or dance with it. Along the way we ask one question: what emerges between a person and a machine when they share space, action and history?`,
+    stats: [[`3`, `stages, one entity`], [`24h`, `in the full series`], [`4`, `ways to take part`]],
+    comments: [`a small AI with a body: voice, light, movement`, `4-hour intro · 8-session series · 3-day retreat`],
     words: [`Expression`, `Character`, `Collaboration`],
     ctaJoin: `Join the next workshop`,
     ctaTeam: `Book a workshop for your team`,

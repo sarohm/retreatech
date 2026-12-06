@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import Sec from '../components/Sec.astro';
 import { url } from '../lib/i18n';
 ---
 <Base lang="en" page="home" closing={false}>
-  <header class="page-head wrap">
-    <h1>Page not found · העמוד לא נמצא</h1>
-    <p class="actions"><a class="btn" href={url('en')}>Home</a><a class="btn ghost" href={url('he')}>לדף הבית</a></p>
-  </header>
+  <Sec num="404" name="—" head>
+    <h1>Page not found · <span lang="he">העמוד לא נמצא</span></h1>
+    <p class="actions"><a class="btn" href={url('en')}>Home</a><a class="btn ghost" href={url('he')} lang="he">לדף הבית</a></p>
+  </Sec>
 </Base>

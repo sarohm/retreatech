@@ -30,3 +30,10 @@ export function url(lang: Lang, path = '') {
 export function asset(path: string) {
   return `${base}/${path.replace(/^\//, '')}`;
 }
+
+/** Section numbers follow the main navigation order. */
+export const navOrder = ['idea', 'method', 'formats', 'research', 'about', 'pricing', 'faq', 'contact'];
+export function num(key: string) {
+  const i = navOrder.indexOf(key);
+  return i < 0 ? '00' : String(i + 1).padStart(2, '0');
+}

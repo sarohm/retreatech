@@ -1,13 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+import Sec from '../../components/Sec.astro';
+import { t, url, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
 const c = t(lang);
 ---
 <Base lang={lang} page="faq" path="faq">
-  <header class="page-head wrap"><h1>{c.faq.title}</h1></header>
-  <section class="wrap faq" style="padding-bottom:4rem;max-width:860px;margin-inline:auto">
-    {c.faq.items.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
-  </section>
+  <Sec num={num('faq')} name={c.ui.nav.faq} head>
+    <h1>{c.faq.title}</h1>
+    <div class="faq">
+      {c.faq.items.map(([q, a], i) => <details><summary><span class="n">{String(i + 1).padStart(2, '0')}</span><span>{q}</span></summary><p>{a}</p></details>)}
+    </div>
+  </Sec>
 </Base>

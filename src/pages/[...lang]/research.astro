@@ -1,26 +1,30 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+import Sec from '../../components/Sec.astro';
+import { t, url, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
 const c = t(lang);
 import Table from '../../components/Table.astro';
 const r = c.research;
+const n = num('research');
 ---
 <Base lang={lang} page="research" path="research">
-  <header class="page-head wrap">
+  <Sec num={n} name={c.ui.nav.research} head>
     <h1>{r.title}</h1>
     <p class="lead">{r.intro}</p>
-  </header>
-  <section class="wrap prose" style="padding-bottom:4rem">
+  </Sec>
+  <Sec num={`${n}.1`} name={r.expTitle}>
     <h2>{r.expTitle}</h2>
     <Table head={r.expHead} rows={r.experiments} />
-    <div class="split">
+  </Sec>
+  <Sec num={`${n}.2`} name={r.toolsTitle}>
+    <div class="split prose">
       <div><h2>{r.toolsTitle}</h2><ul>{r.tools.map((x) => <li>{x}</li>)}</ul></div>
       <div><h2>{r.docTitle}</h2><ul>{r.doc.map((x) => <li>{x}</li>)}</ul>
         <p>{r.consent}</p>
-        <p class="note">{r.reading}</p>
       </div>
     </div>
-  </section>
+    <div class="footnote"><p class="note">{r.reading}</p></div>
+  </Sec>
 </Base>

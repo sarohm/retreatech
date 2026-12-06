@@ -1,56 +1,54 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+import Sec from '../../components/Sec.astro';
+import { t, url, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
 const c = t(lang);
 import Entity from '../../components/Entity.astro';
 import StageCards from '../../components/StageCards.astro';
 import FormatCards from '../../components/FormatCards.astro';
+const h = c.home;
+const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.' : s));
 ---
 <Base lang={lang} page="home">
   <section class="hero">
     <div class="wrap">
-      <div>
-        <h1>{c.home.headline}</h1>
-        <p class="lead">{c.home.sub}</p>
-        <ul class="words">{c.home.words.map((w, i) => <li class={`s${i + 1}`}><span class="dot"></span>{w}</li>)}</ul>
+      <div class="hero-main gridded">
+        <span class="label"><span class="n">●</span>{c.siteName} · {c.siteTagline}</span>
+        <h1>{lines.map((l, i) => <>{i === lines.length - 1 ? <span class="amber">{l}</span> : l}{i < lines.length - 1 && <br />}</>)}</h1>
+        <p class="lead">{h.sub}</p>
+        <div>{h.comments.map((x) => <div class="comment">{x}</div>)}</div>
         <div class="actions">
-          <a class="btn" href={url(lang, 'contact')}>{c.home.ctaJoin}</a>
-          <a class="btn ghost" href={url(lang, 'formats/organisations')}>{c.home.ctaTeam}</a>
+          <a class="btn" href={url(lang, 'contact')}>{h.ctaJoin}</a>
+          <a class="btn ghost" href={url(lang, 'formats/organisations')}>{h.ctaTeam}</a>
         </div>
       </div>
-      <div class="hero-figure"><Entity /></div>
+      <div class="hero-side">
+        <div class="hero-figure"><Entity /></div>
+        <div class="stats">{h.stats.map(([n, l]) => <div class="stat"><b>{n}</b><span>{l}</span></div>)}</div>
+      </div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap split">
+  <Sec num={num('idea')} name={c.ui.nav.idea}>
+    <div class="split">
+      <h2>{h.ideaTitle}</h2>
       <div>
-        <span class="label">{c.idea.title}</span>
-        <h2>{c.home.ideaTitle}</h2>
-      </div>
-      <div>
-        <p>{c.home.intro}</p>
+        <p>{h.intro}</p>
         <p class="muted">{c.idea.sections[0].text}</p>
         <a href={url(lang, 'idea')}>{c.ui.readMore}</a>
       </div>
     </div>
-  </section>
-  <section class="section">
-    <div class="wrap">
-      <span class="label">{c.ui.nav.method}</span>
-      <h2>{c.home.stagesTitle}</h2>
-      <p class="muted">{c.method.intro}</p>
-      <div style="margin-top:2rem"><StageCards lang={lang} /></div>
-      <p style="margin-top:1.5rem"><a href={url(lang, 'method')}>{c.ui.readMore}</a></p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="wrap">
-      <span class="label">{c.ui.nav.formats}</span>
-      <h2>{c.home.formatsTitle}</h2>
-      <p class="muted">{c.formats.intro}</p>
-      <div style="margin-top:2rem"><FormatCards lang={lang} /></div>
-    </div>
-  </section>
+  </Sec>
+  <Sec num={num('method')} name={c.ui.nav.method}>
+    <h2>{h.stagesTitle}</h2>
+    <p class="muted">{c.method.intro}</p>
+    <StageCards lang={lang} />
+    <p style="margin-top:1.5rem"><a href={url(lang, 'method')}>{c.ui.readMore}</a></p>
+  </Sec>
+  <Sec num={num('formats')} name={c.ui.nav.formats}>
+    <h2>{h.formatsTitle}</h2>
+    <p class="muted">{c.formats.intro}</p>
+    <FormatCards lang={lang} />
+  </Sec>
 </Base>

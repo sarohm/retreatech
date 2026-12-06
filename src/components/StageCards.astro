@@ -3,13 +3,13 @@ import { t, type Lang } from '../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
 const c = t(lang);
 ---
-<div class="grid three">
+<div class="cells three">
   {c.method.stages.map((s, i) => (
-    <div class={`card stage-card s${i + 1}`}>
+    <div class="cell">
       <span class="num">0{i + 1}</span>
       <h3>{s.name}</h3>
       <p>{s.question}</p>
-      <p class="meta"><span>{s.exercise}</span></p>
+      <span class="meta"><span>{s.exercise}</span></span>
     </div>
   ))}
 </div>

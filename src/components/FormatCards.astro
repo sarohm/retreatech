@@ -5,13 +5,13 @@ const c = t(lang);
 const items = Object.values(c.formats.items);
 const price = (key: string) => c.pricing.rows.find((r) => r.format === key && r.card)?.card;
 ---
-<div class="grid four">
-  {items.map((it) => (
-    <a class="card" href={url(lang, `formats/${it.key}`)}>
-      <span class="label">{it.subtitle}</span>
+<div class="cells four">
+  {items.map((it, i) => (
+    <a class="cell" href={url(lang, `formats/${it.key}`)}>
+      <span class="label"><span class="n">{String.fromCharCode(65 + i)}</span>{it.subtitle}</span>
       <h3>{it.name}</h3>
       <p>{it.summary}</p>
-      <span class="meta"><span>{price(it.key) && `${c.ui.priceFrom}${lang === 'en' ? ' ' : ''}${price(it.key)}`}</span><span aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></span>
+      <span class="meta"><span>{price(it.key) && `${c.ui.priceFrom}${lang === 'en' ? ' ' : ''}${price(it.key)}`}</span><span class="arrow" aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></span>
     </a>
   ))}
 </div>

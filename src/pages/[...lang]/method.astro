@@ -1,49 +1,45 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+import Sec from '../../components/Sec.astro';
+import { t, url, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
 const c = t(lang);
 import Table from '../../components/Table.astro';
 import Wheel from '../../components/Wheel.astro';
+import StageCards from '../../components/StageCards.astro';
 const m = c.method;
+const n = num('method');
 ---
 <Base lang={lang} page="method" path="method">
-  <header class="page-head wrap">
+  <Sec num={n} name={c.ui.nav.method} head>
     <h1>{m.title}</h1>
     <p class="lead">{m.intro}</p>
-  </header>
-  <section class="wrap prose">
-    <Table head={m.stagesHead} rows={m.stages.map((s, i) => [`${i + 1}. ${s.name}`, s.question, s.channels, s.exercise, s.outcome])} stageRows />
-
-    <div class="stage-block s1" id="expression">
-      <h2>{m.stage1.title}</h2>
-      <div class="split">
-        <div>{m.stage1.p.map((p) => <p>{p}</p>)}</div>
-        <Wheel labels={m.stage1.emotions} caption={m.stage1.wheelCaption} />
-      </div>
-      <Table head={m.stage1.modesHead} rows={m.stage1.modes} />
-      <p>{m.stage1.after}</p>
+    <Table head={m.stagesHead} rows={m.stages.map((s, i) => [`0${i + 1} ${s.name}`, s.question, s.channels, s.exercise, s.outcome])} />
+  </Sec>
+  <Sec num={`${n}.1`} name={m.stages[0].name} id="expression">
+    <h2>{m.stage1.title}</h2>
+    <div class="split">
+      <div>{m.stage1.p.map((p) => <p>{p}</p>)}</div>
+      <Wheel labels={m.stage1.emotions} caption={m.stage1.wheelCaption} />
     </div>
-
-    <div class="stage-block s2" id="character">
-      <h2>{m.stage2.title}</h2>
-      {m.stage2.p.map((p) => <p>{p}</p>)}
-    </div>
-
-    <div class="stage-block s3" id="collaboration">
-      <h2>{m.stage3.title}</h2>
-      <p>{m.stage3.intro}</p>
-      <Table head={m.stage3.tracksHead} rows={m.stage3.tracks} />
-      {m.stage3.p.map((p) => <p>{p}</p>)}
-    </div>
-  </section>
-  <section class="section" id="kit">
-    <div class="wrap prose">
-      <h2>{m.kit.title}</h2>
-      <p class="lead">{m.kit.intro}</p>
-      <Table head={m.kit.head} rows={m.kit.rows} center={[2, 3]} />
-      {m.kit.p.map((p) => <p>{p}</p>)}
-    </div>
-  </section>
+    <Table head={m.stage1.modesHead} rows={m.stage1.modes} />
+    <p>{m.stage1.after}</p>
+  </Sec>
+  <Sec num={`${n}.2`} name={m.stages[1].name} id="character">
+    <h2>{m.stage2.title}</h2>
+    {m.stage2.p.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+  </Sec>
+  <Sec num={`${n}.3`} name={m.stages[2].name} id="collaboration">
+    <h2>{m.stage3.title}</h2>
+    <p class="lead">{m.stage3.intro}</p>
+    <Table head={m.stage3.tracksHead} rows={m.stage3.tracks} />
+    {m.stage3.p.map((p) => <p>{p}</p>)}
+  </Sec>
+  <Sec num={`${n}.4`} name={m.kit.title.split(':')[0]} id="kit">
+    <h2>{m.kit.title}</h2>
+    <p class="lead">{m.kit.intro}</p>
+    <Table head={m.kit.head} rows={m.kit.rows} center={[2, 3]} />
+    <div class="footnote">{m.kit.p.map((p) => <p class="note">{p}</p>)}</div>
+  </Sec>
 </Base>
