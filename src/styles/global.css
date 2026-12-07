@@ -266,3 +266,9 @@ html[lang='he'] .meta, html[lang='he'] .mono { font-family: var(--sans); font-si
 .brand-text b { font-weight: 600; font-size: 1.05rem; letter-spacing: -0.01em; font-family: 'IBM Plex Sans', var(--sans); }
 .brand-text small { font: 400 0.68rem var(--mono); opacity: 0.75; letter-spacing: 0.02em; }
 html[lang='he'] .brand-text small { font: 400 0.75rem var(--sans); letter-spacing: 0; }
+.makers { grid-column: 1 / -1; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2.5rem; padding-block: 1.75rem !important; }
+.makers .label { margin: 0; }
+.maker { display: block; opacity: 0.9; transition: opacity 0.2s ease; }
+.maker:hover { opacity: 1; }
+.maker img { height: 72px; width: auto; }
+.maker-fr img { height: 44px; }

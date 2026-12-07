@@ -38,6 +38,7 @@ export default {
     newsletterButton: `להרשמה`,
     emailLabel: `אימייל`,
     privacy: `מדיניות פרטיות`,
+    byLabel: `פרויקט של`,
     footerNote: `RetreaTech · בניית ישויות · פרויקט של שראון פז`,
     formSent: `תודה. קיבלנו את הפנייה ונחזור אליכם באימייל.`,
     formNotConnected: `הטופס עדיין לא מחובר. נסו שוב בקרוב.`,

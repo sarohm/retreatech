@@ -38,6 +38,7 @@ export default {
     newsletterButton: `Subscribe`,
     emailLabel: `Email`,
     privacy: `Privacy policy`,
+    byLabel: `A project by`,
     footerNote: `RetreaTech · Building Entities · a project by Saron Paz`,
     formSent: `Thank you. We received your message and will reply by email.`,
     formNotConnected: `The form is not connected yet. Please check back soon.`,

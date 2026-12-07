@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import Sec from '../../components/Sec.astro';
-import { t, url, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+import { t, url, num, asset, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
 const c = t(lang);
@@ -18,8 +18,13 @@ const n = num('about');
     </div>
   </Sec>
   <Sec num={`${n}.2`} name={a.facTitle.split(':')[0]} id="facilitator">
-    <h2>{a.facTitle}</h2>
-    {a.fac.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+    <div class="split" style="align-items:center">
+      <div>
+        <h2>{a.facTitle}</h2>
+        {a.fac.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+      </div>
+      <a href={site.facilitatorSite} style="justify-self:center;opacity:0.9"><img src={asset('logos/saronpaz-light.png')} alt="Saron Paz — experience design" width="355" height="297" loading="lazy" style="width:min(300px,70vw);height:auto" /></a>
+    </div>
     <p class="comment">{a.website}: <a href={site.facilitatorSite}>saronpaz.com</a></p>
   </Sec>
 </Base>

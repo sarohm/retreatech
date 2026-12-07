@@ -97,6 +97,11 @@ const canonical = new URL(url(lang, path), Astro.site).href;
           {nav.map(([key, label]) => <a href={url(lang, key)}><span class="n">{num(key)}</span>{label}</a>)}
           <a href={url(lang, 'privacy')}><span class="n">—</span>{c.ui.privacy}</a>
         </nav>
+        <div class="makers">
+          <span class="label">{c.ui.byLabel}</span>
+          <a href="https://saronpaz.com" class="maker"><img src={asset('logos/saronpaz-light.png')} alt="Saron Paz — experience design" width="355" height="297" loading="lazy" /></a>
+          <a href="https://www.youtube.com/@forrealteam169" class="maker maker-fr"><img src={asset('logos/forreal.svg')} alt="ForReal" width="114" height="77" loading="lazy" /></a>
+        </div>
         <div class="fine">
           <span>{c.ui.footerNote}</span><span>retreatech.com</span>
           {site.email && <a href={`mailto:${site.email}`}>{site.email}</a>}
