@@ -131,6 +131,7 @@ const leds = Array.from({ length: 16 }, (_, i) => {
       const { length, up } = moods[Math.floor(Math.random() * moods.length)]();
       wrap!.classList.toggle('up', up);
       wrap!.classList.add('speaking');
+      window.dispatchEvent(new CustomEvent('entity:speak', { detail: { length } }));
       setTimeout(() => wrap!.classList.remove('speaking', 'up'), length * 1000 + 250);
     }
 

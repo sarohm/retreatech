@@ -12,6 +12,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
 import Entity from '../components/Entity.astro';
+import Effects from '../components/Effects.astro';
 import site from '../data/site.json';
 import { t, url, asset, num, type Lang } from '../lib/i18n';
 
@@ -119,5 +120,6 @@ const canonical = new URL(url(lang, path), Astro.site).href;
         });
       });
     </script>
+    {site.effects && <Effects />}
   </body>
 </html>

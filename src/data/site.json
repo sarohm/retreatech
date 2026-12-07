@@ -2,5 +2,6 @@
   "email": "",
   "formEndpoint": "",
   "newsletterEndpoint": "",
-  "facilitatorSite": "https://saronpaz.com"
+  "facilitatorSite": "https://saronpaz.com",
+  "effects": true
 }
