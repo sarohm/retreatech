@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sec from '../../components/Sec.astro';
+import Video from '../../components/Video.astro';
+import { animatronics, toyHacking, toyClips } from '../../data/media';
+import { t, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+const l = c.lab;
+const n = num('lab');
+---
+<Base lang={lang} page="lab" path="lab">
+  <Sec num={n} name={c.ui.nav.lab} head>
+    <h1>{l.title}</h1>
+    <p class="lead">{l.intro}</p>
+  </Sec>
+  <Sec num={`${n}.1`} name={l.animTitle} id="animatronics">
+    <h2>{l.animTitle}</h2>
+    <p class="muted">{l.animIntro}</p>
+    <div class="video-grid">{animatronics.map((v) => <Video video={v} lang={lang} />)}</div>
+    <p class="comment" style="margin-top:2rem"><a href="https://www.youtube.com/playlist?list=PLa6DWpGEZf8szkGw7CD4jbKZqwODvIYBD">{l.more}</a></p>
+  </Sec>
+  <Sec num={`${n}.2`} name={l.toyTitle} id="toy-hacking">
+    <h2>{l.toyTitle}</h2>
+    <p class="muted">{l.toyIntro}</p>
+    <div class="video-grid">{toyHacking.map((v) => <Video video={v} lang={lang} />)}</div>
+    <h3 style="margin-top:3rem">{l.clipsTitle}</h3>
+    <div class="video-grid clips">{toyClips.map((v) => <Video video={v} lang={lang} small />)}</div>
+    <p class="comment" style="margin-top:2rem"><a href="https://www.youtube.com/playlist?list=PLa6DWpGEZf8u9Ap5Ag0B7J7FfOwMpLgPl">{l.more}</a></p>
+  </Sec>
+</Base>

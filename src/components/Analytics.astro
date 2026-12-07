@@ -1,0 +1,46 @@
+---
+// Google Analytics 4 and Microsoft Clarity. Each loads only when its id is set in site.json.
+// Opt-out for the site owner, per browser: visit any page with ?notrack to stop tracking
+// this browser, ?track to turn it back on. Stored in localStorage.
+import site from '../data/site.json';
+const { ga4 = '', clarity = '' } = (site as any).analytics ?? {};
+---
+{(ga4 || clarity) && (
+  <script is:inline define:vars={{ ga4, clarity }}>
+    (function () {
+      var KEY = 'rt_notrack';
+      var q = new URLSearchParams(location.search);
+      function note(msg) {
+        addEventListener('DOMContentLoaded', function () {
+          var d = document.createElement('div');
+          d.textContent = msg;
+          d.style.cssText = 'position:fixed;left:50%;top:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;font:14px sans-serif;z-index:9999;border-radius:3px';
+          document.body.appendChild(d);
+          setTimeout(function () { d.remove(); }, 4000);
+        });
+      }
+      try {
+        if (q.has('notrack')) { localStorage.setItem(KEY, '1'); note('Analytics off for this browser'); }
+        if (q.has('track')) { localStorage.removeItem(KEY); note('Analytics on for this browser'); }
+        if (localStorage.getItem(KEY) === '1') return;
+      } catch (e) {}
+      if (location.hostname !== 'retreatech.com') return; // no tracking on localhost or previews
+      if (ga4) {
+        var s = document.createElement('script');
+        s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4;
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag('js', new Date());
+        gtag('config', ga4);
+      }
+      if (clarity) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', clarity);
+      }
+    })();
+  </script>
+)}

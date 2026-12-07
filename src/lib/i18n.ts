@@ -32,7 +32,7 @@ export function asset(path: string) {
 }
 
 /** Section numbers follow the main navigation order. */
-export const navOrder = ['idea', 'method', 'formats', 'research', 'about', 'pricing', 'faq', 'contact'];
+export const navOrder = ['idea', 'method', 'formats', 'research', 'lab', 'about', 'pricing', 'faq', 'contact'];
 export function num(key: string) {
   const i = navOrder.indexOf(key);
   return i < 0 ? '00' : String(i + 1).padStart(2, '0');

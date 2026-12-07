@@ -3,5 +3,9 @@
   "formEndpoint": "",
   "newsletterEndpoint": "",
   "facilitatorSite": "https://saronpaz.com",
-  "effects": true
+  "effects": true,
+  "analytics": {
+    "ga4": "",
+    "clarity": ""
+  }
 }

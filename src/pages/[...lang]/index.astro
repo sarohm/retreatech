@@ -8,6 +8,8 @@ const c = t(lang);
 import Entity from '../../components/Entity.astro';
 import StageCards from '../../components/StageCards.astro';
 import FormatCards from '../../components/FormatCards.astro';
+import Video from '../../components/Video.astro';
+import { featured } from '../../data/media';
 const h = c.home;
 const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.' : s));
 ---
@@ -50,5 +52,11 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
     <h2>{h.formatsTitle}</h2>
     <p class="muted">{c.formats.intro}</p>
     <FormatCards lang={lang} />
+  </Sec>
+  <Sec num={num('lab')} name={c.ui.nav.lab}>
+    <h2>{c.lab.homeTitle}</h2>
+    <p class="muted">{c.lab.intro}</p>
+    <div class="video-grid">{featured.map((v) => <Video video={v} lang={lang} />)}</div>
+    <p style="margin-top:1.75rem"><a href={url(lang, 'lab')}>{c.lab.seeAll}</a></p>
   </Sec>
 </Base>

@@ -12,6 +12,7 @@ export default {
       method: `The method`,
       formats: `Formats`,
       research: `Research`,
+      lab: `Lab`,
       about: `About`,
       pricing: `Pricing`,
       faq: `FAQ`,
@@ -83,6 +84,7 @@ export default {
     retreat: { title: `The Retreat — The Third Space`, description: `The whole series in three days outside the city, with accommodation, meals and evening sessions.` },
     organisations: { title: `For organisations and institutions`, description: `Tailored workshops for innovation teams, design departments, schools, museums and conferences.` },
     research: { title: `The research layer`, description: `Every workshop is also a lab: experiments, research tools and documentation inside the workshops.` },
+    lab: { title: `From the lab`, description: `Videos from earlier workshops: toy hacking and animatronics, at Bezalel, Sapir, Musrara and SAP.` },
     about: { title: `About`, description: `Who the workshops are for, what you take home, and the facilitator, Saron Paz.` },
     pricing: { title: `Pricing`, description: `Prices for the intro workshop, the series, the retreat and organisations, with discounts and cancellations.` },
     faq: { title: `FAQ`, description: `Coding, soldering, what to bring, keeping your entity, data and consent.` },
@@ -276,6 +278,19 @@ export default {
     ],
     consent: `All documentation is by consent, with the right to stop at any stage. Coordination, initiative or a shared language are not proof of inner experience — and we say so openly.`,
     reading: `Further reading: De Jaegher & Di Paolo (2007), Participatory Sense-Making; Martin Buber and Emmanuel Levinas on the relation itself.`,
+  },
+
+  lab: {
+    title: `From the lab`,
+    intro: `Earlier workshops that led to Building Entities: toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
+    homeTitle: `Earlier workshops`,
+    seeAll: `All videos from the lab`,
+    animTitle: `Animatronics`,
+    animIntro: `Mechanisms, motors and code that move like living creatures.`,
+    toyTitle: `Toy hacking`,
+    toyIntro: `Taking toys apart and rewiring them with new triggers and behaviours.`,
+    clipsTitle: `Short clips`,
+    more: `More videos on YouTube`,
   },
 
   about: {

@@ -13,6 +13,7 @@ import '@fontsource/ibm-plex-mono/600.css';
 import '../styles/global.css';
 import Entity from '../components/Entity.astro';
 import Effects from '../components/Effects.astro';
+import Analytics from '../components/Analytics.astro';
 import site from '../data/site.json';
 import { t, url, asset, num, type Lang } from '../lib/i18n';
 
@@ -44,6 +45,7 @@ const canonical = new URL(url(lang, path), Astro.site).href;
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={lang === 'he' ? 'he_IL' : 'en_GB'} />
+    <Analytics />
     <link rel="icon" href={asset('favicon.svg')} type="image/svg+xml" />
   </head>
   <body>
