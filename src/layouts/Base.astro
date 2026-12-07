@@ -83,7 +83,7 @@ const canonical = new URL(url(lang, path), Astro.site).href;
           <strong>{c.ui.newsletterTitle}</strong>
           <p class="comment" style="margin:0.5rem 0 0">{c.ui.newsletterText}</p>
           <form class="js-newsletter" method="post" action={site.newsletterEndpoint || '#'}
-            data-endpoint={site.newsletterEndpoint} data-sent={c.ui.formSent} data-off={c.ui.formNotConnected} data-error={c.ui.formError}>
+            data-endpoint={site.newsletterEndpoint} data-sent={c.ui.formSent} data-off={c.ui.formNotConnected} data-error={c.ui.formError} data-mailto={site.email} data-mailsent={c.ui.formMailto} data-subject={`RetreaTech — ${c.ui.newsletterTitle}`}>
             <input type="hidden" name="form" value="newsletter" />
             <input type="hidden" name="language" value={lang} />
             <input name="email" type="email" required aria-label={c.ui.emailLabel} placeholder="name@example.com" />
@@ -108,7 +108,21 @@ const canonical = new URL(url(lang, path), Astro.site).href;
           e.preventDefault();
           const status = form.querySelector('.status')!;
           const endpoint = form.dataset.endpoint;
-          if (!endpoint) { status.textContent = form.dataset.off!; return; }
+          if (!endpoint) {
+            const to = form.dataset.mailto;
+            if (!to) { status.textContent = form.dataset.off!; return; }
+            // No form service yet: open the visitor's email app with the message filled in.
+            const lines: string[] = [];
+            form.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>('input:not([type=hidden]), select, textarea').forEach((el) => {
+              const label = el.closest('label')?.childNodes[0]?.textContent?.trim() || el.getAttribute('aria-label') || el.name;
+              const value = el instanceof HTMLSelectElement ? el.options[el.selectedIndex]?.text : el.value;
+              if (value) lines.push(`${label}: ${value}`);
+            });
+            lines.push('', `(${document.documentElement.lang} · ${location.pathname})`);
+            location.href = `mailto:${to}?subject=${encodeURIComponent(form.dataset.subject || '')}&body=${encodeURIComponent(lines.join('\n'))}`;
+            status.textContent = form.dataset.mailsent!;
+            return;
+          }
           try {
             const res = await fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
             if (!res.ok) throw new Error(String(res.status));

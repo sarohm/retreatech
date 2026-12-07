@@ -40,6 +40,7 @@ export default {
     footerNote: `RetreaTech · Building Entities · a project by Saron Paz`,
     formSent: `Thank you. We received your message and will reply by email.`,
     formNotConnected: `The form is not connected yet. Please check back soon.`,
+    formMailto: `Your email app opened with the message ready — just press send.`,
     formError: `Something went wrong. Please try again in a moment.`,
     required: `required`,
   },

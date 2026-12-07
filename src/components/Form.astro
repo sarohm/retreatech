@@ -10,7 +10,7 @@ const o = c.forms.organisations;
 const keys = ['intro', 'series', 'retreat'];
 ---
 <form class="form js-form" method="post" action={site.formEndpoint || '#'}
-  data-endpoint={site.formEndpoint} data-sent={c.ui.formSent} data-off={c.ui.formNotConnected} data-error={c.ui.formError}>
+  data-endpoint={site.formEndpoint} data-sent={c.ui.formSent} data-off={c.ui.formNotConnected} data-error={c.ui.formError} data-mailto={site.email} data-mailsent={c.ui.formMailto} data-subject={`RetreaTech — ${kind === 'registration' ? f.title : o.title}`}>
   <input type="hidden" name="form" value={kind} />
   <input type="hidden" name="language" value={lang} />
   {kind === 'registration' ? (
