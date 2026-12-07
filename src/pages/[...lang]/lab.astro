@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Sec from '../../components/Sec.astro';
 import Video from '../../components/Video.astro';
-import { animatronics, toyHacking, toyClips } from '../../data/media';
+import { groups } from '../../data/media';
 import { t, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
@@ -15,18 +15,18 @@ const n = num('lab');
     <h1>{l.title}</h1>
     <p class="lead">{l.intro}</p>
   </Sec>
-  <Sec num={`${n}.1`} name={l.animTitle} id="animatronics">
-    <h2>{l.animTitle}</h2>
-    <p class="muted">{l.animIntro}</p>
-    <div class="video-grid">{animatronics.map((v) => <Video video={v} lang={lang} />)}</div>
-    <p class="comment" style="margin-top:2rem"><a href="https://www.youtube.com/playlist?list=PLa6DWpGEZf8szkGw7CD4jbKZqwODvIYBD">{l.more}</a></p>
-  </Sec>
-  <Sec num={`${n}.2`} name={l.toyTitle} id="toy-hacking">
-    <h2>{l.toyTitle}</h2>
-    <p class="muted">{l.toyIntro}</p>
-    <div class="video-grid">{toyHacking.map((v) => <Video video={v} lang={lang} />)}</div>
-    <h3 style="margin-top:3rem">{l.clipsTitle}</h3>
-    <div class="video-grid clips">{toyClips.map((v) => <Video video={v} lang={lang} small />)}</div>
-    <p class="comment" style="margin-top:2rem"><a href="https://www.youtube.com/playlist?list=PLa6DWpGEZf8u9Ap5Ag0B7J7FfOwMpLgPl">{l.more}</a></p>
-  </Sec>
+  {groups.map((g, i) => (
+    <Sec num={`${n}.${i + 1}`} name={g.title[lang]} id={g.key}>
+      <h2>{g.title[lang]}</h2>
+      <p class="muted">{g.intro[lang]}</p>
+      <div class="video-grid">{g.films.map((v) => <Video video={v} lang={lang} />)}</div>
+      {g.clips && (
+        <>
+          <h3 style="margin-top:3rem">{g.clipsTitle?.[lang]}</h3>
+          <div class="video-grid clips">{g.clips.map((v) => <Video video={v} lang={lang} small />)}</div>
+        </>
+      )}
+      {g.playlist && <p class="comment" style="margin-top:2rem"><a href={`https://www.youtube.com/playlist?list=${g.playlist}`}>{l.more}</a></p>}
+    </Sec>
+  ))}
 </Base>

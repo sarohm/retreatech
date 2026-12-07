@@ -282,14 +282,9 @@ export default {
 
   lab: {
     title: `From the lab`,
-    intro: `Earlier workshops that led to Building Entities: toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
-    homeTitle: `Earlier workshops`,
+    intro: `Earlier entities and workshops that led to Building Entities: DoppelGanger and Klara by the ForReal team, toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
+    homeTitle: `Earlier entities and workshops`,
     seeAll: `All videos from the lab`,
-    animTitle: `Animatronics`,
-    animIntro: `Mechanisms, motors and code that move like living creatures.`,
-    toyTitle: `Toy hacking`,
-    toyIntro: `Taking toys apart and rewiring them with new triggers and behaviours.`,
-    clipsTitle: `Short clips`,
     more: `More videos on YouTube`,
   },
 
