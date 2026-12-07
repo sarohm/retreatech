@@ -6,6 +6,7 @@ export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
 const c = t(lang);
 import Table from '../../components/Table.astro';
+import { asset } from '../../lib/i18n';
 const r = c.research;
 const n = num('research');
 ---
@@ -18,7 +19,19 @@ const n = num('research');
     <h2>{r.expTitle}</h2>
     <Table head={r.expHead} rows={r.experiments} />
   </Sec>
-  <Sec num={`${n}.2`} name={r.toolsTitle}>
+  <Sec num={`${n}.2`} name={c.oneliner.title}>
+    <div class="split">
+      <div>
+        <h2>{c.oneliner.researchTitle}</h2>
+        <p class="lead">{c.oneliner.researchText}</p>
+        <p><a href={`${url(lang, 'lab')}#oneliner`}>{c.oneliner.researchLink}</a></p>
+      </div>
+      <a href={`${url(lang, 'lab')}#oneliner`} aria-label={c.oneliner.researchLink} style="display:block;background:#f7f6f2;border:1px solid var(--line);aspect-ratio:1;max-width:360px">
+        <img src={asset('lab/oneliner/2026-11-15_1948.jpg')} alt="" loading="lazy" style="width:100%;height:100%;object-fit:contain;padding:6%" />
+      </a>
+    </div>
+  </Sec>
+  <Sec num={`${n}.3`} name={r.toolsTitle}>
     <div class="split prose">
       <div><h2>{r.toolsTitle}</h2><ul>{r.tools.map((x) => <li>{x}</li>)}</ul></div>
       <div><h2>{r.docTitle}</h2><ul>{r.doc.map((x) => <li>{x}</li>)}</ul>

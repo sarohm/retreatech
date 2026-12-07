@@ -1,0 +1,83 @@
+---
+// OneLiner: a turn-taking drawing experiment (person in blue, machine in red).
+// Drawings are "plates"; clicking one plays its time-lapse in place.
+import { sessions } from '../data/oneliner';
+import { t, asset, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const o = t(lang).oneliner;
+const play = lang === 'he' ? 'הפעלת ההילוך המהיר' : 'Play the time-lapse';
+---
+<p class="comment">{o.subtitle}</p>
+<div class="split" style="margin-top:1.5rem">
+  <div>{o.p.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}</div>
+  <div>
+    <div class="ol-stats">{o.stats.map(([n, l]) => <div class="stat"><b>{n}</b><span>{l}</span></div>)}</div>
+    <p class="ol-legend"><span class="ol-key ol-person"></span>{o.legend[0]}<span class="ol-key ol-machine"></span>{o.legend[1]}</p>
+  </div>
+</div>
+
+<h3 style="margin-top:3rem">{o.platesTitle}</h3>
+<p class="note">{o.platesNote}</p>
+<div class="ol-plates">
+  {sessions.map((s, i) => (
+    <figure class="ol-plate">
+      <button type="button" class="ol-frame" data-src={asset(`lab/oneliner/${s.file}.mp4`)} aria-label={`${play}: “${s.said}”`}>
+        <img src={asset(`lab/oneliner/${s.file}.jpg`)} alt="" loading="lazy" decoding="async" />
+        <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+      </button>
+      <figcaption><span lang="en" dir="ltr">“{s.said}”</span><span class="n">{String(i + 1).padStart(2, '0')} · {s.file.slice(0, 10)}</span></figcaption>
+    </figure>
+  ))}
+</div>
+
+<blockquote class="ol-quote">
+  <p>“{o.quote}”</p>
+  <footer class="comment">{o.quoteBy}</footer>
+</blockquote>
+
+<h3 style="margin-top:3rem">{o.reviewTitle}</h3>
+<figure class="ol-review">
+  <img src={asset('lab/oneliner/review.jpg')} alt={o.reviewCaption} loading="lazy" decoding="async" />
+  <figcaption class="note">{o.reviewCaption}</figcaption>
+</figure>
+
+<style is:global>
+  .ol-stats { display: grid; border-top: 1px solid var(--line); }
+  .ol-stats .stat { padding: 0.8rem 0; }
+  .ol-stats .stat:first-child b { color: var(--amber); }
+  .ol-legend { display: flex; align-items: center; gap: 0.5rem; margin-top: 1.25rem; font-size: 0.9rem; color: var(--muted); }
+  .ol-key { display: inline-block; width: 22px; height: 3px; border-radius: 2px; margin-inline-start: 0.75rem; }
+  .ol-key:first-child { margin-inline-start: 0; }
+  .ol-person { background: #26467d; box-shadow: 0 0 0 1px #3f66a8; }
+  .ol-machine { background: #c8485a; }
+  .ol-plates { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 1.75rem 1.25rem; margin-top: 1.5rem; }
+  .ol-plate { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .ol-frame { all: unset; cursor: pointer; position: relative; display: block; aspect-ratio: 1; background: #f7f6f2; overflow: hidden; border: 1px solid var(--line); }
+  .ol-frame:focus-visible { outline: 1px solid var(--amber); outline-offset: 3px; }
+  .ol-frame img, .ol-frame video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .ol-frame img { padding: 6%; transition: transform 0.5s ease; }
+  .ol-frame:hover img { transform: scale(1.03); }
+  .ol-frame .video-play { opacity: 0; transition: opacity 0.25s ease; }
+  .ol-frame:hover .video-play, .ol-frame:focus-visible .video-play { opacity: 1; }
+  .ol-plate figcaption { display: flex; flex-direction: column; gap: 0.2rem; font-size: 0.92rem; color: var(--ink); }
+  .ol-plate figcaption .n { font: 400 0.72rem var(--mono); color: var(--dim); }
+  .ol-quote { margin: 3rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); max-width: 52ch; }
+  .ol-quote p { font-size: clamp(1.25rem, 2.2vw, 1.6rem); font-weight: 300; line-height: 1.4; margin: 0 0 0.75rem; }
+  .ol-review { margin: 1.25rem 0 0; }
+  .ol-review img { width: 100%; border: 1px solid var(--line); }
+  .ol-review figcaption { margin-top: 0.6rem; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.ol-frame[data-src]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const v = document.createElement('video');
+      v.src = btn.dataset.src!;
+      v.autoplay = true; v.muted = true; v.playsInline = true; v.controls = true;
+      v.poster = btn.querySelector('img')?.src || '';
+      btn.replaceChildren(v);
+      btn.removeAttribute('data-src');
+      btn.style.cursor = 'default';
+    }, { once: true });
+  });
+</script>

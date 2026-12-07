@@ -282,10 +282,31 @@ export default {
 
   lab: {
     title: `From the lab`,
-    intro: `Earlier entities and workshops that led to Building Entities: DoppelGanger and Klara by the ForReal team, toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
+    intro: `An experiment in drawing with an entity, and the earlier entities and workshops that led to Building Entities: OneLiner, DoppelGanger and Klara by the ForReal team, toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
     homeTitle: `Earlier entities and workshops`,
     seeAll: `All videos from the lab`,
     more: `More videos on YouTube`,
+  },
+
+  oneliner: {
+    title: `OneLiner`,
+    subtitle: `An experiment in drawing together with an entity`,
+    p: [
+      `OneLiner is a drawing surface for two. A person draws one line, the machine answers with one line, and so on. After a line the person can say what they see. Claude looks at the drawing and the sentence, says what it sees and where the drawing may be going, and adds the next line.`,
+      `What matters is what the person does after watching the machine draw. So the log is the real output: every line, the hesitation before it, the angle between the two hands, and every sentence on both sides. At the end, Claude writes short insights about how the two worked together.`,
+      `Built with Claude Code as a research tool for the Third Space, and a first run of the drawing track's question: what is created that neither side would make alone?`,
+    ],
+    legend: [`person`, `machine`],
+    stats: [[`9`, `sessions, Oct–Nov 2026`], [`184`, `lines from each side`], [`103`, `lines drawn by Claude`], [`~5 s`, `for Claude to answer`], [`~8 s`, `median pause before the person's line`]],
+    platesTitle: `Sessions`,
+    platesNote: `Click a drawing to play its time-lapse. Captions are the person's first sentence, in their own words.`,
+    reviewTitle: `The review screen`,
+    reviewCaption: `Session 8: replay, hesitation per turn, the numbers, and Claude's insights.`,
+    quote: `A fish drawn as a body became a character with feelings, a crown and a thought bubble, and the final question mark says the picture no longer knew its own story.`,
+    quoteBy: `Claude's insight after session 8`,
+    researchTitle: `A first experiment: OneLiner`,
+    researchText: `The drawing track already has a working instrument. In OneLiner a person and Claude take turns drawing single lines, and everything is logged: 9 sessions so far, 184 lines from each side.`,
+    researchLink: `See OneLiner in the lab`,
   },
 
   about: {
