@@ -31,7 +31,19 @@ const n = num('research');
       </a>
     </div>
   </Sec>
-  <Sec num={`${n}.3`} name={r.toolsTitle}>
+  <Sec num={`${n}.3`} name={c.mirror.title}>
+    <div class="split">
+      <div>
+        <h2>{c.mirror.researchTitle}</h2>
+        <p class="lead">{c.mirror.researchText}</p>
+        <p><a href={`${url(lang, 'lab')}#mirrormirror`}>{c.mirror.researchLink}</a></p>
+      </div>
+      <a href={`${url(lang, 'lab')}#mirrormirror`} aria-label={c.mirror.researchLink} style="display:block;max-width:240px;border:1px solid var(--line)">
+        <img src={asset('lab/mirrormirror/omen.jpg')} alt="" loading="lazy" style="width:100%;display:block" />
+      </a>
+    </div>
+  </Sec>
+  <Sec num={`${n}.4`} name={r.toolsTitle}>
     <div class="split prose">
       <div><h2>{r.toolsTitle}</h2><ul>{r.tools.map((x) => <li>{x}</li>)}</ul></div>
       <div><h2>{r.docTitle}</h2><ul>{r.doc.map((x) => <li>{x}</li>)}</ul>

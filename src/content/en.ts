@@ -283,7 +283,7 @@ export default {
 
   lab: {
     title: `From the lab`,
-    intro: `An experiment in drawing with an entity, and the earlier entities and workshops that led to Building Entities: OneLiner, DoppelGanger and Klara by the ForReal team, toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
+    intro: `An experiment in drawing with an entity, and the earlier entities and workshops that led to Building Entities: OneLiner, MirrorMirror, DoppelGanger and Klara by the ForReal team, toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
     homeTitle: `Earlier entities and workshops`,
     seeAll: `All videos from the lab`,
     more: `More videos on YouTube`,
@@ -308,6 +308,26 @@ export default {
     researchTitle: `A first experiment: OneLiner`,
     researchText: `The drawing track already has a working instrument. In OneLiner a person and Claude take turns drawing single lines, and everything is logged: 9 sessions so far, 184 lines from each side.`,
     researchLink: `See OneLiner in the lab`,
+  },
+
+  mirror: {
+    title: `MirrorMirror`,
+    subtitle: `An experiment in talking to yourself through an entity`,
+    p: [
+      `MirrorMirror began in 2016 as an interactive video mirror installation, first tried out at GeekPicnic and later installed at Hansen House, Jerusalem. Its latest version adds AI: you stand in front of a screen that shows you, and the reflection answers back.`,
+      `In one session the mirror is asked for an omen and replies as a cast of characters built from the person's own face: a devil, a scientist, a hype man, a spy, an angel, a ghost. In another, the reflection argues about whose shirt it is, changes it on request, and asks which one of them is the mirror.`,
+      `The question it puts on the table belongs to the Third Space: when the other side of the conversation is made of you, where does the person end and the entity begin?`,
+    ],
+    videos: [
+      { file: `omen`, title: `“I asked my AI mirror for an omen…”` },
+      { file: `argument`, title: `“Arguing with my AI mirror…”` },
+    ],
+    quote: `You've been repeating everything I say like you're checking whether I'm real.`,
+    quoteBy: `The mirror, in the second session`,
+    earlierTitle: `Earlier versions, 2016–2019`,
+    researchTitle: `A second experiment: MirrorMirror`,
+    researchText: `Talking to yourself through an entity: in MirrorMirror's latest version the reflection answers back, takes on characters and argues about which one of you is the mirror.`,
+    researchLink: `See MirrorMirror in the lab`,
   },
 
   about: {

@@ -6,6 +6,13 @@
 // `featured` videos also appear on the home page.
 export type Video = { id: string; en: string; he: string; year: number; featured?: boolean };
 
+export const mirrorEarlier: Video[] = [
+  { id: 'cvXMRDofOlI', en: 'MirrorMirror · tryout', he: 'MirrorMirror · ניסיון ראשון', year: 2016 },
+  { id: 'qLfrBTCDRhw', en: 'MirrorMirror', he: 'MirrorMirror', year: 2016 },
+  { id: '5pukUs2WP5I', en: 'MirrorMirror · Hansen House, a glimpse', he: 'MirrorMirror · בית הנסן, הצצה', year: 2018 },
+  { id: 'xNkbHbYQTxc', en: 'MirrorMirror · Hansen House', he: 'MirrorMirror · בית הנסן', year: 2019 },
+];
+
 export const doppelganger: Video[] = [
   { id: 'gI6PaABY3XQ', en: 'DoppelGanger · Science Gallery Dublin', he: 'דופלגנגר · Science Gallery דבלין', year: 2017, featured: true },
   { id: 'AZ-Czyu6cOo', en: 'DoppelGanger · live show', he: 'דופלגנגר · מופע חי', year: 2015 },

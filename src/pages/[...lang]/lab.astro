@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Sec from '../../components/Sec.astro';
 import Video from '../../components/Video.astro';
 import OneLiner from '../../components/OneLiner.astro';
+import MirrorMirror from '../../components/MirrorMirror.astro';
 import { groups } from '../../data/media';
 import { t, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
@@ -20,8 +21,12 @@ const n = num('lab');
     <h2>{c.oneliner.title}</h2>
     <OneLiner lang={lang} />
   </Sec>
+  <Sec num={`${n}.2`} name={c.mirror.title} id="mirrormirror">
+    <h2>{c.mirror.title}</h2>
+    <MirrorMirror lang={lang} />
+  </Sec>
   {groups.map((g, i) => (
-    <Sec num={`${n}.${i + 2}`} name={g.title[lang]} id={g.key}>
+    <Sec num={`${n}.${i + 3}`} name={g.title[lang]} id={g.key}>
       <h2>{g.title[lang]}</h2>
       <p class="muted">{g.intro[lang]}</p>
       <div class="video-grid">{g.films.map((v) => <Video video={v} lang={lang} />)}</div>

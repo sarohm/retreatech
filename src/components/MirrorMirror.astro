@@ -1,0 +1,38 @@
+---
+// MirrorMirror: talking to yourself through an AI mirror. Two portrait videos (with sound),
+// a quote from the mirror, and the earlier installation versions from YouTube.
+import Video from './Video.astro';
+import { mirrorEarlier } from '../data/media';
+import { t, asset, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const m = t(lang).mirror;
+---
+<p class="comment">{m.subtitle}</p>
+<div class="split" style="margin-top:1.5rem">
+  <div>{m.p.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}</div>
+  <div class="mm-videos">
+    {m.videos.map((v) => (
+      <figure class="mm-video">
+        <video src={asset(`lab/mirrormirror/${v.file}.mp4`)} poster={asset(`lab/mirrormirror/${v.file}.jpg`)} controls playsinline preload="none"></video>
+        <figcaption>{v.title}<span class="n">2026</span></figcaption>
+      </figure>
+    ))}
+  </div>
+</div>
+
+<blockquote class="ol-quote">
+  <p>“{m.quote}”</p>
+  <footer class="comment">{m.quoteBy}</footer>
+</blockquote>
+
+<h3 style="margin-top:3rem">{m.earlierTitle}</h3>
+<div class="video-grid clips">{mirrorEarlier.map((v) => <Video video={v} lang={lang} small />)}</div>
+<p class="comment" style="margin-top:2rem"><a href="https://www.youtube.com/playlist?list=PLVFHt_u7b7bH200JPh8glsU7Ink4L5xi7">{t(lang).lab.more}</a></p>
+
+<style is:global>
+  .mm-videos { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .mm-video { margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+  .mm-video video { width: 100%; aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); display: block; }
+  .mm-video figcaption { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; color: var(--ink); }
+  .mm-video figcaption .n { font: 400 0.72rem var(--mono); color: var(--dim); }
+</style>
