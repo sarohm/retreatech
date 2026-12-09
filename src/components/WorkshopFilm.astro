@@ -1,0 +1,25 @@
+---
+// The first Building Entities workshop: a portrait video with a short description.
+import { t, url, asset, type Lang } from '../lib/i18n';
+const { lang, heading = 'h2', link = false } = Astro.props as { lang: Lang; heading?: 'h1' | 'h2'; link?: boolean };
+const c = t(lang);
+const w = c.workshop;
+const H = heading;
+---
+<div class="split wf">
+  <div>
+    <H>{w.title}</H>
+    {w.text.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+    {link && <p><a href={`${url(lang, 'lab')}#workshop`}>{c.lab.seeAll}</a></p>}
+  </div>
+  <figure class="wf-video">
+    <video src={asset('lab/workshop/first-workshop.mp4')} poster={asset('lab/workshop/first-workshop.jpg')} controls playsinline preload="none"></video>
+    <figcaption class="comment">{w.caption}</figcaption>
+  </figure>
+</div>
+<style is:global>
+  .wf { align-items: center; }
+  .wf-video { margin: 0; justify-self: center; width: min(360px, 100%); }
+  .wf-video video { width: 100%; aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); display: block; }
+  .wf-video figcaption { margin-top: 0.6rem; }
+</style>

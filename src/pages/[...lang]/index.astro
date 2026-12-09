@@ -9,6 +9,7 @@ import Entity from '../../components/Entity.astro';
 import StageCards from '../../components/StageCards.astro';
 import FormatCards from '../../components/FormatCards.astro';
 import Video from '../../components/Video.astro';
+import WorkshopFilm from '../../components/WorkshopFilm.astro';
 import { featured } from '../../data/media';
 const h = c.home;
 const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.' : s));
@@ -32,6 +33,9 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
       </div>
     </div>
   </section>
+  <Sec num="00" name={c.workshop.label}>
+    <WorkshopFilm lang={lang} link />
+  </Sec>
   <Sec num={num('idea')} name={c.ui.nav.idea}>
     <div class="split">
       <h2>{h.ideaTitle}</h2>
