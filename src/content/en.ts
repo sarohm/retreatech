@@ -290,13 +290,13 @@ export default {
   },
 
   workshop: {
-    label: `From the workshop`,
-    title: `From the first workshop`,
+    label: `From the tryouts`,
+    title: `From the workshop tryouts`,
     text: [
       `A participant builds two entities. First, a pixel flower in a vase: she talks to it and it doesn't answer, and after some debugging it bends and blooms.`,
       `Then a sleepy forest troll with a voice and moods, who gets furious about bananas until she talks him round.`,
     ],
-    caption: `Building Entities · first workshop · 2026`,
+    caption: `Building Entities · tryouts · 2026`,
   },
 
   oneliner: {
