@@ -40,6 +40,7 @@ export default {
     privacy: `מדיניות פרטיות`,
     byLabel: `פרויקט של`,
     footerNote: `RetreaTech · בניית ישויות · פרויקט של שראון פז`,
+    partOf: `חלק מ־CreativeEngagers`,
     formSent: `תודה. קיבלנו את הפנייה ונחזור אליכם באימייל.`,
     formNotConnected: `הטופס עדיין לא מחובר. נסו שוב בקרוב.`,
     formMailto: `תוכנת הדואר נפתחה עם ההודעה מוכנה — נשאר רק ללחוץ על שליחה.`,

@@ -40,6 +40,7 @@ export default {
     privacy: `Privacy policy`,
     byLabel: `A project by`,
     footerNote: `RetreaTech · Building Entities · a project by Saron Paz`,
+    partOf: `Part of CreativeEngagers`,
     formSent: `Thank you. We received your message and will reply by email.`,
     formNotConnected: `The form is not connected yet. Please check back soon.`,
     formMailto: `Your email app opened with the message ready — just press send.`,
