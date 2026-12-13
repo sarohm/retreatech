@@ -1,0 +1,17 @@
+---
+// Body of a YouTube-based project page (DoppelGanger, Klara, Animatronics, Toy hacking).
+import Video from './Video.astro';
+import { groups } from '../data/media';
+import { t, type Lang } from '../lib/i18n';
+const { lang, gkey } = Astro.props as { lang: Lang; gkey: string };
+const g = groups.find((x) => x.key === gkey)!;
+---
+<p class="lead">{g.intro[lang]}</p>
+<div class="video-grid">{g.films.map((v) => <Video video={v} lang={lang} />)}</div>
+{g.clips && (
+  <>
+    <h3 style="margin-top:3rem">{g.clipsTitle?.[lang]}</h3>
+    <div class="video-grid clips">{g.clips.map((v) => <Video video={v} lang={lang} small />)}</div>
+  </>
+)}
+{g.playlist && <p class="comment" style="margin-top:2rem"><a href={`https://www.youtube.com/playlist?list=${g.playlist}`}>{t(lang).lab.more}</a></p>}

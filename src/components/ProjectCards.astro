@@ -1,0 +1,59 @@
+---
+// Grid of project cards with type filters, like the portfolio on saronpaz.com, in the lab style.
+import { projects, kinds } from '../data/projects';
+import { url, asset, num, type Lang } from '../lib/i18n';
+const { lang, filters = true } = Astro.props as { lang: Lang; filters?: boolean };
+const allLabel = lang === 'he' ? 'הכול' : 'All';
+const cover = (c: string) => (c.startsWith('yt:') ? `https://i.ytimg.com/vi/${c.slice(3)}/hqdefault.jpg` : asset(c));
+const n = num('lab');
+---
+<div class="pc" data-pc>
+  {filters && (
+    <div class="pc-filters" role="group">
+      <button type="button" class="pc-filter active" data-f="*">{allLabel}</button>
+      {Object.entries(kinds).map(([k, v]) => <button type="button" class="pc-filter" data-f={k}>{v[lang]}</button>)}
+    </div>
+  )}
+  <div class="cells three pc-grid">
+    {projects.map((p, i) => (
+      <a class="cell pc-card" href={url(lang, `lab/${p.key}`)} data-kind={p.kind}>
+        <span class:list={['pc-cover', { contain: p.coverFit === 'contain', yt: p.cover.startsWith('yt:') }]}><img src={cover(p.cover)} alt="" loading="lazy" decoding="async" /></span>
+        <span class="label"><span class="n">{n}.{i + 1}</span>{kinds[p.kind].one[lang]} · {p.years}</span>
+        <h3>{p.title[lang]}</h3>
+        <p>{p.line[lang]}</p>
+        <span class="meta"><span></span><span class="arrow" aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></span>
+      </a>
+    ))}
+  </div>
+</div>
+
+<style is:global>
+  .pc-filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+  .pc-filter { all: unset; cursor: pointer; padding: 0.55rem 1rem; font-size: 0.88rem; color: var(--muted); border: 1px solid var(--line); }
+  .pc-filter.active { border-color: var(--amber); }
+  .pc-filter:hover { color: var(--ink); }
+  .pc-filter.active { color: var(--amber-ink); background: var(--amber); }
+  .pc-filter:focus-visible { outline: 1px solid var(--amber); outline-offset: 2px; }
+  .pc-grid { margin-top: 1.5rem; }
+  .pc-card[hidden] { display: none; }
+  .pc-card { gap: 0.6rem; }
+  .pc-cover { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #000; margin: -0.25rem 0 0.75rem; border: 1px solid var(--line); }
+  .pc-cover img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.85) brightness(0.8); transition: filter 0.4s ease, transform 0.6s ease; }
+  .pc-cover.contain { background: #f7f6f2; }
+  .pc-cover.contain img { object-fit: contain; padding: 6%; filter: none; }
+  a.pc-card:hover .pc-cover img { filter: none; transform: scale(1.03); }
+  .pc-cover.yt img { transform: scale(1.34); }
+  a.pc-card:hover .pc-cover.yt img { transform: scale(1.38); }
+  .pc-card .label { margin: 0; }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-pc]').forEach((root) => {
+    const btns = root.querySelectorAll<HTMLButtonElement>('.pc-filter');
+    const cards = root.querySelectorAll<HTMLElement>('.pc-card');
+    btns.forEach((b) => b.addEventListener('click', () => {
+      btns.forEach((x) => x.classList.toggle('active', x === b));
+      cards.forEach((c) => { c.hidden = b.dataset.f !== '*' && c.dataset.kind !== b.dataset.f; });
+    }));
+  });
+</script>

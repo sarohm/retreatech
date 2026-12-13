@@ -1,0 +1,16 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Sec from '../../../components/Sec.astro';
+import ProjectCards from '../../../components/ProjectCards.astro';
+import { t, num, langFrom, getStaticPaths as paths } from '../../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+---
+<Base lang={lang} page="lab" path="lab">
+  <Sec num={num('lab')} name={c.ui.nav.lab} head>
+    <h1>{c.lab.title}</h1>
+    <p class="lead">{c.lab.intro}</p>
+    <ProjectCards lang={lang} />
+  </Sec>
+</Base>

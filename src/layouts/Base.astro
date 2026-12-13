@@ -17,10 +17,10 @@ import Analytics from '../components/Analytics.astro';
 import site from '../data/site.json';
 import { t, url, asset, num, type Lang } from '../lib/i18n';
 
-interface Props { lang: Lang; page: string; path?: string; closing?: boolean }
-const { lang, page, path = '', closing = true } = Astro.props;
+interface Props { lang: Lang; page: string; path?: string; closing?: boolean; seo?: { title: string; description: string } }
+const { lang, page, path = '', closing = true, seo: seoOverride } = Astro.props;
 const c = t(lang);
-const seo = (c.seo as Record<string, { title: string; description: string }>)[page];
+const seo = seoOverride ?? (c.seo as Record<string, { title: string; description: string }>)[page];
 const brand = 'RetreaTech';
 const title = page === 'home' ? `${seo.title} · ${brand}` : `${seo.title} · ${c.siteName} · ${brand}`;
 const other: Lang = lang === 'en' ? 'he' : 'en';

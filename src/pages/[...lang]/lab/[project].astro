@@ -1,0 +1,50 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Sec from '../../../components/Sec.astro';
+import WorkshopFilm from '../../../components/WorkshopFilm.astro';
+import OneLiner from '../../../components/OneLiner.astro';
+import MirrorMirror from '../../../components/MirrorMirror.astro';
+import GroupBody from '../../../components/GroupBody.astro';
+import { projects, kinds } from '../../../data/projects';
+import { t, url, num, langFrom } from '../../../lib/i18n';
+export function getStaticPaths() {
+  return [undefined, 'he'].flatMap((lang) => projects.map((p) => ({ params: { lang, project: p.key } })));
+}
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+const i = projects.findIndex((p) => p.key === Astro.params.project);
+const p = projects[i];
+const prev = projects[(i - 1 + projects.length) % projects.length];
+const next = projects[(i + 1) % projects.length];
+const n = `${num('lab')}.${i + 1}`;
+const back = lang === 'he' ? 'כל הפרויקטים' : 'All projects';
+const seo = { title: p.title[lang], description: p.line[lang] };
+---
+<Base lang={lang} page="lab" path={`lab/${p.key}`} seo={seo}>
+  <Sec num={n} name={kinds[p.kind].one[lang]} head>
+    <a class="label" href={url(lang, 'lab')}><span class="n">{lang === 'he' ? '→' : '←'}</span>{back}</a>
+    <h1>{p.title[lang]}</h1>
+    <p class="comment">{kinds[p.kind].one[lang]} · {p.years}</p>
+    {p.key === 'workshop' && <WorkshopFilm lang={lang} title={false} />}
+    {p.key === 'oneliner' && <OneLiner lang={lang} />}
+    {p.key === 'mirrormirror' && <MirrorMirror lang={lang} />}
+    {!['workshop', 'oneliner', 'mirrormirror'].includes(p.key) && <GroupBody lang={lang} gkey={p.key} />}
+  </Sec>
+  <nav class="sec pn" aria-label={back}>
+    <div class="wrap pn-row">
+      <a class="pn-link" href={url(lang, `lab/${prev.key}`)}><span class="label">{lang === 'he' ? '→ הקודם' : '← Previous'}</span><span>{prev.title[lang]}</span></a>
+      <a class="pn-link pn-all" href={url(lang, 'lab')}><span class="label">{num('lab')}</span><span>{back}</span></a>
+      <a class="pn-link pn-next" href={url(lang, `lab/${next.key}`)}><span class="label">{lang === 'he' ? 'הבא ←' : 'Next →'}</span><span>{next.title[lang]}</span></a>
+    </div>
+  </nav>
+</Base>
+<style>
+  .pn-row { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+  .pn-link { display: flex; flex-direction: column; gap: 0.3rem; padding: 1.75rem var(--pad); text-decoration: none; font-size: 1.15rem; font-weight: 300; }
+  .pn-link + .pn-link { border-inline-start: 1px solid var(--line); }
+  .pn-link:hover { background: var(--bg2); color: inherit; }
+  .pn-link .label { margin: 0; }
+  .pn-all { align-items: center; text-align: center; }
+  .pn-next { align-items: flex-end; text-align: end; }
+  @media (max-width: 700px) { .pn-row { grid-template-columns: 1fr 1fr; } .pn-all { display: none; } }
+</style>
