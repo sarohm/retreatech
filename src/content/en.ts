@@ -116,6 +116,7 @@ export default {
       { title: `Why build one?`, text: `When you build an entity yourself, you discover what makes us believe that "someone" is in front of us. A rhythm of light, a pause before a response, a small tilt of the head — these create presence, not words. The workshop turns big questions about AI into questions of design, material and code that you can touch.` },
       { title: `The Third Space`, text: `Instead of asking only whether the machine "feels" or "thinks", we study three things: the person, the entity, and the space created between them. A shared dance, a drawing neither side would have made alone, a private language of gestures that grows over weeks — these are phenomena of the encounter itself. The workshops are built so that this encounter becomes the raw material, and so we can look at it with research tools.` },
       { title: `What this is not`, text: `This is not a coding course and not a tech demo. No prior knowledge of electronics or AI is needed. And it makes no claim that machines are conscious: we examine what emerges in the encounter without assuming the answer in advance.` },
+      { title: `Digi-physical games`, text: `From Rube Goldberg machines to multiplayer social games, designing and building games is how we learn what happens where the digital meets the physical: how technology, experience and story connect, and how the experience economy works. Every move we make passes through that understanding.` },
     ],
     thirdSpace: [`Person`, `Entity`, `The space between`],
   },
@@ -284,7 +285,7 @@ export default {
 
   lab: {
     title: `From the lab`,
-    intro: `An experiment in drawing with an entity, and the earlier entities and workshops that led to Building Entities: OneLiner, MirrorMirror, DoppelGanger and Klara by the ForReal team, toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
+    intro: `An experiment in drawing with an entity, and the earlier entities and workshops that led to Building Entities: OneLiner, MirrorMirror, DoppelGanger and Klara by the ForReal team, digi-physical games from Rube Goldberg machines to multiplayer social games, toy hacking, where everyday toys get new senses and behaviours, and animatronics, where mechanisms learn to move like living things. Filmed with students at Bezalel, Sapir and Musrara, and with teams at SAP.`,
     homeTitle: `Earlier entities and workshops`,
     seeAll: `All videos from the lab`,
     more: `More videos on YouTube`,

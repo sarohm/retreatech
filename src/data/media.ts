@@ -13,6 +13,42 @@ export const mirrorEarlier: Video[] = [
   { id: 'xNkbHbYQTxc', en: 'MirrorMirror · Hansen House', he: 'MirrorMirror · בית הנסן', year: 2019 },
 ];
 
+// Digi-physical games (from saronpaz.com projects).
+export const causeEffect: Video[] = [
+  { id: '2wqqlfAAxho', en: 'BallsAway · a digi-physical marble run', he: 'BallsAway · מסלול גולות דיגי־פיזי', year: 2018 },
+  { id: 'RpQ9nuL8Qgo', en: 'Rube Goldberg machine · Jerusalem Design Week, 360°', he: 'מכונת רוב גולדברג · שבוע העיצוב בירושלים, 360°', year: 2016 },
+  { id: '7xW72XDePOI', en: 'Rube Goldberg machine · Jerusalem Design Week', he: 'מכונת רוב גולדברג · שבוע העיצוב בירושלים', year: 2016 },
+];
+export const pacmanman: Video[] = [
+  { id: 'ts5i1hsiFsQ', en: 'PacManMan · test with Android', he: 'PacManMan · בדיקה עם אנדרואיד', year: 2014 },
+  { id: 'j_BgUoO_d_c', en: 'PacManMan · test subject', he: 'PacManMan · נבדק', year: 2014 },
+];
+export const pacmanmanClips: Video[] = [
+  { id: 'mcuSmjXJY2k', en: 'Early testing', he: 'בדיקות ראשונות', year: 2014 },
+  { id: '65ZguInKsls', en: 'Test', he: 'בדיקה', year: 2014 },
+  { id: 'EsKmwE4498s', en: 'Test', he: 'בדיקה', year: 2014 },
+];
+export const bitween: Video[] = [
+  { id: 'wedSnCyItuA', en: 'BitWeen · LightPong', he: 'BitWeen · LightPong', year: 2016 },
+  { id: 'wei84eNnUeU', en: 'BitWeen · SonicPong', he: 'BitWeen · SonicPong', year: 2016 },
+];
+export const bitweenClips: Video[] = [
+  { id: '-afUnE9xX7k', en: 'LightPong · field test', he: 'LightPong · ניסוי בשטח', year: 2016 },
+  { id: 'aNwPdb7d0TA', en: 'LightPong · hanging', he: 'LightPong · תלייה', year: 2016 },
+  { id: 'vrgc51qw6-k', en: 'SonicPong · hanging', he: 'SonicPong · תלייה', year: 2016 },
+  { id: '7jiuIHM7EYU', en: 'SonicPong · field test', he: 'SonicPong · ניסוי בשטח', year: 2014 },
+];
+export const spacedout: Video[] = [
+  { id: 'IQ7-QoXTu68', en: 'SpacedOut · real Space Invaders', he: 'SpacedOut · Space Invaders אמיתי', year: 2016 },
+  { id: '6g3ro0qnd-I', en: 'SpacedOut · the making of', he: 'SpacedOut · מאחורי הקלעים', year: 2016 },
+];
+export const boomshack: Video[] = [
+  { id: 'agfozWNexCs', en: 'BoomShack · Sounds of the Old City', he: 'BoomShack · צלילים בעיר העתיקה', year: 2017 },
+];
+export const simonsays: Video[] = [
+  { id: 'yIzMQjL3AqI', en: 'SimonSays · preview', he: 'SimonSays · הצצה', year: 2018 },
+];
+
 export const doppelganger: Video[] = [
   { id: 'gI6PaABY3XQ', en: 'DoppelGanger · Science Gallery Dublin', he: 'דופלגנגר · Science Gallery דבלין', year: 2017, featured: true },
   { id: 'AZ-Czyu6cOo', en: 'DoppelGanger · live show', he: 'דופלגנגר · מופע חי', year: 2015 },
@@ -97,6 +133,42 @@ export const groups: Group[] = [
     clips: klaraClips,
     clipsTitle: { en: 'Features', he: 'יכולות' },
     playlist: 'PLVFHt_u7b7bEpw1M9TMAX1x2154CUGq_W',
+  },
+  {
+    key: 'cause-and-effect',
+    title: { en: 'Cause&Effect', he: 'Cause&Effect' },
+    intro: { en: 'Rube Goldberg machines: pure experience and joy, and no practicality whatsoever. BallsAway, a digi-physical marble run commissioned for Microsoft BlueHat; PlayBall, a mechanical front for a school that made play its speciality; and machines built in a few hours with design students and professionals at Jerusalem Design Week.', he: 'מכונות רוב גולדברג: חוויה ושמחה טהורות, בלי שום תכלית מעשית. BallsAway, מסלול גולות דיגי־פיזי שהוזמן לכנס BlueHat של מיקרוסופט; PlayBall, חזית מכנית לבית ספר שבחר במשחק כהתמחות; ומכונות שנבנו בתוך כמה שעות עם סטודנטים ואנשי עיצוב בשבוע העיצוב בירושלים.' },
+    films: causeEffect,
+  },
+  {
+    key: 'pacmanman',
+    title: { en: 'PacManMan', he: 'PacManMan' },
+    intro: { en: 'A Pac-Man headset that turns the player into Pac-Man: chew to eat the dots and move forward, tilt your head to turn. A tangible take on a virtual game, made at the Geekcon hackathon.', he: 'קסדת פקמן שהופכת את השחקן לפקמן: לועסים כדי לאכול את הנקודות ולהתקדם, ומטים את הראש כדי לפנות. גרסה מוחשית למשחק וירטואלי, שנבנתה בהאקתון Geekcon.' },
+    films: pacmanman, clips: pacmanmanClips, clipsTitle: { en: 'Tests', he: 'בדיקות' },
+  },
+  {
+    key: 'bitween',
+    title: { en: 'BitWeen', he: 'BitWeen' },
+    intro: { en: 'Pong as an experience. LightPong drives a ball of light along a parabola; SonicPong sends your shout through 30 speakers to the other player. Both speed up as you play. On permanent display at MadaTech, the Israel National Museum of Science.', he: 'פונג כחוויה. LightPong מניע כדור של אור במסלול פרבולי; SonicPong שולח את הצעקה שלכם דרך 30 רמקולים אל השחקן השני. שניהם מאיצים ככל שמשחקים. מוצג דרך קבע במדעטק, המוזיאון הלאומי למדע.' },
+    films: bitween, clips: bitweenClips, clipsTitle: { en: 'Tests and installation', he: 'ניסויים והקמה' },
+  },
+  {
+    key: 'spacedout',
+    title: { en: 'SpacedOut', he: 'SpacedOut' },
+    intro: { en: 'Space Invaders in real life: drones with lights fly in formation under autonomous control, and the player shoots lasers from a gunner station that moves on rails. Made at the Geekcon makethon.', he: 'Space Invaders בעולם האמיתי: רחפנים עם תאורה טסים במבנה בשליטה אוטונומית, והשחקן יורה לייזר מעמדת תותחן שנעה על מסילה. נבנה במייקתון Geekcon.' },
+    films: spacedout,
+  },
+  {
+    key: 'boomshack',
+    title: { en: 'BoomShack', he: 'BoomShack' },
+    intro: { en: 'A social percussion instrument. Electronic drumsticks play the beats hidden in everyday objects, and the audience joins in, one rhythm at a time, until it becomes group harmony. Commissioned by the Sounds in the Old City festival, Jerusalem.', he: 'כלי הקשה חברתי. מקלות תיפוף אלקטרוניים מנגנים את המקצבים שחבויים בחפצים יומיומיים, והקהל מצטרף, מקצב אחר מקצב, עד להרמוניה קבוצתית. הוזמן לפסטיבל צלילים בעיר העתיקה, ירושלים.' },
+    films: boomshack,
+  },
+  {
+    key: 'simonsays',
+    title: { en: 'SimonSays', he: 'SimonSays' },
+    intro: { en: 'The classic Simon memory game stretched over an entire field. Cameras read the players\' moves, and the game turns into a group, physical, cooperative one. Made for Intel\'s Urban Experience initiative.', he: 'משחק הזיכרון הקלאסי סיימון, פרוש על פני מגרש שלם. מצלמות מזהות את תנועות השחקנים, והמשחק הופך לקבוצתי, גופני ושיתופי. נבנה במסגרת יוזמת Urban Experience של אינטל.' },
+    films: simonsays,
   },
   {
     key: 'animatronics',
