@@ -91,6 +91,7 @@ export default {
     pricing: { title: `Pricing`, description: `Prices for the intro workshop, the series, the retreat and organisations, with discounts and cancellations.` },
     faq: { title: `FAQ`, description: `Coding, soldering, what to bring, keeping your entity, data and consent.` },
     contact: { title: `Contact and registration`, description: `Join the next cycle, book a workshop for your team, or hear about the next retreat.` },
+    challenges: { title: `Open challenges`, description: `Questions the workshops try to answer, starting with how to make a fair physical game between a person and an AI.` },
     privacy: { title: `Privacy policy`, description: `How personal details sent through the site's forms are handled.` },
   },
 
@@ -281,6 +282,69 @@ export default {
     ],
     consent: `All documentation is by consent, with the right to stop at any stage. Coordination, initiative or a shared language are not proof of inner experience — and we say so openly.`,
     reading: `Further reading: De Jaegher & Di Paolo (2007), Participatory Sense-Making; Martin Buber and Emmanuel Levinas on the relation itself.`,
+  },
+
+  challenges: {
+    label: `Open challenges`,
+    title: `Open challenges`,
+    intro: `Questions we don't have answers to yet. Each workshop, series or retreat can take one on, and what comes out — a game, an entity, a failure worth documenting — goes back to the lab.`,
+    flagship: `Flagship challenge`,
+    homeTitle: `Can a person and an AI play a fair game?`,
+    homeText: `Physical-digital games where you play against an AI could be a huge hit, if we can crack the formats where it is a fair fight. That is the first open challenge the workshops take on.`,
+    seeAll: `All open challenges`,
+    leversTitle: `Where to start`,
+    whyTitle: `Why it matters`,
+    items: [
+      {
+        key: `fair-play`,
+        title: `Fair play against an AI`,
+        q: `How do you design a physical-digital game in which a person and an AI compete on fair terms, so that winning feels earned on both sides?`,
+        why: `An AI is faster, never tires and can see the whole board; a person has a body, intuition and the ability to bluff. Most games collapse into one side's strength. The format that balances them could be a new kind of sport, and a hit.`,
+        levers: [
+          `Give the AI a body with real limits: motors, reaction time, battery, a single camera.`,
+          `Hide information, so reading the other side matters more than calculating.`,
+          `Use a live handicap that adapts to both players, like in golf.`,
+          `Let an audience judge the moves that can't be scored.`,
+        ],
+      },
+      {
+        key: `teammate`,
+        title: `The entity as a teammate`,
+        q: `What does a cooperative game look like when one teammate is an entity, and the two have to coordinate without words?`,
+        why: `Most of our future work with AI will be shared, not competitive. A game is the safest place to rehearse it.`,
+        levers: [`Shared control of one object, like the dance track.`, `Roles that only make sense together.`, `A score that only rises when both contribute.`],
+      },
+      {
+        key: `bluff`,
+        title: `An entity that bluffs`,
+        q: `Can an entity bluff, and does a bluffing entity feel more like an "other"?`,
+        why: `Refusal and surprise make an entity feel independent. Bluffing goes one step further: it implies a model of you.`,
+        levers: [`Card or dice games with a physical entity at the table.`, `An entity with a "tell" that players can learn to read.`, `Compare honest and bluffing versions with the same players.`],
+      },
+      {
+        key: `referee`,
+        title: `One entity, many players`,
+        q: `In a multiplayer social game, can an entity be the game master or the referee, and will the players trust it?`,
+        why: `Social games run on trust. An AI referee tests what people accept from a machine when the stakes are shared.`,
+        levers: [`A field game like SimonSays, run by an entity.`, `Rules the entity can bend, openly or not.`, `Let the players vote the referee out.`],
+      },
+      {
+        key: `chain`,
+        title: `A Rube Goldberg machine with a mind`,
+        q: `What happens to a chain reaction when one of its steps is an entity's decision?`,
+        why: `Rube Goldberg machines are pure cause and effect. A step that chooses breaks the chain, and turns a machine into a story.`,
+        levers: [`One link in the chain asks the audience, or the entity, before it fires.`, `Several groups build linked sections, as at Jerusalem Design Week.`, `Document every run: the same machine, a different story.`],
+      },
+      {
+        key: `fairness-felt`,
+        title: `How fairness feels`,
+        q: `How do you measure whether a game against an AI felt fair, when fairness is an experience and not a number?`,
+        why: `The measures here are porous rather than rigid. Learning to read them is part of the practice.`,
+        levers: [`Ask players to describe the game in their own words before and after.`, `Watch who wants a rematch.`, `Track hesitation, laughter and arguments, not only the score.`],
+      },
+    ],
+    bring: `Have a challenge of your own? Bring it to a workshop.`,
+    bringLink: `Talk to us`,
   },
 
   lab: {

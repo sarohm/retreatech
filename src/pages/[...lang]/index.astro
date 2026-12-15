@@ -57,6 +57,12 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
     <p class="muted">{c.formats.intro}</p>
     <FormatCards lang={lang} />
   </Sec>
+  <Sec num="Q" name={c.challenges.label}>
+    <span class="label"><span class="n">●</span>{c.challenges.flagship}</span>
+    <h2 style="max-width:22ch">{c.challenges.homeTitle}</h2>
+    <p class="lead">{c.challenges.homeText}</p>
+    <p class="actions"><a class="btn ghost" href={url(lang, 'challenges')}>{c.challenges.seeAll}</a></p>
+  </Sec>
   <Sec num={num('lab')} name={c.ui.nav.lab}>
     <h2>{c.lab.homeTitle}</h2>
     <p class="muted">{c.lab.intro}</p>

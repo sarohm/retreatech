@@ -1,0 +1,43 @@
+---
+import Base from '../../layouts/Base.astro';
+import Sec from '../../components/Sec.astro';
+import { t, url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const c = t(lang);
+const ch = c.challenges;
+---
+<Base lang={lang} page="challenges" path="challenges">
+  <Sec num="Q" name={ch.label} head>
+    <h1>{ch.title}</h1>
+    <p class="lead">{ch.intro}</p>
+    <ol class="ch-index">
+      {ch.items.map((it, i) => <li><a href={`#${it.key}`}><span class="n">Q.{String(i + 1).padStart(2, '0')}</span>{it.title}</a></li>)}
+    </ol>
+  </Sec>
+  {ch.items.map((it, i) => (
+    <Sec num={`Q.${String(i + 1).padStart(2, '0')}`} name={i === 0 ? ch.flagship : it.title} id={it.key}>
+      {i === 0 && <span class="label"><span class="n">●</span>{ch.flagship}</span>}
+      <h2 class="ch-title">{it.title}</h2>
+      <p class:list={['ch-q', { big: i === 0 }]}>{it.q}</p>
+      <div class="split prose" style="margin-top:2rem">
+        <div><h3>{ch.whyTitle}</h3><p class="muted">{it.why}</p></div>
+        <div><h3>{ch.leversTitle}</h3><ul>{it.levers.map((l) => <li>{l}</li>)}</ul></div>
+      </div>
+    </Sec>
+  ))}
+  <Sec num="Q+" name={ch.bringLink}>
+    <h2>{ch.bring}</h2>
+    <p class="actions"><a class="btn" href={url(lang, 'contact')}>{ch.bringLink}</a></p>
+  </Sec>
+</Base>
+<style>
+  .ch-index { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
+  .ch-index li { border-inline-end: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ch-index a { display: flex; gap: 0.75rem; align-items: baseline; padding: 1rem 1.1rem; text-decoration: none; }
+  .ch-index a:hover { background: var(--bg2); color: inherit; }
+  .ch-index .n { font-size: 0.75rem; flex: none; }
+  .ch-title { font-size: 1.1rem; font-weight: 400; color: var(--muted); margin-bottom: 0.75rem; letter-spacing: 0; }
+  .ch-q { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 300; line-height: 1.25; max-width: 32ch; margin: 0; }
+  .ch-q.big { font-size: clamp(1.9rem, 4.2vw, 3.2rem); color: var(--ink); }
+</style>

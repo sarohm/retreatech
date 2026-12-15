@@ -52,4 +52,10 @@ const n = num('research');
     </div>
     <div class="footnote"><p class="note">{r.reading}</p></div>
   </Sec>
+  <Sec num={`${n}.5`} name={c.challenges.label}>
+    <span class="label"><span class="n">●</span>{c.challenges.flagship}</span>
+    <h2>{c.challenges.homeTitle}</h2>
+    <p class="lead">{c.challenges.intro}</p>
+    <p><a href={url(lang, 'challenges')}>{c.challenges.seeAll}</a></p>
+  </Sec>
 </Base>

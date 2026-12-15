@@ -95,6 +95,7 @@ const canonical = new URL(url(lang, path), Astro.site).href;
         </div>
         <nav aria-label="Footer">
           {nav.map(([key, label]) => <a href={url(lang, key)}><span class="n">{num(key)}</span>{label}</a>)}
+          <a href={url(lang, 'challenges')}><span class="n">Q</span>{c.challenges.label}</a>
           <a href={url(lang, 'privacy')}><span class="n">—</span>{c.ui.privacy}</a>
         </nav>
         <div class="makers">
