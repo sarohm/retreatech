@@ -24,6 +24,13 @@ const ch = c.challenges;
         <div><h3>{ch.whyTitle}</h3><p class="muted">{it.why}</p></div>
         <div><h3>{ch.leversTitle}</h3><ul>{it.levers.map((l) => <li>{l}</li>)}</ul></div>
       </div>
+      {i === 0 && (
+        <div class="ch-wip">
+          <span class="label"><span class="n">→</span>{ch.wipTitle}</span>
+          <a class="cell" href={url(lang, 'lab/ai-arcade')}><h3>{ch.wipArcade}</h3><span class="arrow" aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></a>
+          <a class="cell" href={url(lang, 'game-lab')}><h3>{ch.wipLab}</h3><span class="arrow" aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></a>
+        </div>
+      )}
     </Sec>
   ))}
   <Sec num="Q+" name={ch.bringLink}>
@@ -40,4 +47,10 @@ const ch = c.challenges;
   .ch-title { font-size: 1.1rem; font-weight: 400; color: var(--muted); margin-bottom: 0.75rem; letter-spacing: 0; }
   .ch-q { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 300; line-height: 1.25; max-width: 32ch; margin: 0; }
   .ch-q.big { font-size: clamp(1.9rem, 4.2vw, 3.2rem); color: var(--ink); }
+  .ch-wip { margin-top: 2.5rem; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
+  .ch-wip .label { grid-column: 1 / -1; margin: 0; padding: 0.9rem 1.1rem; border-inline-end: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .ch-wip .cell { flex-direction: row; justify-content: space-between; align-items: center; gap: 1rem; text-decoration: none; }
+  .ch-wip .cell h3 { font-size: 1.05rem; font-weight: 400; }
+  .ch-wip .cell:hover { background: var(--bg2); color: inherit; }
+  @media (max-width: 700px) { .ch-wip { grid-template-columns: 1fr; } }
 </style>

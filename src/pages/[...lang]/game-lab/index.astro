@@ -1,0 +1,155 @@
+---
+// Relational Game Lab: the method for designing games in which a person and an AI meet.
+import Base from '../../../layouts/Base.astro';
+import Sec from '../../../components/Sec.astro';
+import Table from '../../../components/Table.astro';
+import { gamelab as g } from '../../../data/gamelab';
+import { url, langFrom, getStaticPaths as paths } from '../../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const seo = {
+  title: g.label[lang],
+  description: lang === 'he'
+    ? 'שיטת סדנה לתכנון משחקים דיגי־פיזיים שבהם אדם ובינה מלאכותית משחקים יחד או זה נגד זה, כדי לחקור את היחסים ביניהם.'
+    : 'A workshop method for designing digi-physical games in which a person and an AI play together or against each other, to study the relationship between them.',
+};
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base lang={lang} page="challenges" path="game-lab" seo={seo}>
+  <Sec num="G" name={g.label[lang]} head>
+    <span class="label"><span class="n">●</span>{g.kicker[lang]}</span>
+    <h1>{g.title[lang]}</h1>
+    <p class="gl-sub">{g.sub[lang]}</p>
+    <blockquote class="gl-scene">{g.scene[lang]}</blockquote>
+    <p class="lead">{g.sceneAfter[lang]}</p>
+    <p class="actions">
+      <a class="btn" href={url(lang, 'game-lab/canvas')}>{g.canvasCta[lang]}</a>
+      <a class="btn ghost" href={url(lang, 'lab/ai-arcade')}>{g.arcadeCta[lang]}</a>
+    </p>
+  </Sec>
+
+  <Sec num="G.1" name={g.encTitle[lang]}>
+    <h2>{g.encTitle[lang]}</h2>
+    <div class="cells two">
+      {g.encounters.map((e) => (
+        <div class="cell"><span class="label"><span class="n">{e.tag}</span></span><h3 dir="ltr" style="text-align:start">{e.code}</h3><p>{e.d[lang]}</p></div>
+      ))}
+    </div>
+  </Sec>
+
+  <Sec num="G.2" name={g.turnTitle[lang]}>
+    <h2>{g.turnTitle[lang]}</h2>
+    <p class="lead muted">{g.turnIntro[lang]}</p>
+    <div class="cells three">
+      {g.foci.map((f) => <div class="cell"><h3>{f.t[lang]}</h3><p>{f.d[lang]}</p></div>)}
+    </div>
+  </Sec>
+
+  <Sec num="G.3" name={g.frameTitle[lang]}>
+    <h2>{g.frameTitle[lang]}</h2>
+    <div class="cells three">
+      {g.frames.map((f) => (
+        <div class="cell"><span class="num" dir="ltr">{f.tag}</span><span class="comment" dir="ltr" style="text-align:start">{f.code}</span><p style="margin-top:.75rem">{f.d[lang]}</p></div>
+      ))}
+    </div>
+  </Sec>
+
+  <Sec num="G.4" name={g.bodyTitle[lang]}>
+    <h2>{g.bodyTitle[lang]}</h2>
+    <div class="cells three">
+      {g.bodySteps.map((s, i) => <div class="cell"><span class="label"><span class="n">{pad(i)}</span></span><h3>{s.t[lang]}</h3><p>{s.d[lang]}</p></div>)}
+    </div>
+    <div class="gl-example">
+      <h3>{g.example.t[lang]}</h3>
+      <p>{g.example.d[lang]}</p>
+      <p class="muted">{g.example.next[lang]}</p>
+    </div>
+  </Sec>
+
+  <Sec num="G.5" name={g.runTitle[lang]}>
+    <h2>{g.runTitle[lang]}</h2>
+    <p class="lead muted">{g.runIntro[lang]}</p>
+    <Table head={g.runHead[lang]} rows={g.run.map((r) => [r.m, r.t[lang], r.d[lang]])} />
+  </Sec>
+
+  <Sec num="G.6" name={g.bridgeTitle[lang]}>
+    <h2>{g.bridgeTitle[lang]}</h2>
+    <dl class="gl-bridge">
+      {g.bridge.map((b, i) => (<div><dt><span class="n">{pad(i)}</span>{b.k[lang]}</dt><dd>{b.v[lang]}</dd></div>))}
+    </dl>
+  </Sec>
+
+  <Sec num="G.7" name={g.cardsTitle[lang]}>
+    <h2>{g.cardsTitle[lang]}</h2>
+    <p class="lead muted">{g.cardsIntro[lang]}</p>
+    <div class="cells five gl-cards">
+      {g.cards.map((c, i) => <div class="cell"><span class="label"><span class="n">{pad(i)}</span></span><h3>{c.t[lang]}</h3><p>{c.d[lang]}</p></div>)}
+    </div>
+  </Sec>
+
+  <Sec num="G.8" name={g.critiqueTitle[lang]}>
+    <h2>{g.critiqueTitle[lang]}</h2>
+    <p class="lead muted">{g.critiqueIntro[lang]}</p>
+    <div class="split prose" style="margin-top:2rem">
+      <div><ul>{g.checks.map((c) => <li>{c[lang]}</li>)}</ul></div>
+      <div>
+        <h3 style="margin-top:0">{g.reviewTitle[lang]}</h3>
+        <dl class="gl-bridge tight">{g.review.map((r) => <div><dt><span class="n">{r.m}</span></dt><dd>{r.d[lang]}</dd></div>)}</dl>
+      </div>
+    </div>
+    <div class="cells three">
+      {g.tests.map((x) => <div class="cell"><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}
+    </div>
+  </Sec>
+
+  <Sec num="G.9" name={g.roomTitle[lang]}>
+    <h2>{g.roomTitle[lang]}</h2>
+    <div class="cells three">
+      {g.room.map((x) => <div class="cell"><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}
+    </div>
+  </Sec>
+
+  <Sec num="G.10" name={g.promptsTitle[lang]}>
+    <h2>{g.promptsTitle[lang]}</h2>
+    <p class="comment">{g.promptsNote[lang]}</p>
+    <div class="gl-prompts">
+      {g.prompts.map((p, i) => (
+        <div class="gl-prompt">
+          <div class="gl-prompt-head"><span class="label"><span class="n">{pad(i)}</span>{p.t[lang]}</span><button type="button" class="btn ghost small" data-copy={p.p[lang]} data-done={g.copied[lang]}>{g.copy[lang]}</button></div>
+          <p>{p.p[lang]}</p>
+        </div>
+      ))}
+    </div>
+    <div class="footnote"><p class="note">{g.privacy[lang]}</p></div>
+    <p class="actions" style="margin-top:2rem"><a class="btn" href={url(lang, 'game-lab/canvas')}>{g.canvasCta[lang]}</a></p>
+  </Sec>
+</Base>
+<style>
+  .gl-sub { font-size: clamp(1.4rem, 3vw, 2.1rem); font-weight: 300; color: var(--amber); margin: 0 0 2rem; }
+  .gl-scene { margin: 0 0 1.5rem; padding: 1.5rem var(--pad); border-inline-start: 2px solid var(--amber); background: var(--bg2); font-size: clamp(1.15rem, 2vw, 1.45rem); font-weight: 300; line-height: 1.5; max-width: 52ch; }
+  .gl-example { margin-top: 2rem; padding: 1.5rem var(--pad); border: 1px solid var(--line2); max-width: 70ch; }
+  .gl-example h3 { margin-top: 0; color: var(--amber); }
+  .gl-bridge { margin: 2rem 0 0; border-top: 1px solid var(--line); max-width: 80ch; }
+  .gl-bridge > div { display: grid; grid-template-columns: minmax(9rem, 14rem) 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .gl-bridge dt { display: flex; gap: 0.75rem; align-items: baseline; }
+  .gl-bridge dd { margin: 0; color: var(--muted); }
+  .gl-bridge.tight { margin-top: 0; }
+  .gl-bridge.tight > div { grid-template-columns: 4.5rem 1fr; }
+  @media (max-width: 640px) { .gl-bridge > div { grid-template-columns: 1fr; gap: 0.25rem; } }
+  .gl-cards .label { margin: 0; }
+  .gl-prompts { display: grid; gap: 1rem; margin-top: 1.5rem; }
+  .gl-prompt { border: 1px solid var(--line); padding: 1.25rem var(--pad); background: var(--bg2); }
+  .gl-prompt-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 0.75rem; }
+  .gl-prompt-head .label { margin: 0; }
+  .gl-prompt p { margin: 0; font: 400 0.88rem/1.7 var(--mono); color: var(--muted); max-width: 90ch; }
+  html[lang='he'] .gl-prompt p { font-family: var(--sans); font-size: 0.95rem; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+    const label = b.textContent;
+    b.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(b.dataset.copy || ''); b.textContent = b.dataset.done || 'Copied'; } catch { /* clipboard unavailable */ }
+      setTimeout(() => (b.textContent = label), 1600);
+    });
+  });
+</script>

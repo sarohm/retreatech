@@ -1,0 +1,186 @@
+---
+// The interactive Relational Game Lab canvas: twelve stages, peer critique, brief export.
+// Everything stays in the visitor's browser (localStorage); nothing is sent anywhere.
+import Base from '../../../layouts/Base.astro';
+import Sec from '../../../components/Sec.astro';
+import { gamelab as g, canvas as cv } from '../../../data/gamelab';
+import { url, langFrom, getStaticPaths as paths } from '../../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const ui = cv.ui[lang];
+const seo = {
+  title: lang === 'he' ? 'המכוון של מעבדת המשחק היחסי' : 'Relational Game Lab canvas',
+  description: cv.intro[lang],
+};
+const data = {
+  lang,
+  ui,
+  stages: cv.stages[lang],
+  tests: g.checks.map((c) => c[lang]),
+  crit: g.prompts[1].p[lang],
+  build: g.prompts[2].p[lang],
+};
+---
+<Base lang={lang} page="challenges" path="game-lab/canvas" seo={seo} closing={false}>
+  <Sec num="G+" name={ui.back} head>
+    <a class="label" href={url(lang, 'game-lab')}><span class="n">{lang === 'he' ? '→' : '←'}</span>{ui.back}</a>
+    <h1>{cv.title[lang]}</h1>
+    <p class="lead">{cv.intro[lang]}</p>
+    <div class="cells two">
+      {[cv.design, cv.play].map((x) => <div class="cell"><span class="label">{x.k[lang]}</span><h3 dir="ltr" style="text-align:start">{x.v}</h3><p>{x.d[lang]}</p></div>)}
+    </div>
+    <div class="cv-progress"><div class="cv-bar"><div id="cv-fill"></div></div><span class="comment" id="cv-count"></span></div>
+    <label class="cv-l" for="cv-name">{ui.name}</label>
+    <input id="cv-name" class="cv-in" placeholder={ui.namePh} />
+    <nav class="cv-nav" id="cv-nav" aria-label={ui.stage}></nav>
+  </Sec>
+  <div id="cv-stages"></div>
+  <Sec num="G+.C" name={ui.critiqueH}>
+    <span class="label">{ui.critiqueSmall}</span>
+    <h2>{ui.critiqueH}</h2>
+    <div id="cv-tests" class="cv-tests"></div>
+    <label class="cv-l" for="cv-rev">{ui.revision}</label>
+    <textarea id="cv-rev" class="cv-in" placeholder={ui.revisionPh}></textarea>
+  </Sec>
+  <Sec num="G+.B" name={ui.outH}>
+    <span class="label">{ui.outSmall}</span>
+    <h2>{ui.outH}</h2>
+    <p class="muted" style="max-width:66ch">{ui.outNote}</p>
+    <p class="actions">
+      <button type="button" class="btn" id="cv-crit">{ui.crit}</button>
+      <button type="button" class="btn ghost" id="cv-build">{ui.build}</button>
+      <button type="button" class="btn ghost" id="cv-exp">{ui.exp}</button>
+      <button type="button" class="btn ghost" id="cv-reset">{ui.reset}</button>
+    </p>
+    <p id="cv-status" class="comment" role="status"></p>
+    <pre id="cv-preview" class="cv-pre"></pre>
+  </Sec>
+  <script is:inline type="application/json" id="cv-data" set:html={JSON.stringify(data)}></script>
+</Base>
+<style is:global>
+  .cv-progress { margin-top: 2rem; display: grid; gap: 0.5rem; }
+  .cv-bar { height: 3px; background: var(--line); }
+  .cv-bar div { height: 100%; width: 0; background: var(--amber); transition: width 0.25s ease; }
+  .cv-l { display: block; margin: 1.75rem 0 0.5rem; font-size: 0.9rem; color: var(--muted); }
+  .cv-in { width: 100%; max-width: 70ch; font: inherit; color: var(--ink); background: var(--bg2); border: 1px solid var(--line2); padding: 0.75rem 0.9rem; }
+  .cv-in:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  textarea.cv-in { min-height: 6rem; resize: vertical; }
+  .cv-nav { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1.5rem; }
+  .cv-nav a { font: 400 0.8rem/1 var(--mono); padding: 0.45rem 0.6rem; border: 1px solid var(--line2); text-decoration: none; color: var(--muted); }
+  .cv-nav a.done { border-color: var(--amber); color: var(--amber); }
+  .cv-chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 1.5rem 0 0; }
+  .cv-chip { font: inherit; font-size: 0.9rem; padding: 0.45rem 0.85rem; border: 1px solid var(--line2); background: transparent; color: var(--ink); cursor: pointer; border-radius: 999px; }
+  .cv-chip:hover { border-color: var(--ink); }
+  .cv-chip[aria-pressed='true'] { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+  .cv-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; max-width: 70ch; }
+  .cv-row .cv-in { flex: 1; min-width: 12rem; }
+  .cv-tests { display: grid; gap: 0.25rem; margin-top: 1.5rem; max-width: 75ch; border-top: 1px solid var(--line); }
+  .cv-tests label { display: flex; gap: 0.85rem; align-items: start; padding: 0.75rem 0; border-bottom: 1px solid var(--line); color: var(--muted); cursor: pointer; }
+  .cv-tests input { accent-color: var(--amber); margin-top: 0.3rem; flex: none; }
+  .cv-pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 400 0.82rem/1.7 var(--mono); color: var(--muted); background: var(--bg2); border: 1px solid var(--line); padding: 1.25rem var(--pad); max-height: 28rem; overflow: auto; }
+</style>
+<script>
+  type Stage = [string, string, string[], string];
+  const D = JSON.parse(document.getElementById('cv-data')!.textContent!) as {
+    lang: string; ui: Record<string, string>; stages: Stage[]; tests: string[]; crit: string; build: string;
+  };
+  const U = D.ui;
+  const KEY = `rt-game-canvas-${D.lang}-v1`;
+  type St = { name: string; revision: string; stages: { selected: string[]; custom: string[]; notes: string }[]; tests: boolean[] };
+  const blank = (): St => ({ name: '', revision: '', stages: D.stages.map(() => ({ selected: [], custom: [], notes: '' })), tests: [] });
+  let state = blank();
+  try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s && s.stages?.length === D.stages.length) state = s; } catch {}
+  const $ = (id: string) => document.getElementById(id)!;
+  const el = <K extends keyof HTMLElementTagNameMap>(tag: K, txt?: string, cls?: string) => {
+    const x = document.createElement(tag); if (txt !== undefined) x.textContent = txt; if (cls) x.className = cls; return x;
+  };
+  const pad = (i: number) => String(i + 1).padStart(2, '0');
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} update(); };
+
+  // Build one numbered section per stage, in the same markup as the site's Sec component.
+  function sec(num: string, name: string, id: string) {
+    const s = el('section', undefined, 'sec'); s.id = id;
+    const w = el('div', undefined, 'wrap');
+    const idx = el('div', undefined, 'sec-idx'); const st = el('div', undefined, 'sticky');
+    st.append(el('span', num, 'num'), el('span', name, 'name')); idx.append(st);
+    const body = el('div', undefined, 'sec-body');
+    w.append(idx, body); s.append(w);
+    return { s, body };
+  }
+
+  function render() {
+    const wrap = $('cv-stages'); wrap.replaceChildren(); $('cv-nav').replaceChildren();
+    D.stages.forEach((sg, i) => {
+      const a = state.stages[i];
+      const { s, body } = sec(`G+.${pad(i)}`, sg[0], `s${i + 1}`);
+      const link = el('a', pad(i)); link.href = `#s${i + 1}`; link.title = sg[0]; $('cv-nav').append(link);
+      body.append(el('span', `${U.stage} ${pad(i)} / ${D.stages.length}`, 'label'), el('h2', sg[0]), el('p', sg[1], 'lead muted'));
+      const chips = el('div', undefined, 'cv-chips');
+      const draw = () => {
+        chips.replaceChildren();
+        [...sg[2], ...a.custom].forEach((w) => {
+          const b = el('button', w, 'cv-chip'); b.type = 'button';
+          b.setAttribute('aria-pressed', String(a.selected.includes(w)));
+          b.onclick = () => { a.selected = a.selected.includes(w) ? a.selected.filter((v) => v !== w) : [...a.selected, w]; draw(); save(); };
+          chips.append(b);
+        });
+      };
+      draw(); body.append(chips);
+      const row = el('div', undefined, 'cv-row');
+      const input = el('input', undefined, 'cv-in'); input.placeholder = U.addPh; input.setAttribute('aria-label', `${U.addPh} · ${sg[0]}`);
+      const add = el('button', U.add, 'btn ghost small'); add.type = 'button';
+      const insert = () => { const v = input.value.trim(); if (!v) return; if (!sg[2].includes(v) && !a.custom.includes(v)) a.custom.push(v); if (!a.selected.includes(v)) a.selected.push(v); input.value = ''; draw(); save(); };
+      add.onclick = insert; input.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); insert(); } };
+      const rnd = el('button', i === 9 ? U.draw : U.surprise, 'btn ghost small'); rnd.type = 'button';
+      rnd.onclick = () => { const pool = [...sg[2], ...a.custom].filter((v) => !a.selected.includes(v)); if (pool.length) { a.selected.push(pool[Math.floor(Math.random() * pool.length)]); draw(); save(); } };
+      row.append(input, add, rnd); body.append(row);
+      const lab = el('label', sg[3], 'cv-l'); lab.htmlFor = `cv-note${i}`;
+      const notes = el('textarea', undefined, 'cv-in'); notes.id = `cv-note${i}`; notes.value = a.notes; notes.placeholder = U.notesPh;
+      notes.oninput = () => { a.notes = notes.value; save(); };
+      body.append(lab, notes);
+      wrap.append(s);
+    });
+    $('cv-tests').replaceChildren();
+    D.tests.forEach((t, i) => {
+      const l = el('label'); const c = el('input'); c.type = 'checkbox'; c.checked = !!state.tests[i];
+      c.onchange = () => { state.tests[i] = c.checked; save(); };
+      l.append(c, document.createTextNode(t)); $('cv-tests').append(l);
+    });
+    ($('cv-name') as HTMLInputElement).value = state.name;
+    ($('cv-rev') as HTMLTextAreaElement).value = state.revision;
+    update();
+  }
+
+  function brief() {
+    return `${U.briefHead}\n${U.titleLabel}: ${state.name || U.untitled}\n` +
+      D.stages.map((s, i) => `\n${i + 1}. ${s[0]}\n${U.selected}: ${state.stages[i].selected.join(', ') || U.undecided}\n${U.decision}: ${state.stages[i].notes || U.undecided}`).join('\n') +
+      `\n\n${U.critiqueHead}\n` + D.tests.map((t, i) => `${state.tests[i] ? '[x]' : '[ ]'} ${t}`).join('\n') +
+      `\n${U.revisionLabel}: ${state.revision || U.undecided}`;
+  }
+
+  function update() {
+    const done = state.stages.map((a) => a.selected.length > 0 || a.notes.trim() !== '');
+    const n = done.filter(Boolean).length;
+    $('cv-count').textContent = `${n} / ${D.stages.length} ${U.explored} · ${state.tests.filter(Boolean).length} / ${D.tests.length} ${U.checks}`;
+    ($('cv-fill') as HTMLElement).style.width = `${(n / D.stages.length) * 100}%`;
+    $('cv-nav').querySelectorAll('a').forEach((a, i) => a.classList.toggle('done', done[i]));
+    $('cv-preview').textContent = brief();
+  }
+
+  async function copy(t: string) {
+    try { await navigator.clipboard.writeText(t); $('cv-status').textContent = U.copied; }
+    catch { $('cv-status').textContent = U.copyFail; $('cv-preview').textContent = t; }
+  }
+
+  ($('cv-name') as HTMLInputElement).oninput = (e) => { state.name = (e.target as HTMLInputElement).value; save(); };
+  ($('cv-rev') as HTMLTextAreaElement).oninput = (e) => { state.revision = (e.target as HTMLTextAreaElement).value; save(); };
+  $('cv-crit').onclick = () => copy(`${D.crit}\n\n${brief()}`);
+  $('cv-build').onclick = () => copy(`${D.build}\n\n${brief()}`);
+  $('cv-exp').onclick = () => {
+    const u = URL.createObjectURL(new Blob([brief()], { type: 'text/plain;charset=utf-8' }));
+    const a = el('a'); a.href = u; a.download = 'relational-game-concept.txt'; a.click();
+    setTimeout(() => URL.revokeObjectURL(u), 1000); $('cv-status').textContent = U.exported;
+  };
+  $('cv-reset').onclick = () => { if (confirm(U.resetQ)) { state = blank(); save(); render(); } };
+  render();
+</script>

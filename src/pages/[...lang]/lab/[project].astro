@@ -5,6 +5,7 @@ import WorkshopFilm from '../../../components/WorkshopFilm.astro';
 import OneLiner from '../../../components/OneLiner.astro';
 import MirrorMirror from '../../../components/MirrorMirror.astro';
 import GroupBody from '../../../components/GroupBody.astro';
+import ArcadeBody from '../../../components/ArcadeBody.astro';
 import { projects, kinds } from '../../../data/projects';
 import { t, url, num, langFrom } from '../../../lib/i18n';
 export function getStaticPaths() {
@@ -28,7 +29,8 @@ const seo = { title: p.title[lang], description: p.line[lang] };
     {p.key === 'workshop' && <WorkshopFilm lang={lang} title={false} />}
     {p.key === 'oneliner' && <OneLiner lang={lang} />}
     {p.key === 'mirrormirror' && <MirrorMirror lang={lang} />}
-    {!['workshop', 'oneliner', 'mirrormirror'].includes(p.key) && <GroupBody lang={lang} gkey={p.key} />}
+    {p.key === 'ai-arcade' && <ArcadeBody lang={lang} />}
+    {!['workshop', 'oneliner', 'mirrormirror', 'ai-arcade'].includes(p.key) && <GroupBody lang={lang} gkey={p.key} />}
   </Sec>
   <nav class="sec pn" aria-label={back}>
     <div class="wrap pn-row">
