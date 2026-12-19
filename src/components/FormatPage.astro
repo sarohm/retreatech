@@ -11,8 +11,14 @@ const letter = String.fromCharCode(65 + keys.indexOf(key));
 const f = c.formats.items[key] as any;
 const rows = c.pricing.rows.filter((r) => r.format === key);
 const n = `${num('formats')}.${letter}`;
+const home = new URL(url('en'), Astro.site).href;
+const service = {
+  '@type': 'Service', '@id': `${new URL(url(lang, `formats/${key}`), Astro.site).href}#service`,
+  name: `${f.name} · ${c.siteName}`, description: f.subtitle, serviceType: lang === 'he' ? 'סדנה חווייתית' : 'Experiential workshop',
+  provider: { '@id': `${home}#org` }, areaServed: 'IL', inLanguage: ['he', 'en'],
+};
 ---
-<Base lang={lang} page={key} path={`formats/${key}`}>
+<Base lang={lang} page={key} path={`formats/${key}`} schema={[service]}>
   <Sec num={n} name={c.ui.nav.formats} head>
     <a class="label" href={url(lang, 'formats')}><span class="n">{lang === 'he' ? '→' : '←'}</span>{c.ui.nav.formats}</a>
     <h1>{f.name}</h1>
