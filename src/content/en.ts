@@ -96,6 +96,8 @@ export default {
   },
 
   home: {
+    mission: `Experiential retreats and workshops exploring human relationships with technology through making, play and experimentation.`,
+    corePractice: `The core practice`,
     headline: `Build an entity. Meet it. Create with it.`,
     sub: `Workshops, series and retreats where you build a small artificial entity with your own hands — with a body, a voice, light and movement — and learn about it, and about yourself, through the encounter.`,
     intro: `Everyone talks to AI through a screen. Here it gets a body. Over the workshop each participant or team builds one physical entity, teaches it to express emotion, gives it a character, and finally makes music, drawings, dance or a game with it. Along the way we ask one question: what emerges between a person and a machine when they share space, action and history?`,

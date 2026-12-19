@@ -22,7 +22,7 @@ const { lang, page, path = '', closing = true, seo: seoOverride, schema = [] } =
 const c = t(lang);
 const seo = seoOverride ?? (c.seo as Record<string, { title: string; description: string }>)[page];
 const brand = 'RetreaTech';
-const title = page === 'home' ? `${seo.title} · ${brand}` : `${seo.title} · ${c.siteName} · ${brand}`;
+const title = page === 'home' ? `${brand} · ${seo.title}` : `${seo.title} · ${brand} · ${c.siteName}`;
 const other: Lang = lang === 'en' ? 'he' : 'en';
 const nav = Object.entries(c.ui.nav) as [string, string][];
 const active = (key: string) => (page === key || (key === 'formats' && ['intro', 'series', 'retreat', 'organisations'].includes(page)) ? 'page' : undefined);
