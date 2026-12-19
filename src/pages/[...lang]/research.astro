@@ -7,6 +7,7 @@ const lang = langFrom(Astro.params.lang);
 const c = t(lang);
 import Table from '../../components/Table.astro';
 import { asset } from '../../lib/i18n';
+import { collab } from '../../data/collab';
 const r = c.research;
 const n = num('research');
 ---
@@ -59,5 +60,10 @@ const n = num('research');
     <p><a href={url(lang, 'challenges')}>{c.challenges.seeAll}</a></p>
     <p><a href={url(lang, 'game-lab')}>{c.challenges.wipLab}</a></p>
     <p><a href={url(lang, 'lab/ai-arcade')}>{c.challenges.wipArcade}</a></p>
+  </Sec>
+  <Sec num={`${n}.6`} name={collab.label[lang]}>
+    <h2>{collab.title[lang]}</h2>
+    <p class="lead">{collab.lead[lang]}</p>
+    <p><a href={url(lang, 'collaborate')}>{collab.cta[lang]} {lang === 'he' ? '←' : '→'}</a></p>
   </Sec>
 </Base>

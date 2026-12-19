@@ -1,0 +1,41 @@
+---
+// Research collaborations: an open invitation, with no partners claimed.
+import Base from '../../layouts/Base.astro';
+import Sec from '../../components/Sec.astro';
+import { collab as k } from '../../data/collab';
+import { url, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const n = `${num('research')}.R`;
+const seo = { title: k.title[lang], description: k.seo[lang] };
+const arrow = lang === 'he' ? '←' : '→';
+---
+<Base lang={lang} page="research" path="collaborate" seo={seo}>
+  <Sec num={n} name={k.label[lang]} head>
+    <h1>{k.title[lang]}</h1>
+    <p class="lead">{k.lead[lang]}</p>
+    <p class="comment">{k.status[lang]}</p>
+    <p class="actions"><a class="btn" href={url(lang, 'contact')}>{k.cta[lang]}</a></p>
+  </Sec>
+  <Sec num={`${n}.1`} name={k.whoTitle[lang]}>
+    <h2>{k.whoTitle[lang]}</h2>
+    <div class="cells five">{k.who.map((w) => <div class="cell"><h3>{w.t[lang]}</h3><p>{w.d[lang]}</p></div>)}</div>
+  </Sec>
+  <Sec num={`${n}.2`} name={k.bringTitle[lang]}>
+    <h2>{k.bringTitle[lang]}</h2>
+    <div class="cells four">
+      {k.bring.map((b) => <a class="cell" href={url(lang, b.link)}><h3>{b.t[lang]}</h3><p>{b.d[lang]}</p><span class="meta"><span></span><span class="arrow" aria-hidden="true">{arrow}</span></span></a>)}
+    </div>
+  </Sec>
+  <Sec num={`${n}.3`} name={k.waysTitle[lang]}>
+    <div class="split prose">
+      <div><h2>{k.waysTitle[lang]}</h2><ul>{k.ways.map((w) => <li>{w[lang]}</li>)}</ul></div>
+      <div><h2>{k.principlesTitle[lang]}</h2><ul>{k.principles.map((w) => <li>{w[lang]}</li>)}</ul></div>
+    </div>
+  </Sec>
+  <Sec num={`${n}.4`} name={k.cta[lang]}>
+    <h2>{k.cta[lang]}</h2>
+    <p class="lead">{k.ctaText[lang]}</p>
+    <p class="actions"><a class="btn" href={url(lang, 'contact')}>{k.cta[lang]}</a></p>
+  </Sec>
+</Base>
