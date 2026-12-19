@@ -133,6 +133,21 @@ export default {
       { name: `Character`, question: `How does an entity respond to the world?`, channels: `Sensors, camera`, exercise: `The advanced Tamagotchi and a conversation of gestures`, outcome: `An entity with states, needs and a consistent character` },
       { name: `Collaboration`, question: `How does an entity create with us?`, channels: `Microphone, touch screen, camera, servos and game pieces`, exercise: `Music, drawing, dance or a game`, outcome: `A shared creation of human and entity` },
     ],
+    cycle: {
+      name: `The experiment cycle`,
+      title: `Inside each stage: the experiment cycle`,
+      intro: `The three stages are the path the entity takes. Inside each stage, every exercise runs as a small experiment, in the same seven steps. In the intro workshop a cycle can be short; in the series and the retreat there is time to run it again and again.`,
+      steps: [
+        [`Question`, `Each exercise starts from a question, like the stage's own: how does an entity express emotion? How does it respond to the world?`],
+        [`Imagine`, `Before touching the hardware, imagine the entity's answer: sketch it, act it out with your body, play it on paper.`],
+        [`Design`, `Choose the channels and parameters, and decide how much room to give the AI: from fully scripted to free.`],
+        [`Build`, `Wire, code and teach the entity. The base code is ready in advance, and the rest is built together.`],
+        [`Interact`, `Meet the entity: the monologue, the conversation of gestures, the shared creation.`],
+        [`Reflect`, `Look at what happened from four viewpoints: the participant, the entity's log, an observer from another team, and the timing data. Write it in the entity journal.`],
+        [`Iterate`, `Change one thing and run it again. Every version is saved, so you can see how the entity and the relationship changed.`],
+      ],
+      loop: `and back to the question`,
+    },
     stage1: {
       title: `Stage 1 — Expression: the emotional monologue`,
       p: [

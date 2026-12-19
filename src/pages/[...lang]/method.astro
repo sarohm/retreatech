@@ -36,10 +36,28 @@ const n = num('method');
     <Table head={m.stage3.tracksHead} rows={m.stage3.tracks} />
     {m.stage3.p.map((p) => <p>{p}</p>)}
   </Sec>
-  <Sec num={`${n}.4`} name={m.kit.title.split(':')[0]} id="kit">
+  <Sec num={`${n}.4`} name={m.cycle.name} id="cycle">
+    <h2>{m.cycle.title}</h2>
+    <p class="lead">{m.cycle.intro}</p>
+    <ol class="cycle">
+      {m.cycle.steps.map(([name, text], i) => (
+        <li class="cell"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{name}</h3><p>{text}</p></li>
+      ))}
+      <li class="cell cycle-loop" aria-hidden="true"><span class="num">↺</span><p>{m.cycle.loop}</p></li>
+    </ol>
+  </Sec>
+  <Sec num={`${n}.5`} name={m.kit.title.split(':')[0]} id="kit">
     <h2>{m.kit.title}</h2>
     <p class="lead">{m.kit.intro}</p>
     <Table head={m.kit.head} rows={m.kit.rows} center={[2, 3]} />
     <div class="footnote">{m.kit.p.map((p) => <p class="note">{p}</p>)}</div>
   </Sec>
 </Base>
+<style>
+  .cycle { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-inline-start: 1px solid var(--line); }
+  .cycle .num { font-size: 2rem; }
+  .cycle-loop { justify-content: center; align-items: flex-start; }
+  .cycle-loop .num { color: var(--dim); }
+  @media (max-width: 1000px) { .cycle { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .cycle { grid-template-columns: 1fr; } }
+</style>
