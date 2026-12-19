@@ -288,6 +288,19 @@ export default {
     reading: `Further reading: De Jaegher & Di Paolo (2007), Participatory Sense-Making; Martin Buber and Emmanuel Levinas on the relation itself.`,
   },
 
+  branches: {
+    label: `What grows out of it`,
+    title: `What grows out of it`,
+    intro: `Building Entities is the trunk of RetreaTech. These are the branches growing out of it: some already live inside the workshop, some are in development, and some are still ideas. Each one says honestly where it stands.`,
+    status: { inside: `Inside the workshop`, dev: `In development`, past: `Earlier workshops`, idea: `Future idea` },
+    items: [
+      { key: `games`, status: `dev`, title: `Human–AI games`, text: `Digi-physical games where a person plays with an AI or against it, and the open question of how to make it a fair fight. Today it is the game track in the workshop's third stage.`, links: [[`Relational Game Lab`, `game-lab`], [`AI Arcade`, `lab/ai-arcade`]] },
+      { key: `partner`, status: `inside`, title: `AI as a creative partner`, text: `Music, drawing, dance and play made together with an entity, in the collaboration stage, and experiments in co-creation that go on outside the workshop.`, links: [[`OneLiner`, `lab/oneliner`], [`MirrorMirror`, `lab/mirrormirror`]] },
+      { key: `making`, status: `past`, title: `Physical–digital making`, text: `Workshops in animatronics, toy hacking and digi-physical games, from years of teaching and building. They are where the hands-on method comes from.`, links: [[`Animatronics`, `lab/animatronics`], [`Toy hacking`, `lab/toy-hacking`]] },
+      { key: `org`, status: `idea`, title: `Making and organisational innovation`, text: `Maker practices as a way for teams to think, experiment and innovate together, drawing on experience building makers programmes in organisations.`, links: [] },
+    ],
+  },
+
   challenges: {
     label: `Open challenges`,
     title: `Open challenges`,

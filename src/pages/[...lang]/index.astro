@@ -62,6 +62,20 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
     <p class="muted">{c.formats.intro}</p>
     <FormatCards lang={lang} />
   </Sec>
+  <Sec num="+" name={c.branches.label}>
+    <h2>{c.branches.title}</h2>
+    <p class="muted" style="max-width:62ch">{c.branches.intro}</p>
+    <div class="cells four branches">
+      {c.branches.items.map((b) => (
+        <div class="cell">
+          <span class:list={['status', b.status]}>{c.branches.status[b.status as keyof typeof c.branches.status]}</span>
+          <h3>{b.title}</h3>
+          <p>{b.text}</p>
+          {b.links.length > 0 && <span class="meta">{b.links.map(([label, path]) => <a href={url(lang, path)}>{label}</a>)}</span>}
+        </div>
+      ))}
+    </div>
+  </Sec>
   <Sec num="Q" name={c.challenges.label}>
     <span class="label"><span class="n">●</span>{c.challenges.flagship}</span>
     <h2 style="max-width:22ch">{c.challenges.homeTitle}</h2>
