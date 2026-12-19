@@ -428,6 +428,19 @@ export default {
 
   about: {
     title: `About`,
+    rtTitle: `About RetreaTech`,
+    rt: [
+      `RetreaTech develops educational tools and creative practices that let anyone take part in shaping our relationship with technology, not only the people who build it.`,
+      `The claim at its heart: the qualities that surface when people make, play and experiment with technology are the basis of what economy, society and culture are becoming in the age of AI. Because they revolve around experience, their measures are porous rather than rigid, and they touch something elusive more than something well defined.`,
+      `RetreaTech sets out to examine this through processes of development: workshops, retreats and experiments. It starts with building entities, and with studying the relationship between people and machines through a new prism, one that suits the in-between era we live in.`,
+    ],
+    rtDoesTitle: `What RetreaTech does`,
+    rtDoes: [
+      [`Workshops, series and retreats`, `formats`],
+      [`An open lab of experiments`, `lab`],
+      [`Open challenges for the workshops`, `challenges`],
+      [`Tools, like the Relational Game Lab`, `game-lab`],
+    ],
     whoTitle: `Who it's for`,
     who: [
       `Designers — interaction, product, experience`,
@@ -446,7 +459,7 @@ export default {
       `An entity journal and video documentation of the process`,
       `Familiarity with research tools you can apply to any project`,
     ],
-    facTitle: `The facilitator: Saron Paz`,
+    facTitle: `Founder and facilitator: Saron Paz`,
     fac: [
       `Saron Paz is a designer, educator and lab builder working where material, code and artificial intelligence meet. He led the Makers team at monday.com, headed a department at Bezalel Academy of Arts and Design, and has set up labs and innovation spaces. His work spans experience and interaction design, learning programmes, rapid prototyping with AI, and public projects and exhibitions — including AI-collaborative drawing and public clocks.`,
       `The workshops are part of Saron's ongoing research on building entities: how presence, character and relationships between people and machines are designed, and what is created in the space between them.`,

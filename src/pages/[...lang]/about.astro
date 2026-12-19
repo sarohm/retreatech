@@ -11,13 +11,27 @@ const n = num('about');
 ---
 <Base lang={lang} page="about" path="about">
   <Sec num={n} name={c.ui.nav.about} head><h1>{a.title}</h1></Sec>
-  <Sec num={`${n}.1`} name={a.whoTitle}>
+  <Sec num={`${n}.1`} name={a.rtTitle} id="retreatech">
+    <div class="split">
+      <div>
+        <h2>{a.rtTitle}</h2>
+        {a.rt.map((p, i) => <p class={i === 0 ? 'lead' : 'muted'}>{p}</p>)}
+      </div>
+      <div>
+        <h3 style="margin-top:0">{a.rtDoesTitle}</h3>
+        <div class="cells" style="grid-template-columns:1fr;margin-top:1rem">
+          {a.rtDoes.map(([label, path]) => <a class="cell" href={url(lang, path)} style="flex-direction:row;justify-content:space-between;align-items:center"><span>{label}</span><span class="arrow" aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></a>)}
+        </div>
+      </div>
+    </div>
+  </Sec>
+  <Sec num={`${n}.2`} name={a.whoTitle}>
     <div class="split prose">
       <div><h2>{a.whoTitle}</h2><ul>{a.who.map((x) => <li>{x}</li>)}</ul><p class="note">{a.whoNote}</p></div>
       <div><h2>{a.takeTitle}</h2><ul>{a.take.map((x) => <li>{x}</li>)}</ul></div>
     </div>
   </Sec>
-  <Sec num={`${n}.2`} name={a.facTitle.split(':')[0]} id="facilitator">
+  <Sec num={`${n}.3`} name={a.facTitle.split(':')[0]} id="facilitator">
     <div class="split" style="align-items:center">
       <div>
         <h2>{a.facTitle}</h2>
