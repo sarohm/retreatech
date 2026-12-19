@@ -100,7 +100,7 @@ export default {
     corePractice: `The core practice`,
     headline: `Build an entity. Meet it. Create with it.`,
     sub: `Workshops, series and retreats where you build a small artificial entity with your own hands — with a body, a voice, light and movement — and learn about it, and about yourself, through the encounter.`,
-    intro: `Everyone talks to AI through a screen. Here it gets a body. Over the workshop each participant or team builds one physical entity, teaches it to express emotion, gives it a character, and finally makes music, drawings, dance or a game with it. Along the way we ask one question: what emerges between a person and a machine when they share space, action and history?`,
+    intro: `Everyone talks to AI through a screen. Here it gets a body. Over the workshop each participant or team builds one physical entity, teaches it to express emotion, gives it a character, and finally makes music, drawings, dance, theatre or a game with it. Along the way we ask one question: what emerges between a person and a machine when they share space, action and history?`,
     stats: [[`3`, `stages, one entity`], [`24h`, `in the full series`], [`4`, `ways to take part`]],
     comments: [`a small AI with a body: voice, light, movement`, `4-hour intro · 8-session series · 3-day retreat`],
     words: [`Expression`, `Character`, `Collaboration`],
@@ -117,9 +117,10 @@ export default {
     sections: [
       { title: `What is an entity?`, text: `An entity is a small object connected to artificial intelligence, with a body: a microcontroller, a small screen, a speaker, lights, sensors, and sometimes motors and a camera. It is not a humanoid robot and not a voice assistant. It is a character: it has a way of expressing itself, internal states that change, and responses shaped by what happens around it.` },
       { title: `Why build one?`, text: `When you build an entity yourself, you discover what makes us believe that "someone" is in front of us. A rhythm of light, a pause before a response, a small tilt of the head — these create presence, not words. The workshop turns big questions about AI into questions of design, material and code that you can touch.` },
-      { title: `The Third Space`, text: `Instead of asking only whether the machine "feels" or "thinks", we study three things: the person, the entity, and the space created between them. A shared dance, a drawing neither side would have made alone, a game played together or against each other, a private language of gestures that grows over weeks — these are phenomena of the encounter itself. The workshops are built so that this encounter becomes the raw material, and so we can look at it with research tools.` },
+      { title: `The Third Space`, text: `Instead of asking only whether the machine "feels" or "thinks", we study three things: the person, the entity, and the space created between them. A shared dance, a drawing neither side would have made alone, a scene improvised together, a game played together or against each other, a private language of gestures that grows over weeks — these are phenomena of the encounter itself. The workshops are built so that this encounter becomes the raw material, and so we can look at it with research tools.` },
       { title: `What this is not`, text: `This is not a coding course and not a tech demo. No prior knowledge of electronics or AI is needed. And it makes no claim that machines are conscious: we examine what emerges in the encounter without assuming the answer in advance.` },
       { title: `Digi-physical games`, text: `From Rube Goldberg machines to multiplayer social games, designing and building games is how we learn what happens where the digital meets the physical: how technology, experience and story connect, and how the experience economy works. Every move we make passes through that understanding.` },
+      { title: `Theatre runs through it`, text: `Much of the method is theatre without the name. The series opens with bodystorming, a technique that comes from drama. In the first stage the entity performs an emotional monologue; in the second it gets a character, with states and needs; in the third the person and the entity can improvise a scene together, and every format ends in a performance. Theatre gives the workshop its language: presence, timing, character, and an audience that believes there is someone on stage.` },
     ],
     thirdSpace: [`Person`, `Entity`, `The space between`],
   },
@@ -131,7 +132,7 @@ export default {
     stages: [
       { name: `Expression`, question: `How does an entity express emotion?`, channels: `Light, sound, movement, animation on a small screen`, exercise: `The emotional monologue`, outcome: `An entity with its own expressive language` },
       { name: `Character`, question: `How does an entity respond to the world?`, channels: `Sensors, camera`, exercise: `The advanced Tamagotchi and a conversation of gestures`, outcome: `An entity with states, needs and a consistent character` },
-      { name: `Collaboration`, question: `How does an entity create with us?`, channels: `Microphone, touch screen, camera, servos and game pieces`, exercise: `Music, drawing, dance or a game`, outcome: `A shared creation of human and entity` },
+      { name: `Collaboration`, question: `How does an entity create with us?`, channels: `Microphone, touch screen, camera, servos and game pieces`, exercise: `Music, drawing, dance, theatre or a game`, outcome: `A shared creation of human and entity` },
     ],
     cycle: {
       name: `The experiment cycle`,
@@ -174,13 +175,14 @@ export default {
       ],
     },
     stage3: {
-      title: `Stage 3 — Collaboration: four tracks`,
+      title: `Stage 3 — Collaboration: five tracks`,
       intro: `The entity becomes a creative partner. Each team chooses one track:`,
       tracksHead: [`Track`, `Input`, `Output`, `How you create`],
       tracks: [
         [`Music`, `Microphone`, `Speaker`, `The person plays a motif, the entity answers, develops and varies it; it also tries to predict the next motif`],
         [`Drawing`, `Touch screen`, `Touch screen`, `Drawing in turns: a line by the person, a continuation by the entity. Both can change and erase, and every version is saved`],
         [`Dance`, `Camera`, `Servos`, `The entity reads movement and answers in movement — mirror, echo or counterpoint — under shared control, with no score and no winner`],
+        [`Theatre`, `Microphone and camera`, `Voice, light and movement`, `Person and entity improvise a short scene together. The entity reacts to what is said and to timing, offers an action, or refuses and surprises. The scene grows into the closing performance`],
         [`Game`, `Buttons, sensors and game pieces`, `Light, sound and servos`, `Person and entity play a short digi-physical game, together or against each other. The entity locks its move before the person acts, the rules and limits are visible, and each round ends with a result both sides can see. The goal is a game that feels fair`],
       ],
       p: [
@@ -203,7 +205,7 @@ export default {
         [`Enclosure materials`, `Body and character`, `Basic`, `Full`],
       ],
       p: [
-        `Shared studio equipment for stage 3: touch screens for the drawing track, a camera rig and extra servos for the dance track, big buttons, lights and simple sensors for the game track, and a Raspberry Pi or Mac that runs the experiments and the documentation.`,
+        `Shared studio equipment for stage 3: touch screens for the drawing track, a camera rig and extra servos for the dance track, a microphone and a stage corner with lights for the theatre track, big buttons, lights and simple sensors for the game track, and a Raspberry Pi or Mac that runs the experiments and the documentation.`,
         `The layers: the controller on the entity handles movement and safety in real time; the AI model runs through an API with a memory we build for the entity; the orchestrating computer runs the experiments and saves every version.`,
       ],
     },
@@ -237,7 +239,7 @@ export default {
         [`2`, `Experiment`, `The same monologue at three levels of AI freedom; observers from another team`],
         [`3`, `Workshop`, `Character: states, needs, sensors and camera`],
         [`4`, `Experiment`, `A week of absence: the entity acts alone, then reunion and a conversation of gestures`],
-        [`5`, `Workshop`, `Collaboration: music, drawing, dance or a game`],
+        [`5`, `Workshop`, `Collaboration: music, drawing, dance, theatre or a game`],
         [`6`, `Experiment`, `Comparison with a simple algorithm or a recording, and swapping partners between teams`],
         [`7`, `Closing`, `The entities' performance and a closing conversation`],
       ],
@@ -254,7 +256,7 @@ export default {
       table: [
         [`1 — Expression`, `Introductions, bodystorming, the wheel of emotions`, `Assembly and the emotional monologue`, `Monologue screening`],
         [`2 — Character`, `States, needs and sensors`, `Conversation of gestures and swapping entities`, `The entity stays alone for the night`],
-        [`3 — Collaboration`, `Morning reunion with the entity; music, drawing, dance or a game`, `Building the performance`, `Performance and closing conversation`],
+        [`3 — Collaboration`, `Morning reunion with the entity; music, drawing, dance, theatre or a game`, `Building the performance`, `Performance and closing conversation`],
       ],
       facts: [`Length: 3 days, 2 nights`, `Participants: 10–16`, `Includes accommodation, meals and a full kit`],
       practical: ["The whole path condensed into three immersive days, where the nights become part of the experiment.", "Anyone who wants deep immersion, away from the routine; also teams.", "3 days, 2 nights", "10–16", "None. The base code is ready in advance and nothing needs soldering.", "A laptop with a USB port and personal things for two nights. Everything else is provided.", "Your entity and the full kit, and the closing performance. Accommodation and meals are included.", "Register with the form below. Cancellation terms are on the pricing page."],
@@ -285,6 +287,7 @@ export default {
       [`The Third Creation`, `What is created that neither side would make alone?`, `Stage 3, drawing track`],
       [`The Mirror`, `Does the entity learn to predict its specific partner?`, `Stage 3, music track`],
       [`Fair Play`, `Can a person and an entity play a fair game, with or against each other?`, `Stage 3, game track`],
+      [`The Scene`, `Does a shared scene hold when the entity improvises, and who leads it?`, `Stage 3, theatre track`],
     ],
     toolsTitle: `Research tools`,
     tools: [
@@ -316,7 +319,7 @@ export default {
     status: { inside: `Inside the workshop`, dev: `In development`, past: `Earlier workshops`, idea: `Future idea` },
     items: [
       { key: `games`, status: `dev`, title: `Human–AI games`, text: `Digi-physical games where a person plays with an AI or against it, and the open question of how to make it a fair fight. Today it is the game track in the workshop's third stage.`, links: [[`Relational Game Lab`, `game-lab`], [`AI Arcade`, `lab/ai-arcade`]] },
-      { key: `partner`, status: `inside`, title: `AI as a creative partner`, text: `Music, drawing, dance and play made together with an entity, in the collaboration stage, and experiments in co-creation that go on outside the workshop.`, links: [[`OneLiner`, `lab/oneliner`], [`MirrorMirror`, `lab/mirrormirror`]] },
+      { key: `partner`, status: `inside`, title: `AI as a creative partner`, text: `Music, drawing, dance, theatre and play made together with an entity, in the collaboration stage, and experiments in co-creation that go on outside the workshop.`, links: [[`OneLiner`, `lab/oneliner`], [`MirrorMirror`, `lab/mirrormirror`]] },
       { key: `making`, status: `past`, title: `Physical–digital making`, text: `Workshops in animatronics, toy hacking and digi-physical games, from years of teaching and building. They are where the hands-on method comes from.`, links: [[`Animatronics`, `lab/animatronics`], [`Toy hacking`, `lab/toy-hacking`]] },
       { key: `org`, status: `idea`, title: `Making and organisational innovation`, text: `Maker practices as a way for teams to think, experiment and innovate together, drawing on experience building makers programmes in organisations.`, links: [] },
     ],
@@ -462,7 +465,7 @@ export default {
       [`Open challenges for the workshops`, `challenges`],
       [`Tools, like the Relational Game Lab`, `game-lab`],
     ],
-    audiences: [["Organisations and teams", "Innovation teams and design departments: a team day, a short series or a team retreat, tailored to your goal, or an opening talk with a live demo of entities.", "formats/organisations", "For organisations"], ["Education", "Teachers, educators and facilitators who want to bring AI into the classroom through the hands. A discount for students and educators; institutions can add training staff to teach the method.", "formats/series", "The Series"], ["Academia and research", "Researchers and students in design, cognitive science and social robotics. Every workshop is also a lab, with experiments, research tools and documentation made with consent.", "research", "Research"], ["Creative professionals", "Designers and artists working with technology, movement, sound or installation. In the collaboration stage the entity becomes a creative partner: music, drawing, dance or a game.", "method#collaboration", "The method"], ["Individuals and communities", "Anyone curious, including engineers and developers who want to meet AI from the human side. Start with a 4-hour intro, then go on to the series or the retreat. Pairs who register together get 10% off.", "formats/intro", "Intro workshop"]],
+    audiences: [["Organisations and teams", "Innovation teams and design departments: a team day, a short series or a team retreat, tailored to your goal, or an opening talk with a live demo of entities.", "formats/organisations", "For organisations"], ["Education", "Teachers, educators and facilitators who want to bring AI into the classroom through the hands. A discount for students and educators; institutions can add training staff to teach the method.", "formats/series", "The Series"], ["Academia and research", "Researchers and students in design, cognitive science and social robotics. Every workshop is also a lab, with experiments, research tools and documentation made with consent.", "research", "Research"], ["Creative professionals", "Designers and artists working with technology, movement, sound or installation. In the collaboration stage the entity becomes a creative partner: music, drawing, dance, theatre or a game.", "method#collaboration", "The method"], ["Individuals and communities", "Anyone curious, including engineers and developers who want to meet AI from the human side. Start with a 4-hour intro, then go on to the series or the retreat. Pairs who register together get 10% off.", "formats/intro", "Intro workshop"]],
     whoTitle: `Who it's for`,
     who: [
       `Designers — interaction, product, experience`,

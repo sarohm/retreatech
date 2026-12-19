@@ -26,7 +26,7 @@ export const collab = {
   bringTitle: { en: 'What RetreaTech brings', he: 'מה RetreaTech מביא' } as L,
   bring: [
     { t: { en: 'A field setting', he: 'שדה מחקר' }, d: { en: 'Workshops, series and retreats where people build an entity and live with it for days or weeks.', he: 'סדנאות, סדרות וריטריטים שבהם אנשים בונים ישות וחיים איתה ימים או שבועות.' }, link: 'formats' },
-    { t: { en: 'Defined experiments', he: 'ניסויים מוגדרים' }, d: { en: 'Eight experiments built into the three stages, from Body First to Fair Play.', he: 'שמונה ניסויים שבנויים לתוך שלושת השלבים, מ־Body First ועד המשחק ההוגן.' }, link: 'research' },
+    { t: { en: 'Defined experiments', he: 'ניסויים מוגדרים' }, d: { en: 'Nine experiments built into the three stages, from Body First to Fair Play and The Scene.', he: 'תשעה ניסויים שבנויים לתוך שלושת השלבים, מ־Body First ועד המשחק ההוגן והסצנה.' }, link: 'research' },
     { t: { en: 'Working instruments', he: 'כלים עובדים' }, d: { en: 'OneLiner, which logs every line and pause in shared drawing, and the Relational Game Lab canvas.', he: 'OneLiner, שמתעד כל קו וכל השהיה ברישום משותף, והמכוון של מעבדת המשחק היחסי.' }, link: 'lab/oneliner' },
     { t: { en: 'Open questions', he: 'שאלות פתוחות' }, d: { en: 'Open challenges for the workshops, led by fair play between a person and an AI.', he: 'אתגרים פתוחים לסדנאות, ובראשם משחק הוגן בין אדם לבינה מלאכותית.' }, link: 'challenges' },
   ],
