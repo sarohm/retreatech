@@ -6,6 +6,7 @@ import OneLiner from '../../../components/OneLiner.astro';
 import MirrorMirror from '../../../components/MirrorMirror.astro';
 import GroupBody from '../../../components/GroupBody.astro';
 import ArcadeBody from '../../../components/ArcadeBody.astro';
+import CaseNotes from '../../../components/CaseNotes.astro';
 import { projects, kinds } from '../../../data/projects';
 import { t, url, num, langFrom } from '../../../lib/i18n';
 export function getStaticPaths() {
@@ -26,6 +27,7 @@ const seo = { title: p.title[lang], description: p.line[lang] };
     <a class="label" href={url(lang, 'lab')}><span class="n">{lang === 'he' ? '→' : '←'}</span>{back}</a>
     <h1>{p.title[lang]}</h1>
     <p class="comment">{kinds[p.kind].one[lang]} · {p.years}</p>
+    <CaseNotes lang={lang} pkey={p.key} />
     {p.key === 'workshop' && <WorkshopFilm lang={lang} title={false} />}
     {p.key === 'oneliner' && <OneLiner lang={lang} />}
     {p.key === 'mirrormirror' && <MirrorMirror lang={lang} />}

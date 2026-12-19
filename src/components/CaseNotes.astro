@@ -1,0 +1,37 @@
+---
+// Case notes for a lab experiment: fixed fields, shown only when documented.
+import { notes, labels } from '../data/casenotes';
+import type { Lang } from '../lib/i18n';
+const { lang, pkey } = Astro.props as { lang: Lang; pkey: string };
+const n = notes[pkey];
+const rows = n ? (['question', 'process', 'outputs'] as const).filter((k) => n[k]) : [];
+---
+{n && (
+  <div class="cn">
+    <h2>{labels.title[lang]}</h2>
+    <dl class="cn-list">
+      {rows.map((k) => <div><dt>{labels[k][lang]}</dt><dd>{n[k]![lang]}</dd></div>)}
+      {n.seen && (
+        <div><dt>{labels.seen[lang]}</dt><dd>
+          <ul>{n.seen.map((s) => <li><span class:list={['cn-kind', s.kind]}>{labels.kinds[s.kind][lang]}</span>{s.text[lang]}</li>)}</ul>
+        </dd></div>
+      )}
+      {n.hard && <div><dt>{labels.hard[lang]}</dt><dd>{n.hard[lang]}</dd></div>}
+      {n.next && <div><dt>{labels.next[lang]}</dt><dd>{n.next[lang]}</dd></div>}
+    </dl>
+    <p class="note cn-note">{labels.note[lang]}</p>
+  </div>
+)}
+<style>
+  .cn { margin: 2rem 0 3.5rem; }
+  .cn-list { margin: 1.25rem 0 0; border-top: 1px solid var(--line); max-width: 85ch; }
+  .cn-list > div { display: grid; grid-template-columns: minmax(8rem, 11rem) 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .cn-list dt { color: var(--muted); font-size: 0.92rem; }
+  .cn-list dd { margin: 0; }
+  .cn-list ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .cn-kind { display: inline-block; margin-inline-end: 0.6rem; font: 400 0.7rem/1 var(--mono); padding: 0.3rem 0.45rem; border: 1px solid var(--line2); color: var(--muted); vertical-align: 0.15em; }
+  .cn-kind.logged { border-color: var(--amber); color: var(--amber); }
+  .cn-kind.reading { border-style: dashed; }
+  .cn-note { color: var(--dim); font-size: 0.85rem; max-width: 70ch; margin-top: 1rem; }
+  @media (max-width: 640px) { .cn-list > div { grid-template-columns: 1fr; gap: 0.25rem; } }
+</style>
