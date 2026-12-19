@@ -212,6 +212,8 @@ export default {
   formats: {
     title: `Formats`,
     intro: `Four ways to take part. All follow the same method and differ in depth and length.`,
+    practicalTitle: `Practical info`,
+    practicalLabels: ["Goal", "Who it is for", "Length", "Participants", "Prior knowledge", "What to bring", "What you take away", "Booking"],
     items: {
     intro: {
       key: `intro`,
@@ -220,6 +222,7 @@ export default {
       summary: `A single 4-hour session. Build a basic entity and run an emotional monologue.`,
       text: [`A single 4-hour session. You build a basic entity and run an emotional monologue (stage 1), with a taste of the conversation of gestures. Right for anyone who wants to try before committing, and for events and festivals.`],
       facts: [`Length: 4 hours`, `Participants: 8–16, in pairs`, `The entity stays at the workshop; you can buy the kit at the end`],
+      practical: ["Try building an entity and meet the method in a single session.", "Anyone curious who wants to try before committing; also events and festivals.", "4 hours", "8–16, working in pairs", "None. The base code is ready in advance and nothing needs soldering.", "A laptop with a USB port. Everything else is provided.", "A basic entity running its emotional monologue (stage 1), and a taste of the conversation of gestures. You can buy the kit at the end.", "Register with the form below. Cancellation terms are on the pricing page."],
     },
     series: {
       key: `series`,
@@ -239,6 +242,7 @@ export default {
         [`7`, `Closing`, `The entities' performance and a closing conversation`],
       ],
       facts: [`Length: 8 sessions × 3 hours = 24 hours`, `Participants: 8–14, in teams of 2`, `The full kit is yours to keep`],
+      practical: ["Go the full path: build one entity through all three stages, and test each layer in an experiment the following week.", "Designers, artists, educators, engineers and researchers who want time and depth.", "8 weekly sessions × 3 hours = 24 hours", "8–14, in teams of 2", "None. The base code is ready in advance and nothing needs soldering.", "A laptop with a USB port. Everything else is provided.", "Your entity and the full kit to keep, an entity journal and documentation of the process.", "Register with the form below. Early-bird price up to 6 weeks before the start; cancellation terms are on the pricing page."],
     },
     retreat: {
       key: `retreat`,
@@ -253,6 +257,7 @@ export default {
         [`3 — Collaboration`, `Morning reunion with the entity; music, drawing, dance or a game`, `Building the performance`, `Performance and closing conversation`],
       ],
       facts: [`Length: 3 days, 2 nights`, `Participants: 10–16`, `Includes accommodation, meals and a full kit`],
+      practical: ["The whole path condensed into three immersive days, where the nights become part of the experiment.", "Anyone who wants deep immersion, away from the routine; also teams.", "3 days, 2 nights", "10–16", "None. The base code is ready in advance and nothing needs soldering.", "A laptop with a USB port and personal things for two nights. Everything else is provided.", "Your entity and the full kit, and the closing performance. Accommodation and meals are included.", "Register with the form below. Cancellation terms are on the pricing page."],
     },
     organisations: {
       key: `organisations`,
@@ -261,6 +266,7 @@ export default {
       summary: `A tailored version for teams, schools, museums and conferences: one day, a short series, or a team retreat.`,
       text: [`A tailored version for innovation teams, design departments, art and design schools, museums and conferences: one day, a short series, or a team retreat. Can include an opening talk, an exhibition of the entities, or training staff to teach the method.`],
       facts: [],
+      practical: ["Tailored to the team's goal: hands-on understanding of AI, innovation and experimentation, or training staff to teach the method.", "Innovation teams, design departments, art and design schools, museums and conferences.", "A 6-hour team day, a series of 4–8 sessions, or a 60–90 minute opening talk", "Up to 16 per group (the talk has no limit)", "None. The base code is ready in advance and nothing needs soldering.", "Laptops for the participants. We bring the kits and the facilitation.", "Kits and documentation; in a series, also a summary report. Optionally, an exhibition of the entities.", "Send an inquiry with the form below and we will come back with a proposal."],
     },
     },
   },
@@ -456,6 +462,7 @@ export default {
       [`Open challenges for the workshops`, `challenges`],
       [`Tools, like the Relational Game Lab`, `game-lab`],
     ],
+    audiences: [["Organisations and teams", "Innovation teams and design departments: a team day, a short series or a team retreat, tailored to your goal, or an opening talk with a live demo of entities.", "formats/organisations", "For organisations"], ["Education", "Teachers, educators and facilitators who want to bring AI into the classroom through the hands. A discount for students and educators; institutions can add training staff to teach the method.", "formats/series", "The Series"], ["Academia and research", "Researchers and students in design, cognitive science and social robotics. Every workshop is also a lab, with experiments, research tools and documentation made with consent.", "research", "Research"], ["Creative professionals", "Designers and artists working with technology, movement, sound or installation. In the collaboration stage the entity becomes a creative partner: music, drawing, dance or a game.", "method#collaboration", "The method"], ["Individuals and communities", "Anyone curious, including engineers and developers who want to meet AI from the human side. Start with a 4-hour intro, then go on to the series or the retreat. Pairs who register together get 10% off.", "formats/intro", "Intro workshop"]],
     whoTitle: `Who it's for`,
     who: [
       `Designers — interaction, product, experience`,

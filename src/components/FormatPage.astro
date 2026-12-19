@@ -26,17 +26,30 @@ const service = {
     {f.text.map((p: string) => <p class="lead">{p}</p>)}
     {f.facts.length > 0 && <ul class="facts">{f.facts.map((x: string) => <li>{x}</li>)}</ul>}
   </Sec>
+  <Sec num={`${n}.1`} name={c.formats.practicalTitle} id="practical">
+    <h2>{c.formats.practicalTitle}</h2>
+    <dl class="practical">
+      {c.formats.practicalLabels.map((label: string, i: number) => <div><dt>{label}</dt><dd>{f.practical[i]}</dd></div>)}
+    </dl>
+  </Sec>
   {f.table && (
-    <Sec num={`${n}.1`} name={f.name}>
+    <Sec num={`${n}.2`} name={f.name}>
       <Table head={f.tableHead} rows={f.table} />
     </Sec>
   )}
-  <Sec num={`${n}.${f.table ? 2 : 1}`} name={c.pricing.title}>
+  <Sec num={`${n}.${f.table ? 3 : 2}`} name={c.pricing.title}>
     <h2>{c.pricing.title}</h2>
     <Table head={c.pricing.head} rows={rows.map((r) => r.cells)} />
     <p class="note">{c.pricing.note} <a href={url(lang, 'pricing')}>{c.ui.readMore}</a></p>
   </Sec>
-  <Sec num={`${n}.${f.table ? 3 : 2}`} name={key === 'organisations' ? c.forms.organisations.title : c.forms.registration.title}>
+  <Sec num={`${n}.${f.table ? 4 : 3}`} name={key === 'organisations' ? c.forms.organisations.title : c.forms.registration.title}>
     <div style="max-width:720px"><Form lang={lang} kind={key === 'organisations' ? 'organisations' : 'registration'} format={key} /></div>
   </Sec>
 </Base>
+<style>
+  .practical { margin: 1.5rem 0 0; border-top: 1px solid var(--line); max-width: 80ch; }
+  .practical > div { display: grid; grid-template-columns: minmax(8rem, 13rem) 1fr; gap: 1rem; padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+  .practical dt { color: var(--muted); font-size: 0.92rem; }
+  .practical dd { margin: 0; }
+  @media (max-width: 640px) { .practical > div { grid-template-columns: 1fr; gap: 0.2rem; } }
+</style>

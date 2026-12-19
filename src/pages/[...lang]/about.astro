@@ -26,10 +26,14 @@ const n = num('about');
     </div>
   </Sec>
   <Sec num={`${n}.2`} name={a.whoTitle}>
-    <div class="split prose">
-      <div><h2>{a.whoTitle}</h2><ul>{a.who.map((x) => <li>{x}</li>)}</ul><p class="note">{a.whoNote}</p></div>
-      <div><h2>{a.takeTitle}</h2><ul>{a.take.map((x) => <li>{x}</li>)}</ul></div>
+    <h2>{a.whoTitle}</h2>
+    <div class="cells three">
+      {a.audiences.map(([name, text, path, link]) => (
+        <a class="cell" href={url(lang, path.split('#')[0]) + (path.includes('#') ? '#' + path.split('#')[1] : '')}><h3>{name}</h3><p>{text}</p><span class="meta"><span>{link}</span><span class="arrow" aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></span></a>
+      ))}
     </div>
+    <p class="note" style="margin-top:1.5rem">{a.whoNote}</p>
+    <div class="prose" style="margin-top:3rem"><h2>{a.takeTitle}</h2><ul>{a.take.map((x) => <li>{x}</li>)}</ul></div>
   </Sec>
   <Sec num={`${n}.3`} name={a.facTitle.split(':')[0]} id="facilitator">
     <div class="split" style="align-items:center">
