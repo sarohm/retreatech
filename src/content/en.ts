@@ -370,7 +370,7 @@ export default {
         title: `One entity, many players`,
         q: `In a multiplayer social game, can an entity be the game master or the referee, and will the players trust it?`,
         why: `Social games run on trust. An AI referee tests what people accept from a machine when the stakes are shared.`,
-        levers: [`A field game like SimonSays, run by an entity.`, `Rules the entity can bend, openly or not.`, `Let the players vote the referee out.`],
+        levers: [`A field game for many players, run by an entity.`, `Rules the entity can bend, openly or not.`, `Let the players vote the referee out.`],
       },
       {
         key: `chain`,
