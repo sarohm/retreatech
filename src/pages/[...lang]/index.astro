@@ -80,7 +80,7 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
   <Sec num="P" name={arts.label[lang]}>
     <h2>{arts.title[lang]}</h2>
     <p class="lead">{arts.homeText[lang]}</p>
-    <p class="actions"><a class="btn" href={url(lang, 'arts/session')}>{arts.play[lang]}</a><a class="btn ghost" href={url(lang, 'arts')}>{arts.homeLink[lang]}</a></p>
+    <p class="actions"><a class="btn" href={url(lang, 'arts/session')}>{arts.playMusic[lang]}</a><a class="btn" href={url(lang, 'arts/drawing')}>{arts.playDraw[lang]}</a><a class="btn ghost" href={url(lang, 'arts')}>{arts.homeLink[lang]}</a></p>
   </Sec>
   <Sec num="Q" name={c.challenges.label}>
     <span class="label"><span class="n">●</span>{c.challenges.flagship}</span>

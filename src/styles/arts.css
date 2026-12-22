@@ -1,0 +1,70 @@
+/* Shared by the playable arts (/arts/session/, /arts/drawing/). */
+#ss [hidden] { display: none !important; }
+.ss-status { min-height: 1.6em; color: var(--amber); margin: 1rem 0 0; }
+.ss-slot { align-items: flex-start; }
+.ss-slot.on { box-shadow: inset 0 0 0 1px var(--amber); }
+.ss-slot .ss-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: auto; padding-top: 0.75rem; }
+.ss-slot input[type='file'] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.ss-slot label.btn:focus-within { outline: 1px solid var(--amber); outline-offset: 3px; }
+.ss-one { min-height: 0; max-width: 24rem; }
+.ss-two { min-height: 4.5rem; }
+.ss-traits { border-top: 1px solid var(--line); margin-top: 2rem; }
+.ss-trait { border: 0; border-bottom: 1px solid var(--line); margin: 0; padding: 1.1rem 0; min-width: 0; }
+.ss-trait legend { float: inline-start; padding: 0.4rem 0; margin-inline-end: 1.5rem; width: 17rem; max-width: 100%; }
+.ss-trait div { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ss-trait label { cursor: pointer; position: relative; }
+.ss-trait input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ss-trait span { display: block; padding: 0.45rem 0.85rem; border: 1px solid var(--line2); }
+.ss-trait label:hover span { border-color: var(--ink); }
+.ss-trait input:checked + span { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+.ss-trait input:focus-visible + span { outline: 1px solid var(--amber); outline-offset: 3px; }
+@media (max-width: 700px) { .ss-trait legend { float: none; width: auto; } }
+.ss-card { border: 1px solid var(--line2); padding: 1.25rem 1.5rem; margin: 0 0 1.5rem; max-width: 70ch; }
+.ss-short { margin: 1.5rem 0; border-color: var(--amber); }
+.ss-card h3 { color: var(--amber); }
+.ss-card p { margin: 0 0 0.5rem; white-space: pre-line; overflow-wrap: anywhere; }
+.ss-self { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid var(--line2); }
+.ss-how p { margin: 0; }
+.ss-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
+#ss-out[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.ss-stage { position: relative; aspect-ratio: 16 / 9; max-height: 60vh; width: 100%; background: #000; border: 1px solid var(--line2); overflow: hidden; direction: ltr; }
+.ss-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); opacity: 0.4; filter: grayscale(1); }
+.ss-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+@media (max-width: 700px) { .ss-stage { aspect-ratio: 5 / 4; } .ss-score { height: 200px !important; } }
+.ss-voices { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
+.ss-voices button { font: inherit; font-size: 0.9rem; padding: 0.45rem 0.85rem; border: 1px solid var(--line2); background: transparent; color: var(--ink); cursor: pointer; }
+.ss-voices button[aria-pressed='true'] { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+.ss-mode { border-top: 1px solid var(--line); margin-top: 1.5rem; }
+.ss-mode + p { margin-top: 1rem; }
+.ss-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; padding: 0; margin: 0 0 0.4rem; }
+.ss-legend li { display: flex; align-items: center; gap: 0.55rem; }
+.ss-legend i { width: 0.8rem; height: 0.8rem; flex: none; }
+.ss-legend .you { background: #7ea6ee; border-radius: 50%; }
+.ss-legend .she { background: #ee6b7b; }
+.ss-legend .both { background: #c08cf0; transform: rotate(45deg) scale(0.85); }
+.ss-turn { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 300; margin: 1rem 0 0.75rem; max-width: none; }
+.ss-turn.you { color: #7ea6ee; } .ss-turn.she { color: #ee6b7b; } .ss-turn.both { color: #c08cf0; }
+.ss-score { display: block; width: 100%; height: 240px; background: #f7f6f2; margin-top: 0.75rem; }
+#ss-solo { margin: 0 0 0.75rem; }
+.ss-l { display: block; margin: 1.75rem 0 0.6rem; font-size: 1.15rem; }
+.ss-in { width: 100%; max-width: 70ch; min-height: 6rem; font: inherit; color: var(--ink); background: var(--bg2); border: 1px solid var(--line2); padding: 0.75rem 0.9rem; resize: vertical; }
+#ss-audio { width: 100%; color-scheme: dark; }
+.ss-line { width: 100%; height: 150px; display: block; margin-top: 1rem; border: 1px solid var(--line); cursor: pointer; }
+.ss-marks, .ss-log { list-style: none; padding: 0; margin: 0; }
+.ss-marks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.ss-marks button { font: 400 0.8rem var(--mono); background: transparent; color: var(--ink); border: 1px solid var(--line2); padding: 0.4rem 0.6rem; cursor: pointer; }
+#ss-logbox { margin-top: 2.5rem; padding-top: 2rem; border-top: 1px solid var(--line2); }
+.ss-log li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); }
+.ss-log b { color: var(--amber); font-weight: 500; }
+.ss-log small { display: block; color: var(--muted); font-size: 0.88rem; }
+.ss-log p { margin: 0.25rem 0 0; }
+/* Drawing: the shared page */
+.dr-page { position: relative; aspect-ratio: 4 / 3; width: min(100%, calc(76vh * 4 / 3)); background: #f7f6f2; overflow: hidden; direction: ltr; }
+.dr-page canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#ss-canvas.mine { cursor: crosshair; }
+.dr-page:not(.dr-again) canvas { touch-action: none; }
+.dr-page video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); opacity: 0.16; filter: grayscale(1); pointer-events: none; }
+.dr-again { max-width: 640px; }
+.dr-scrub { display: flex; gap: 1rem; align-items: center; margin: 0.75rem 0 1rem; max-width: 640px; direction: ltr; }
+.dr-scrub input { flex: 1; min-width: 0; accent-color: var(--amber); }
+.dr-scrub button { white-space: nowrap; }

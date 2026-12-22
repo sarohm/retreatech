@@ -1,0 +1,77 @@
+---
+// The playable drawing experience: the same entity as in the music session, one page, line after line.
+// Engine: src/scripts/drawing.ts; how she draws: src/lib/line.ts. Everything stays in the browser.
+import Base from '../../../layouts/Base.astro';
+import Sec from '../../../components/Sec.astro';
+import EntityBuilder from '../../../components/EntityBuilder.astro';
+import '../../../styles/arts.css';
+import { session as s } from '../../../data/session';
+import { drawing as w } from '../../../data/drawing';
+import { url, langFrom, getStaticPaths as paths } from '../../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const u = w.ui[lang];
+const seo = { title: w.title[lang], description: w.seo[lang] };
+const legend = { you: s.legend.you[lang], she: s.legend.she[lang], both: w.legendBoth[lang] };
+---
+<Base lang={lang} page="arts" path="arts/drawing" seo={seo} closing={false}>
+  <div id="ss" data-clarity-mask="true">
+  <Sec num="P.D" name={w.name[lang]} head>
+    <a class="label" href={url(lang, 'arts')}><span class="n">{lang === 'he' ? '→' : '←'}</span>{s.back[lang]}</a>
+    <h1>{w.title[lang]}</h1>
+    <p class="lead">{w.lead[lang]}</p>
+    <div class="ss-card ss-short"><span class="label"><span class="n">●</span>{s.shortL[lang]}</span><p>{s.short[lang]}</p><p><a href={url(lang, 'formats')}>{s.shortLink[lang]}</a></p></div>
+    <p class="comment">{w.note[lang]}</p>
+    <p class="note" style="max-width:66ch">{w.privacy[lang]}</p>
+  </Sec>
+  <EntityBuilder lang={lang} />
+  <Sec num="3" name={w.name[lang]} id="play">
+    <h2>{w.h[lang]}</h2>
+    <div id="ss-card" class="ss-card" hidden></div>
+    <div class="ss-how">{w.how[lang].map((h) => <p class="comment">{h}</p>)}</div>
+    <div class="ss-bar">
+      <button type="button" class="btn" id="ss-go">{u.start}</button>
+      <button type="button" class="btn ghost" id="ss-pass" hidden>{u.pass}</button>
+      <button type="button" class="btn ghost" id="ss-cam">{u.camOn}</button>
+    </div>
+    <ul class="ss-legend">{(['you', 'she', 'both'] as const).map((k) => <li><i class={k} aria-hidden="true"></i>{legend[k]}</li>)}</ul>
+    <p id="ss-turn" class="ss-turn" role="status" hidden></p>
+    <div class="dr-page"><canvas id="ss-canvas" role="img" aria-label={u.stage}></canvas><video id="ss-video" playsinline muted hidden></video></div>
+    <p id="ss-status" class="ss-status" role="status"></p>
+  </Sec>
+  <Sec num="4" name={s.talkH[lang]} id="after">
+    <h2>{s.talkH[lang]}</h2>
+    <p class="muted" id="ss-wait">{w.wait[lang]}</p>
+    <div id="ss-after" hidden>
+      <label class="ss-l" for="ss-words">{u.ask1}</label>
+      <textarea id="ss-words" class="ss-in" placeholder={u.ask1ph}></textarea>
+      <p class="ss-l">{u.listen}</p>
+      <div class="ss-voices" id="ss-solo" role="group"></div>
+      <div class="dr-page dr-again"><canvas id="dr-replay" aria-hidden="true"></canvas></div>
+      <div class="dr-scrub"><button type="button" class="btn ghost small" id="dr-play">{u.replay}</button><input type="range" id="dr-at" min="0" max="1" step="0.001" value="1" aria-label={u.scrub} /></div>
+      <div id="ss-marks" class="ss-voices" role="group"></div>
+      <p id="ss-who" style="margin:1.25rem 0 0"></p><p class="comment">{u.whoNote}</p>
+      <div class="ss-bar">
+        <button type="button" class="btn ghost" id="ss-dl">{u.dl}</button>
+        <button type="button" class="btn" id="ss-open">{u.openLog}</button>
+      </div>
+      <div id="ss-logbox" hidden>
+        <div class="split">
+          <div><h3>{u.logH}</h3><p class="comment">{u.logNote}</p><ol id="ss-log" class="ss-log"></ol></div>
+          <div><h3>{u.cmpH}</h3><ul id="ss-cmp" class="ss-log"></ul></div>
+        </div>
+        <div class="ss-self"><h3>{u.mirrorH}</h3><p class="comment">{u.mirrorNote}</p><div id="ss-qs"></div></div>
+        <div id="ss-hist" class="ss-self" hidden><h3>{u.history}</h3><ol id="ss-histl" class="ss-log"></ol></div>
+        <div class="ss-self"><p class="lead">{w.same[lang]}</p><p class="actions"><a class="btn ghost" href={url(lang, 'arts/session')}>{u.toMusic}</a></p></div>
+        <p class="lead" style="margin-top:2.5rem">{u.againP}</p>
+        <div class="ss-bar"><a class="btn" href="#play">{u.againBtn}</a><a class="btn ghost" href="#world">{u.change}</a><button type="button" class="btn ghost" id="ss-exp">{u.exp}</button></div>
+        <div class="ss-self"><p class="lead">{s.shortEnd[lang]}</p><p class="actions"><a class="btn" href={url(lang, 'formats')}>{s.shortLink[lang]}</a></p></div>
+      </div>
+    </div>
+  </Sec>
+  </div>
+  <script is:inline type="application/json" id="ss-data" set:html={JSON.stringify({ lang, ui: u })}></script>
+</Base>
+<script>
+  import '../../../scripts/drawing';
+</script>

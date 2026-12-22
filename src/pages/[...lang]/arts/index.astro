@@ -18,7 +18,7 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     <p>{a.offer[lang]}</p>
     <p class="comment">{a.live[lang]}</p>
     <p class="actions">
-      <a class="btn" href={url(lang, 'arts/session')}>{a.play[lang]}</a>
+      <a class="btn" href={url(lang, 'arts/session')}>{a.playMusic[lang]}</a><a class="btn" href={url(lang, 'arts/drawing')}>{a.playDraw[lang]}</a>
       <a class="btn ghost" href={url(lang, 'contact')}>{a.talk[lang]}</a>
     </p>
   </Sec>
@@ -76,10 +76,10 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
         <div>
           <h3 style="margin-top:2.5rem">{a.sensorTitle[lang]}</h3>
           <Table head={a.sensorHead[lang]} rows={a.sensors[lang]} />
-          <p class="actions"><a class="btn" href={url(lang, 'arts/session')}>{a.play[lang]}</a></p>
+          <p class="actions"><a class="btn" href={url(lang, 'arts/session')}>{a.playMusic[lang]}</a></p>
         </div>
       )}
-      {x.key === 'drawing' && <p class="actions"><a class="btn ghost" href={url(lang, 'lab/oneliner')}>OneLiner</a></p>}
+      {x.key === 'drawing' && <p class="actions"><a class="btn" href={url(lang, 'arts/drawing')}>{a.playDraw[lang]}</a><a class="btn ghost" href={url(lang, 'lab/oneliner')}>OneLiner</a></p>}
       {x.key === 'game' && <p class="actions"><a class="btn ghost" href={url(lang, 'game-lab')}>{lang === 'he' ? 'מעבדת המשחק היחסי' : 'Relational Game Lab'}</a></p>}
     </Sec>
   ))}

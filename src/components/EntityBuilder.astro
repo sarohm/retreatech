@@ -1,0 +1,22 @@
+---
+// Who is she, and how does she meet the world? Shared by the playable arts; behaviour in src/scripts/entity.ts.
+import Sec from './Sec.astro';
+import { session as s } from '../data/session';
+import type { Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+const u = s.ui[lang];
+---
+<Sec num="1" name={s.whoH[lang]} id="who">
+  <h2>{s.whoH[lang]}</h2>
+  <p class="muted">{s.whoP[lang]}</p>
+  <p class="comment" id="ss-met"></p>
+  {s.fields.map((f) => <div><label class="ss-l" for={`ss-f-${f.k}`}>{f.t[lang]}</label>{f.k === 'name' ? <input id="ss-f-name" class="ss-in ss-one" maxlength="40" autocomplete="off" /> : <textarea id={`ss-f-${f.k}`} class="ss-in ss-two" placeholder={f.ph[lang]} maxlength="600"></textarea>}</div>)}
+  <p class="ss-bar"><button type="button" class="btn ghost small" id="ss-bye" hidden>{u.bye}</button></p>
+</Sec>
+<Sec num="2" name={s.worldH[lang]} id="world">
+  <h2>{s.worldH[lang]}</h2>
+  <p class="muted">{s.worldP[lang]}</p>
+  <div class="ss-traits">
+    {s.traits.map((x) => <fieldset class="ss-trait"><legend>{x.q[lang]}</legend><div>{x.o.map(([v, l]) => <label><input type="radio" name={`ss-t-${x.k}`} value={v} /><span>{l[lang]}</span></label>)}</div></fieldset>)}
+  </div>
+</Sec>

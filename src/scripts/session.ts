@@ -1,15 +1,7 @@
 // Engine for /arts/session/. Audio is Web Audio, hand tracking is MediaPipe (loaded only when the camera is turned on).
-// tasks-vision is pinned to 0.10.14 on purpose: later versions send usage metrics to Google.
 import { BARS, BEATS, DEGREES, LOOP_BARS, decide, herTurn, listen, motif, opening, type Decision, type Heard, type Note, type PhraseNote, type Plan, type Traits, type TurnNote } from '../lib/duet';
-import wasmLoader from '../../node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js?url';
-import wasmBinary from '../../node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm?url';
-
-const MODEL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
-const { lang, ui: U } = JSON.parse(document.getElementById('ss-data')!.textContent!) as { lang: string; ui: Record<string, string> };
-const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const el = <K extends keyof HTMLElementTagNameMap>(tag: K, txt = '', cls = '') => { const x = document.createElement(tag); x.textContent = txt; x.className = cls; return x; };
-const btn = (txt: string, fn: () => void, cls = 'btn ghost small') => { const b = el('button', txt, cls); b.type = 'button'; b.onclick = fn; return b; };
-const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+import { $, GLOW, INK, U, asks, ask, being, btn, chosen, clock, el, fadeTo, keep, lang, mark, meet, meeting, missing, portrait, question, reflect, TRAITS, type Who } from './entity';
+import { watchHands } from './hands';
 
 /* ---------- music ---------- */
 const BEAT = 60 / 84;
@@ -17,11 +9,6 @@ const ROUND = BEAT * BEATS * BARS;
 const MAX_ROUNDS = 12;
 const LOOP = BEAT * BEATS * LOOP_BARS;
 const TURNS = 10; // five each; she opens
-// Who made it: blue for the person and red for the machine, as in OneLiner; violet for what was born between them.
-type Who = 'you' | 'she' | 'both';
-const GLOW: Record<Who, string> = { you: '#7ea6ee', she: '#ee6b7b', both: '#c08cf0' }; // on the dark stage
-const INK: Record<Who, string> = { you: '#26467d', she: '#c8485a', both: '#8147a8' }; // on paper
-const fadeTo = (hex: string, a: number) => hex + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
 const SCALE = [0, 3, 5, 7, 10]; // D minor pentatonic
 const midiOf = (deg: number) => 62 + 12 * Math.floor(deg / 5) + SCALE[deg % 5];
 const hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
@@ -185,49 +172,6 @@ function play(deg: number, vel: number, out: boolean, v = voice, log = true) {
   if (run) { const note = { t, deg, vel, out }; run.notes.push(note); run.all.push(note); }
 }
 
-/* ---------- who she is, and what has been between you ---------- */
-type Meeting = { at: string; len: number; felt: string; self: Record<string, string> };
-type Being = { v: 1; name: string; past: string; want: string; fear: string; bond: string; traits: Partial<Traits>; meetings: Meeting[]; last: PhraseNote[] };
-const STORE = 'rt-entity-v1';
-const TRAITS = ['start', 'much', 'silence', 'loud', 'breaks', 'pace', 'answer'] as const;
-const FIELDS = ['name', 'past', 'want', 'fear', 'bond'] as const;
-const unborn = (): Being => ({ v: 1, name: '', past: '', want: '', fear: '', bond: '', traits: {}, meetings: [], last: [] });
-let being = unborn();
-try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s?.v === 1) being = { ...being, ...s }; } catch {}
-const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(being)); } catch {} };
-const quote = (v: string) => (v.length > 160 ? `${v.slice(0, 160).trim()}…` : v);
-const radio = (k: string) => document.querySelectorAll<HTMLInputElement>(`input[name="ss-t-${k}"]`);
-const question = (k: string) => radio(k)[0].closest('fieldset')!.querySelector('legend')!.textContent!;
-const chosen = (k: string) => [...radio(k)].find((r) => r.checked)?.parentElement!.textContent ?? '';
-
-function portrait() {
-  const n = being.meetings.length;
-  $('ss-met').textContent = !being.name ? '' : n === 0 ? U.met0 : n === 1 ? U.met1 : U.met.replace('{v}', String(n));
-  $('ss-bye').hidden = !being.name && !Object.keys(being.traits).length;
-  const c = $('ss-card'); c.hidden = !being.name; c.replaceChildren();
-  if (being.name) {
-    c.append(el('span', U.readH, 'label'), el('h3', being.name));
-    [being.past, being.want, being.fear, being.bond].filter(Boolean).forEach((v) => c.append(el('p', v, 'muted')));
-    const told = TRAITS.filter((k) => being.traits[k]).map((k) => `${question(k)} ${chosen(k)}`);
-    if (told.length) c.append(el('p', `${told.join('. ')}.`));
-  }
-}
-function fill() {
-  FIELDS.forEach((k) => { $<HTMLInputElement>(`ss-f-${k}`).value = being[k]; });
-  TRAITS.forEach((k) => radio(k).forEach((r) => { r.checked = being.traits[k] === r.value; }));
-  portrait();
-}
-FIELDS.forEach((k) => { $(`ss-f-${k}`).oninput = (e) => { being[k] = (e.target as HTMLInputElement).value; keep(); portrait(); }; });
-TRAITS.forEach((k) => radio(k).forEach((r) => { r.onchange = () => { being.traits = { ...being.traits, [k]: r.value }; keep(); portrait(); }; }));
-$('ss-bye').onclick = () => { if (!confirm(U.byeQ)) return; being = unborn(); try { localStorage.removeItem(STORE); } catch {} fill(); };
-/** She has to be someone before you can play with her. */
-function missing(): boolean {
-  const open = TRAITS.filter((k) => !being.traits[k]); const st = $('ss-status');
-  if (being.name.trim() && !open.length) return false;
-  st.textContent = `${being.name.trim() ? U.needTraits.replace('{v}', String(open.length)) : U.needName} `;
-  const a = el('a', U.goBuild); a.href = being.name.trim() ? '#world' : '#who'; st.append(a); return true;
-}
-
 /* ---------- the session ---------- */
 type Run = {
   t0: number; recAt: number; step: number; plan: Plan; notes: Note[]; all: Note[]; before: Heard | null; rounds: Decision[];
@@ -241,7 +185,6 @@ let run: Run | null = null;
 type Result = Omit<Run, 'timer' | 'recs'> & { len: number; url: Partial<Record<Rec['k'], string>> };
 let result: Result | null = null;
 let marks: number[] = [];
-let meeting: Meeting | null = null;
 
 const degOf = (midi: number) => Math.max(0, Math.min(DEGREES - 1, ((midi - 57) / 24) * DEGREES));
 
@@ -344,7 +287,7 @@ async function end() {
   result = { ...r, len, url };
   // The meeting becomes part of who she is: she keeps the last phrase you played.
   const last = listen(r.all, 0, BEAT).phrase; if (last.length >= 3) being.last = last;
-  meeting = { at: new Date().toISOString(), len, felt: '', self: {} }; being.meetings.push(meeting); keep(); portrait();
+  meet('music', len); portrait();
   marks = []; $('ss-status').textContent = '';
   $('ss-wait').hidden = true; $('ss-after').hidden = false; $('ss-logbox').hidden = true; $('ss-open').hidden = false;
   $<HTMLTextAreaElement>('ss-words').value = '';
@@ -365,13 +308,6 @@ function solo(k: Rec['k'], from: number, playing: boolean) {
   a.onloadedmetadata = () => { if (a.duration === Infinity) { a.ontimeupdate = ready; a.currentTime = 1e7; } else ready(); };
   const names: [Rec['k'], string][] = [['all', U.soloAll], ['you', U.soloYou], ['she', U.soloShe]];
   $('ss-solo').replaceChildren(...names.filter(([x]) => result!.url[x]).map(([x, name]) => { const b = btn(name, () => solo(x, a.currentTime, !a.paused), ''); b.setAttribute('aria-pressed', String(x === k)); return b; }));
-}
-/** Your notes are round, hers are square, and what was born between you is a diamond. */
-function mark(g: CanvasRenderingContext2D, who: Who, x: number, y: number, r: number) {
-  g.beginPath();
-  if (who === 'you') g.arc(x, y, r, 0, 7); else if (who === 'she') g.rect(x - r * 0.9, y - r * 0.9, r * 1.8, r * 1.8);
-  else { g.moveTo(x, y - r * 1.35); g.lineTo(x + r * 1.35, y); g.lineTo(x, y + r * 1.35); g.lineTo(x - r * 1.35, y); g.closePath(); }
-  g.fill();
 }
 const title = (i: number) => (result!.mode === 'turns' ? `${U.turn} ${i + 1} · ${i >= TURNS ? U.soloAll : i % 2 ? U.you : U.she}` : `${U.round} ${i + 1}`);
 function drawMarks() {
@@ -403,31 +339,18 @@ function compare() {
     return li;
   }) : [el('li', U.cmpNone)]));
 }
+const r_met = () => (result?.met ?? 0) > 0;
 function openLog() {
   if (!result) return;
   $('ss-log').replaceChildren(...result.rounds.map((d, i) => { const li = el('li'); li.append(el('b', title(i))); if (d.heard) li.append(el('small', heardText(d.heard))); d.lines.forEach((x) => li.append(el('p', say(x)))); return li; }));
-  $('ss-logbox').hidden = false; $('ss-open').hidden = true; compare(); reflect();
-}
-/** The way back to the person: her story, quoted from the maker's own words, turned into questions about them. */
-const asks = () => ['apart', ...(result!.met ? ['since'] : []), ...(['past', 'want', 'fear', 'bond'] as const).filter((k) => being[k].trim()), 'self'];
-const ask = (k: string) => U[`q_${k}`].replace('{v}', () => quote((being as unknown as Record<string, string>)[k] ?? ''));
-function reflect() {
-  $('ss-qs').replaceChildren(...asks().flatMap((k) => {
-    const l = el('label', ask(k), 'ss-l'); l.htmlFor = `ss-q-${k}`; const x = el('textarea', '', 'ss-in ss-two'); x.id = l.htmlFor;
-    x.oninput = () => { if (meeting) { meeting.self[k] = x.value; keep(); } }; return [l, x];
-  }));
-  const past = being.meetings.filter((m) => m !== meeting); $('ss-hist').hidden = !past.length;
-  $('ss-histl').replaceChildren(...past.map((m) => {
-    const li = el('li'); li.append(el('b', `${new Date(m.at).toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB')} · ${clock(m.len)}`));
-    [m.felt, ...Object.values(m.self)].filter(Boolean).forEach((t) => li.append(el('p', t))); return li;
-  }));
+  $('ss-logbox').hidden = false; $('ss-open').hidden = true; compare(); reflect(r_met());
 }
 function save() {
   if (!result) return; const r = result;
   const txt = [`${being.name} · ${clock(r.len)}`, $('ss-who').textContent!, ...[being.past, being.want, being.fear, being.bond].filter(Boolean), '', ...TRAITS.map((k) => `${question(k)}: ${chosen(k)}`), '',
     `${U.yourWords}:`, $<HTMLTextAreaElement>('ss-words').value || '—', '', `${U.logH}:`,
     ...r.rounds.flatMap((d, i) => [`${title(i)}${d.heard ? ` (${heardText(d.heard)})` : ''}`, ...d.lines.map((x) => `  ${say(x)}`)]), '', `${U.cmpH}:`,
-    ...marks.map((m) => `${clock(m)} · ${title(roundAt(m))}`), '', `${U.mirrorH}`, ...asks().flatMap((k) => [ask(k), meeting?.self[k] || '—'])].join('\n');
+    ...marks.map((m) => `${clock(m)} · ${title(roundAt(m))}`), '', `${U.mirrorH}`, ...asks(r_met()).flatMap((k) => [ask(k), meeting?.self[k] || '—'])].join('\n');
   const href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })); const a = el('a'); a.href = href; a.download = `${U.file2}-${lang}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
@@ -456,44 +379,10 @@ addEventListener('keydown', (e) => {
 });
 $('ss-out').onclick = () => { outside = !outside; $('ss-out').setAttribute('aria-pressed', String(outside)); };
 
-let cam: MediaStream | null = null; let landmarker: import('@mediapipe/tasks-vision').HandLandmarker | null = null; let lastFrame = -1; const seenAt: number[] = [];
-type P = { x: number; y: number };
-const dist = (a: P, b: P, r: number) => Math.hypot((a.x - b.x) * r, a.y - b.y);
-async function camera() {
-  const b = $<HTMLButtonElement>('ss-cam'); const status = $('ss-status');
-  if (cam) { cam.getTracks().forEach((x) => x.stop()); cam = null; video.hidden = true; video.srcObject = null; ['hand0', 'hand1'].forEach((k) => hands.delete(k)); b.textContent = U.camOn; status.textContent = ''; return; }
-  audio(); b.disabled = true; status.textContent = U.camLoad;
-  try { cam = await navigator.mediaDevices.getUserMedia({ video: { width: 640, height: 480, facingMode: 'user' } }); }
-  catch { status.textContent = U.camNo; b.disabled = false; return; }
-  video.srcObject = cam; video.hidden = false; await video.play().catch(() => {});
-  try {
-    if (!landmarker) {
-      const { HandLandmarker } = await import('@mediapipe/tasks-vision');
-      landmarker = await HandLandmarker.createFromOptions({ wasmLoaderPath: wasmLoader, wasmBinaryPath: wasmBinary }, { baseOptions: { modelAssetPath: MODEL, delegate: 'GPU' }, runningMode: 'VIDEO', numHands: 2 });
-    }
-    status.textContent = U.camReady;
-  } catch (err) { console.error(err); status.textContent = U.modelNo; }
-  b.textContent = U.camOff; b.disabled = false;
-}
-function track() {
-  if (!cam || !landmarker || video.readyState < 2 || video.currentTime === lastFrame) return; lastFrame = video.currentTime;
-  const seen = landmarker.detectForVideo(video, performance.now()).landmarks; const r = video.videoWidth / video.videoHeight;
-  // The picture is cropped to the stage (object-fit: cover), so map the hand the same way.
-  const sr = stage.clientWidth / stage.clientHeight; const kx = r > sr ? r / sr : 1; const ky = r > sr ? 1 : sr / r;
-  const order = seen.map((h) => ({ h, x: 0.5 + (0.5 - h[8].x) * kx })).sort((a, b) => b.x - a.x);
-  [0, 1].forEach((i) => {
-    const id = `hand${i}`; const o = order[i]; if (!o) { if (performance.now() - (seenAt[i] ?? 0) > 200) hands.delete(id); return; } // forgive a dropped frame
-    seenAt[i] = performance.now();
-    const h = o.h; const palm = dist(h[0], h[9], r) || 1; const was = hands.get(id); const lim = was?.down ? 0.44 : 0.3; // open hand ≈ 1.3, near but apart ≈ 0.38, touching ≈ 0.13
-    const idx = dist(h[4], h[8], r) / palm, mid = dist(h[4], h[12], r) / palm; const down = Math.min(idx, mid) < lim;
-    const out = down && (was?.down ? was.out : mid < idx); const tip = { x: (h[4].x + h[8].x) / 2, y: (h[4].y + h[8].y) / 2 };
-    const c = (v: number) => Math.max(0, Math.min(0.999, v));
-    move(id, c(0.5 + (0.5 - tip.x) * kx), c(0.5 + (tip.y - 0.5) * ky), down, outside || out);
-  });
-}
+const eyes = watchHands({ video, stage, before: audio, move: (i, x, y, down, out) => move(`hand${i}`, x, y, down, outside || out), lost: (i) => { hands.delete(`hand${i}`); } });
 
 function draw() {
-  requestAnimationFrame(draw); try { track(); } catch (e) { console.error(e); landmarker = null; $('ss-status').textContent = U.modelNo; }
+  requestAnimationFrame(draw); eyes.track();
   const w = stage.clientWidth, h = stage.clientHeight; const dpr = Math.min(2, devicePixelRatio || 1);
   if (stage.width !== Math.round(w * dpr)) { stage.width = Math.round(w * dpr); stage.height = Math.round(h * dpr); }
   const g = stage.getContext('2d')!; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); const now = performance.now();
@@ -543,11 +432,9 @@ function score() {
 document.querySelectorAll<HTMLInputElement>('input[name="ss-mode"]').forEach((m) => { m.onchange = () => document.querySelectorAll<HTMLElement>('[data-mode]').forEach((p) => { p.hidden = p.dataset.mode !== mode(); }); });
 
 $('ss-go').onclick = () => { if (run) void end(); else begin(); };
-$('ss-cam').onclick = () => void camera();
 $('ss-mark').onclick = () => { const t = $<HTMLAudioElement>('ss-audio').currentTime; if (!marks.some((m) => Math.abs(m - t) < 0.5)) { marks = [...marks, t].sort((a, b) => a - b); drawMarks(); } };
 $('ss-open').onclick = openLog; $('ss-exp').onclick = save;
 $('ss-line').onclick = (e) => { if (!result) return; const b = $('ss-line').getBoundingClientRect(); $<HTMLAudioElement>('ss-audio').currentTime = ((e.clientX - b.left) / b.width) * result.len; line(); };
 addEventListener('resize', line);
 document.addEventListener('visibilitychange', () => { if (document.hidden && run) void end(); }); // background timers cannot keep time
-$('ss-words').oninput = (e) => { if (meeting) { meeting.felt = (e.target as HTMLTextAreaElement).value; keep(); } };
-fill(); drawSlots(); draw();
+drawSlots(); draw();

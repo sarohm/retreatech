@@ -27,7 +27,8 @@ export const arts = {
     en: 'A living lab: this page is built while we think. It has not been run with a group yet, and it will change.',
     he: 'מעבדה חיה: הדף הזה נבנה תוך כדי חשיבה. התהליך עוד לא רץ עם קבוצה, והוא ישתנה.',
   } as L,
-  play: { en: 'Try a short experience', he: 'להתנסות קצרה באתר' } as L,
+  playMusic: { en: 'Make music with her', he: 'ליצור איתה מוסיקה' } as L,
+  playDraw: { en: 'Draw with her', he: 'לצייר איתה' } as L,
   talk: { en: 'Join the thinking', he: 'להצטרף לחשיבה' } as L,
   statuses: { play: { en: 'Short experience online', he: 'יש התנסות קצרה באתר' }, draft: { en: 'Draft process', he: 'טיוטת תהליך' } } as Record<Status, L>,
 
@@ -102,7 +103,7 @@ export const arts = {
       after: { en: 'When does a base become a partner?', he: 'מתי בסיס הופך לשותף?' },
     },
     {
-      key: 'drawing', status: 'draft',
+      key: 'drawing', status: 'play',
       name: { en: 'Drawing', he: 'ציור' }, partner: { en: 'the line', he: 'קו' }, question: { en: 'What is a line?', he: 'מהו קו?' },
       steps: [
         { en: 'Collect lines: a crack, a signature, a route you walk every day. When is a mark a line, and whose is it?', he: 'אוספים קווים: סדק, חתימה, מסלול שהולכים בו כל יום. מתי סימן הוא קו, ושל מי הוא?' },
@@ -246,7 +247,7 @@ export const arts = {
       ['Role reversal: play the entity while she plays you.', 'Idea'],
       ['A language model that shapes her character between rounds, and can explain her choices in words.', 'Idea'],
       ['Two people and one entity: does she take sides?', 'Idea'],
-      ['One entity that moves between arts: is she the same someone in sound and in movement?', 'Question'],
+      ['One entity that moves between arts: is she the same someone in sound and in line?', 'You can try it now: she carries her character and memory from music to drawing'],
       ['Does an encounter change when everyone knows it is being recorded?', 'Question'],
     ],
     he: [
@@ -258,13 +259,13 @@ export const arts = {
       ['היפוך תפקידים: לשחק את הישות בזמן שהיא משחקת אתכם.', 'רעיון'],
       ['מודל שפה שמעצב את האופי שלה בין הסיבובים, ויכול להסביר את הבחירות שלה במילים.', 'רעיון'],
       ['שני אנשים וישות אחת: האם היא תופסת צד?', 'רעיון'],
-      ['ישות אחת שעוברת בין אומנויות: האם היא אותה מישהי בצליל ובתנועה?', 'שאלה'],
+      ['ישות אחת שעוברת בין אומנויות: האם היא אותה מישהי בצליל ובקו?', 'אפשר לנסות כבר עכשיו: היא עוברת מהמוסיקה לציור עם האופי והזיכרון שלה'],
       ['האם מפגש משתנה כשכולם יודעים שמקליטים אותו?', 'שאלה'],
     ],
   },
   homeText: {
-    en: 'In music she is a partner in harmony, in dance in movement, in theatre in drama. One process for five arts, and a short experience you can try right now in the browser.',
-    he: 'במוסיקה היא שותפה להרמוניה, בריקוד לתנועה, בתיאטרון לדרמה. תהליך אחד לחמש אומנויות, והתנסות קצרה שאפשר לעשות כבר עכשיו בדפדפן.',
+    en: 'In music she is a partner in harmony, in dance in movement, in theatre in drama. One process for five arts, and two short experiences you can try right now in the browser: music and drawing, with the same entity.',
+    he: 'במוסיקה היא שותפה להרמוניה, בריקוד לתנועה, בתיאטרון לדרמה. תהליך אחד לחמש אומנויות, ושתי התנסויות קצרות שאפשר לעשות כבר עכשיו בדפדפן: מוסיקה וציור, עם אותה ישות.',
   } as L,
   homeLink: { en: 'See the process', he: 'לתהליך המלא' } as L,
   methodLink: { en: 'The full process for each art', he: 'התהליך המלא לכל אומנות' } as L,
