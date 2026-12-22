@@ -43,13 +43,19 @@ const seo = { title: s.title[lang], description: s.seo[lang] };
   <Sec num="4" name={s.playH[lang]} id="play">
     <h2>{s.playH[lang]}</h2>
     <div id="ss-card" class="ss-card" hidden></div>
+    <fieldset class="ss-trait ss-mode"><legend>{s.modeH[lang]}</legend><div>{s.modes.map(([v, l], i) => <label><input type="radio" name="ss-mode" value={v} checked={i === 0} /><span>{l[lang]}</span></label>)}</div></fieldset>
+    {s.modes.map(([v], i) => <p class="muted" data-mode={v} hidden={i > 0}>{s.modeD[v][lang]}</p>)}
     <div class="ss-how">{s.how[lang].map((h) => <p class="comment">{h}</p>)}</div>
     <div class="ss-bar">
       <button type="button" class="btn" id="ss-go">{u.start}</button>
       <button type="button" class="btn ghost" id="ss-cam">{u.camOn}</button>
       <button type="button" class="btn ghost" id="ss-out" aria-pressed="false">{u.out}</button>
     </div>
+    <ul class="ss-legend">{(['you', 'she', 'both'] as const).map((k) => <li><i class={k} aria-hidden="true"></i>{s.legend[k][lang]}</li>)}</ul>
+    <p class="comment">{s.legendP[lang]}</p>
+    <p id="ss-turn" class="ss-turn" role="status" hidden></p>
     <div class="ss-stage"><video id="ss-video" playsinline muted hidden></video><canvas id="ss-canvas" tabindex="0" role="application" aria-label={u.stage}></canvas></div>
+    <canvas id="ss-score" class="ss-score" aria-hidden="true"></canvas>
     <div id="ss-voices" class="ss-voices"></div>
     <p id="ss-status" class="ss-status" role="status"></p>
   </Sec>
@@ -60,8 +66,10 @@ const seo = { title: s.title[lang], description: s.seo[lang] };
       <label class="ss-l" for="ss-words">{u.ask1}</label>
       <textarea id="ss-words" class="ss-in" placeholder={u.ask1ph}></textarea>
       <p class="ss-l" id="ss-listen">{u.listen}</p>
+      <div class="ss-voices" id="ss-solo" role="group"></div>
       <audio id="ss-audio" controls></audio>
       <canvas id="ss-line" class="ss-line" aria-hidden="true"></canvas>
+      <p id="ss-who" style="margin:1rem 0 0"></p><p class="comment">{u.whoNote}</p>
       <div class="ss-bar">
         <button type="button" class="btn ghost" id="ss-mark">{u.mark}</button>
         <a class="btn ghost" id="ss-dl" download="session">{u.dl}</a>
@@ -113,13 +121,25 @@ const seo = { title: s.title[lang], description: s.seo[lang] };
   .ss-how p { margin: 0; }
   .ss-bar { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
   #ss-out[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
-  .ss-stage { position: relative; aspect-ratio: 16 / 9; background: #000; border: 1px solid var(--line2); overflow: hidden; direction: ltr; }
+  .ss-stage { position: relative; aspect-ratio: 16 / 9; max-height: 60vh; width: 100%; background: #000; border: 1px solid var(--line2); overflow: hidden; direction: ltr; }
   .ss-stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); opacity: 0.4; filter: grayscale(1); }
   .ss-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
-  @media (max-width: 700px) { .ss-stage { aspect-ratio: 4 / 5; } }
+  @media (max-width: 700px) { .ss-stage { aspect-ratio: 5 / 4; } .ss-score { height: 200px !important; } }
   .ss-voices { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 1rem; }
   .ss-voices button { font: inherit; font-size: 0.9rem; padding: 0.45rem 0.85rem; border: 1px solid var(--line2); background: transparent; color: var(--ink); cursor: pointer; }
   .ss-voices button[aria-pressed='true'] { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); }
+  .ss-mode { border-top: 1px solid var(--line); margin-top: 1.5rem; }
+  .ss-mode + p { margin-top: 1rem; }
+  .ss-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; padding: 0; margin: 0 0 0.4rem; }
+  .ss-legend li { display: flex; align-items: center; gap: 0.55rem; }
+  .ss-legend i { width: 0.8rem; height: 0.8rem; flex: none; }
+  .ss-legend .you { background: #7ea6ee; border-radius: 50%; }
+  .ss-legend .she { background: #ee6b7b; }
+  .ss-legend .both { background: #c08cf0; transform: rotate(45deg) scale(0.85); }
+  .ss-turn { font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 300; margin: 1rem 0 0.75rem; max-width: none; }
+  .ss-turn.you { color: #7ea6ee; } .ss-turn.she { color: #ee6b7b; } .ss-turn.both { color: #c08cf0; }
+  .ss-score { display: block; width: 100%; height: 240px; background: #f7f6f2; margin-top: 0.75rem; }
+  #ss-solo { margin: 0 0 0.75rem; }
   .ss-l { display: block; margin: 1.75rem 0 0.6rem; font-size: 1.15rem; }
   .ss-in { width: 100%; max-width: 70ch; min-height: 6rem; font: inherit; color: var(--ink); background: var(--bg2); border: 1px solid var(--line2); padding: 0.75rem 0.9rem; resize: vertical; }
   #ss-audio { width: 100%; color-scheme: dark; }

@@ -1,6 +1,6 @@
 // Engine for /arts/session/. Audio is Web Audio, hand tracking is MediaPipe (loaded only when the camera is turned on).
 // tasks-vision is pinned to 0.10.14 on purpose: later versions send usage metrics to Google.
-import { BARS, BEATS, DEGREES, decide, listen, opening, type Decision, type Heard, type Note, type PhraseNote, type Plan, type Traits } from '../lib/duet';
+import { BARS, BEATS, DEGREES, LOOP_BARS, decide, herTurn, listen, motif, opening, type Decision, type Heard, type Note, type PhraseNote, type Plan, type Traits, type TurnNote } from '../lib/duet';
 import wasmLoader from '../../node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js?url';
 import wasmBinary from '../../node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm?url';
 
@@ -15,6 +15,13 @@ const clock = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60))
 const BEAT = 60 / 84;
 const ROUND = BEAT * BEATS * BARS;
 const MAX_ROUNDS = 12;
+const LOOP = BEAT * BEATS * LOOP_BARS;
+const TURNS = 10; // five each; she opens
+// Who made it: blue for the person and red for the machine, as in OneLiner; violet for what was born between them.
+type Who = 'you' | 'she' | 'both';
+const GLOW: Record<Who, string> = { you: '#7ea6ee', she: '#ee6b7b', both: '#c08cf0' }; // on the dark stage
+const INK: Record<Who, string> = { you: '#26467d', she: '#c8485a', both: '#8147a8' }; // on paper
+const fadeTo = (hex: string, a: number) => hex + Math.round(Math.max(0, Math.min(1, a)) * 255).toString(16).padStart(2, '0');
 const SCALE = [0, 3, 5, 7, 10]; // D minor pentatonic
 const midiOf = (deg: number) => 62 + 12 * Math.floor(deg / 5) + SCALE[deg % 5];
 const hz = (m: number) => 440 * 2 ** ((m - 69) / 12);
@@ -25,20 +32,25 @@ const CHORDS = [
 ];
 
 let ctx: AudioContext | null = null;
-let master: GainNode, entityBus: GainNode, youBus: GainNode, tap: MediaStreamAudioDestinationNode | null = null;
+let master: GainNode, entityBus: GainNode, youBus: GainNode;
+const taps: Partial<Record<'all' | 'you' | 'she', MediaStreamAudioDestinationNode>> = {};
 function audio() {
   if (!ctx) {
     ctx = new AudioContext({ latencyHint: 'interactive' });
     master = ctx.createGain();
     const comp = ctx.createDynamicsCompressor();
     master.connect(comp); comp.connect(ctx.destination);
-    try { tap = ctx.createMediaStreamDestination(); comp.connect(tap); } catch { tap = null; }
-    entityBus = ctx.createGain(); youBus = ctx.createGain(); youBus.gain.value = 0.9;
-    const delay = ctx.createDelay(2); delay.delayTime.value = BEAT * 0.75;
-    const fb = ctx.createGain(); fb.gain.value = 0.32; const wet = ctx.createGain(); wet.gain.value = 0.28;
-    const soft = ctx.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 2200;
-    entityBus.connect(master); youBus.connect(master);
-    entityBus.connect(delay); youBus.connect(delay); delay.connect(soft); soft.connect(fb); fb.connect(delay); soft.connect(wet); wet.connect(master);
+    const tapOff = (k: 'all' | 'you' | 'she', from: AudioNode) => { try { const d = ctx!.createMediaStreamDestination(); from.connect(d); taps[k] = d; } catch {} };
+    tapOff('all', comp);
+    // Each side has its own path (place in space, echo, recording), so the two can always be told apart.
+    const side = (k: 'you' | 'she', where: number, gain: number) => {
+      const c = ctx!; const into = c.createGain(); into.gain.value = gain; const out = c.createStereoPanner(); out.pan.value = where;
+      const delay = c.createDelay(2); delay.delayTime.value = BEAT * 0.75; const fb = c.createGain(); fb.gain.value = 0.32; const wet = c.createGain(); wet.gain.value = 0.28;
+      const soft = c.createBiquadFilter(); soft.type = 'lowpass'; soft.frequency.value = 2200;
+      into.connect(out); into.connect(delay); delay.connect(soft); soft.connect(fb); fb.connect(delay); soft.connect(wet); wet.connect(out); out.connect(master); tapOff(k, out);
+      return into;
+    };
+    youBus = side('you', 0.4, 0.9); entityBus = side('she', -0.4, 1);
   }
   if (ctx.state !== 'running') void ctx.resume();
   return ctx;
@@ -144,21 +156,32 @@ function drawSlots() {
 }
 
 /* ---------- playing ---------- */
-type Spark = { x: number; y: number; at: number; who: 'you' | 'she' };
+type Spark = { x: number; y: number; at: number; who: Who };
 const sparks: Spark[] = [];
 let outside = false;
-function play(deg: number, vel: number, out: boolean, v = voice, log = true) {
-  const c = audio(); const t = c.currentTime; const s = v >= 0 ? sounds[v] : null; const midi = midiOf(deg) + (out ? 1 : 0);
+function voiceNote(t: number, deg: number, vel: number, out: boolean, s: Sound | null) {
+  const c = ctx!; const midi = midiOf(deg) + (out ? 1 : 0);
   if (s) {
     const n = c.createBufferSource(); const g = c.createGain(); n.buffer = s.buf;
     if (s.base) { const oct = Math.round(Math.log2(hz(69) / s.base)); n.playbackRate.value = hz(midi) / (s.base * 2 ** oct); }
     else n.playbackRate.value = (0.75 + deg * 0.06) * (out ? 0.5 : 1);
-    g.gain.value = vel; n.connect(g); g.connect(youBus); n.start();
+    g.gain.value = vel; n.connect(g); g.connect(youBus); n.start(t);
   } else {
-    tone(youBus, t, midi, vel * 0.5, 1.4, 'triangle', 3200); tone(youBus, t, midi + 12, vel * 0.13, 0.5, 'sine', 6000);
+    tone(youBus, t, midi, vel * 0.85, 1.4, 'triangle', 3200); tone(youBus, t, midi + 12, vel * 0.2, 0.5, 'sine', 6000);
   }
-  if (!log) return;
-  sparks.push({ x: (deg + 0.5) / DEGREES, y: 1 - vel, at: performance.now(), who: 'you' });
+}
+const spark = (deg: number, y: number, who: Who, t = 0) => { setTimeout(() => sparks.push({ x: (deg + 0.5) / DEGREES, y, at: performance.now(), who }), t ? Math.max(0, (t - ctx!.currentTime) * 1000) : 0); };
+function play(deg: number, vel: number, out: boolean, v = voice, log = true) {
+  const t = audio().currentTime; const s = v >= 0 ? sounds[v] : null;
+  if (log && run?.mode === 'turns') {
+    // Only the side whose turn it is can add. What you add stays in the loop, in your colour.
+    const mine = run.layers.find((l) => l.who === 'you' && t >= l.start - 0.12 && t < l.start + LOOP);
+    if (!mine) { $('ss-status').textContent = U.notNow; return; }
+    const beat = (Math.round(Math.max(0, (t - mine.start) / BEAT) * 4) / 4) % (LOOP_BARS * BEATS);
+    mine.notes.push({ beat, deg, vel, out, from: false, sound: s });
+  }
+  voiceNote(t, deg, vel, out, s); if (!log) return;
+  spark(deg, 1 - vel, 'you');
   if (run) { const note = { t, deg, vel, out }; run.notes.push(note); run.all.push(note); }
 }
 
@@ -208,36 +231,76 @@ function missing(): boolean {
 /* ---------- the session ---------- */
 type Run = {
   t0: number; recAt: number; step: number; plan: Plan; notes: Note[]; all: Note[]; before: Heard | null; rounds: Decision[];
-  she: { t: number; deg: number }[]; me: Traits; met: number; timer: number; rec: MediaRecorder | null; parts: Blob[];
+  she: { t: number; deg: number; who: Who }[]; me: Traits; met: number; timer: number; recs: Rec[];
+  mode: 'turns' | 'live'; span: number; layers: Layer[]; colour: 0 | 1; own: PhraseNote[];
 };
+type Rec = { k: 'all' | 'you' | 'she'; mr: MediaRecorder; parts: Blob[] };
+/** One turn: everything it holds was added by one side. */
+type Layer = { who: 'you' | 'she'; start: number; notes: (TurnNote & { sound?: Sound | null })[] };
 let run: Run | null = null;
-type Result = Omit<Run, 'timer' | 'rec' | 'parts'> & { len: number; url: string | null };
+type Result = Omit<Run, 'timer' | 'recs'> & { len: number; url: Partial<Record<Rec['k'], string>> };
 let result: Result | null = null;
 let marks: number[] = [];
 let meeting: Meeting | null = null;
 
 const degOf = (midi: number) => Math.max(0, Math.min(DEGREES - 1, ((midi - 57) / 24) * DEGREES));
 
+const mode = () => document.querySelector<HTMLInputElement>('input[name="ss-mode"]:checked')!.value as Run['mode'];
 function begin() {
   if (missing()) return;
   const me = being.traits as Traits; const met = being.meetings.length; const first = opening(me, being.last);
   const c = audio(); const t0 = c.currentTime + 0.35;
   master.gain.cancelScheduledValues(c.currentTime); master.gain.setValueAtTime(0.8, c.currentTime);
   run = {
-    t0, recAt: c.currentTime, step: 0, plan: first, notes: [], all: [], before: null, she: [], timer: 0, rec: null, parts: [],
-    rounds: [{ plan: first, heard: null, lines: [[met && first.reply.length ? 'remember' : 'open']], changed: false }], me, met,
+    t0, recAt: c.currentTime, step: 0, plan: first, notes: [], all: [], before: null, she: [], timer: 0, recs: [], layers: [], colour: 0, own: motif(being.name.trim(), me),
+    mode: mode(), span: mode() === 'turns' ? LOOP : ROUND,
+    rounds: mode() === 'turns' ? [] : [{ plan: first, heard: null, lines: [[met && first.reply.length ? 'remember' : 'open']], changed: false }], me, met,
   };
   const r = run;
-  if (tap && 'MediaRecorder' in window) {
-    try { const mr = new MediaRecorder(tap.stream); mr.ondataavailable = (e) => { if (e.data.size) r.parts.push(e.data); }; mr.start(1000); r.rec = mr; } catch { r.rec = null; }
-  }
+  if ('MediaRecorder' in window) (Object.keys(taps) as Rec['k'][]).forEach((k) => {
+    try { const parts: Blob[] = []; const mr = new MediaRecorder(taps[k]!.stream); mr.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); }; mr.start(1000); r.recs.push({ k, mr, parts }); } catch {}
+  });
   r.timer = window.setInterval(tick, 25);
   $('ss-go').textContent = U.stop; $('ss-status').textContent = U.opened; $('ss-canvas').focus({ preventScroll: true });
 }
 
 function tick() {
   const r = run; if (!r) return;
-  while (run && r.t0 + r.step * (BEAT / 2) < ctx!.currentTime + 0.15) { step(r, r.t0 + r.step * (BEAT / 2)); r.step++; }
+  const unit = r.mode === 'turns' ? BEAT / 4 : BEAT / 2; const go = r.mode === 'turns' ? turnStep : step;
+  while (run && r.t0 + r.step * unit < ctx!.currentTime + 0.15) { go(r, r.t0 + r.step * unit); r.step++; }
+}
+
+function banner(who: Who, text: string) { const b = $('ss-turn'); b.hidden = false; b.className = `ss-turn ${who}`; b.textContent = text; }
+/** Turns: a four-bar loop. She adds a layer, you add a layer, and every layer keeps playing. */
+function turnStep(r: Run, t: number) {
+  const s = r.step % (LOOP_BARS * BEATS * 4); const k = Math.floor(r.step / (LOOP_BARS * BEATS * 4)); const beat = s / 4;
+  if (s === 0) {
+    if (k > TURNS) { void end(); return; }
+    if (k > 0 && k % 2 === 0) { const n = r.layers[k - 1].notes.length; r.rounds[k - 1].lines = [n ? ['yours', n] : ['yoursNone']]; }
+    if (k === TURNS) { r.rounds.push({ plan: r.plan, heard: null, lines: [['closing']], changed: true }); banner('both', U.lastPass); }
+    else if (k % 2) { r.layers.push({ who: 'you', start: t, notes: [] }); r.rounds.push({ plan: r.plan, heard: null, lines: [['yoursNone']], changed: true }); banner('you', U.yourTurn); }
+    else {
+      const first = k === 0; const again = first && r.met > 0 && being.last.length >= 3; const mine = r.layers.filter((l) => l.who === 'you');
+      const d = first
+        ? { notes: (again ? being.last : r.own).map((n) => ({ ...n, vel: 0.6, out: false, from: again })), lines: [[again ? 'remember' : 'open']] as Decision['lines'], colour: 0 as const }
+        : herTurn([...mine[mine.length - 1].notes].sort((a, b) => a.beat - b.beat), r.me, being.name.trim(), mine.filter((l) => l.notes.length).length, r.colour);
+      r.colour = d.colour; r.layers.push({ who: 'she', start: t, notes: d.notes }); r.rounds.push({ plan: r.plan, heard: null, lines: d.lines, changed: true }); banner('she', first ? U.opened : U.herTurn);
+    }
+    $('ss-status').textContent = k < TURNS ? `${U.turn} ${k + 1} / ${TURNS}` : '';
+  }
+  // The pulse belongs to neither side, so it is left out of the separate recordings and of the score.
+  if (s % 16 === 0) tone(master, t, CHORDS[r.colour][Math.floor(beat / 4)][0], 0.22, 1.8, 'triangle', 420, 0.02);
+  if (s % 4 === 0) tone(master, t, 98, 0.018, 0.05, 'sine', 5000);
+  r.layers.forEach((l, i) => {
+    if (l.who === 'you' && i === k) return; // you are playing it right now
+    const g = Math.max(0.4, 0.82 ** (Math.min(k, TURNS - 1) - i)) * (k === TURNS ? 1.15 : 1);
+    l.notes.filter((n) => n.beat === beat).forEach((n) => {
+      const who: Who = l.who === 'you' ? 'you' : n.from ? 'both' : 'she';
+      if (l.who === 'you') voiceNote(t, n.deg, n.vel * g, n.out, n.sound ?? null);
+      else { tone(entityBus, t, midiOf(n.deg) - 12, (0.12 + 0.2 * n.vel) * g, 1.1, 'square', 1200, 0.02); if (i === k) r.she.push({ t, deg: n.deg, who }); }
+      spark(n.deg, l.who === 'you' ? 1 - n.vel * g : 0.5, who, t);
+    });
+  });
 }
 
 function step(r: Run, t: number) {
@@ -249,7 +312,7 @@ function step(r: Run, t: number) {
     $('ss-status').textContent = `${U.round} ${r.rounds.length}`;
   }
   const p = r.plan; const chord = CHORDS[p.colour][Math.floor(bar / 2)]; const L = p.loud;
-  const she = (deg: number) => { r.she.push({ t, deg }); setTimeout(() => sparks.push({ x: (deg + 0.5) / DEGREES, y: 0.5, at: performance.now(), who: 'she' }), Math.max(0, (t - ctx!.currentTime) * 1000)); };
+  const she = (deg: number, who: Who = 'she') => { r.she.push({ t, deg, who }); spark(deg, 0.5, who, t); };
   if (bar % 2 === 0 && e === 0) chord.slice(1).forEach((m) => pad(t, m, 0.035 + 0.035 * L, BEAT * 8));
   if (e === 0 || (e === 5 && p.density > 1)) tone(entityBus, t, chord[0], 0.28 + 0.2 * L, 1.6, 'triangle', 500, 0.02);
   // Plucks: none, half notes, quarters or eighths. She goes silent in the bars she decided to leave to you.
@@ -260,7 +323,7 @@ function step(r: Run, t: number) {
   }
   // Her answer to your last phrase, in a voice of its own, from the third bar.
   const at = (s - perBar * 2) / 2;
-  p.reply.filter((n) => n.beat === at).forEach((n) => { tone(entityBus, t, midiOf(n.deg) - 12, 0.15 + 0.14 * L, 1.1, 'square', 1100, 0.03); she(n.deg); });
+  p.reply.filter((n) => n.beat === at).forEach((n) => { tone(entityBus, t, midiOf(n.deg) - 12, 0.15 + 0.14 * L, 1.1, 'square', 1100, 0.03); she(n.deg, 'both'); });
 }
 
 async function end() {
@@ -269,34 +332,53 @@ async function end() {
   master.gain.setValueAtTime(0.8, now); master.gain.linearRampToValueAtTime(0, now + 0.8);
   $('ss-go').textContent = U.start;
   await new Promise((ok) => setTimeout(ok, 900));
-  if (r.rec && r.rec.state !== 'inactive') await new Promise<void>((ok) => { r.rec!.onstop = () => ok(); r.rec!.stop(); });
+  $('ss-turn').hidden = true;
+  await Promise.all(r.recs.map(({ mr }) => new Promise<void>((ok) => { if (mr.state === 'inactive') ok(); else { mr.onstop = () => ok(); mr.stop(); } })));
   if (!run) master.gain.setValueAtTime(0.8, ctx!.currentTime);
   if (r.rounds.length < 2) { $('ss-status').textContent = U.short; return; }
-  if (result?.url) URL.revokeObjectURL(result.url);
-  const type = r.rec?.mimeType || 'audio/webm';
-  result = { ...r, len, url: r.parts.length ? URL.createObjectURL(new Blob(r.parts, { type })) : null };
+  // A turn that was cut in the middle still says what you managed to add.
+  if (r.mode === 'turns' && r.layers.length === r.rounds.length && r.layers.at(-1)!.who === 'you') { const n = r.layers.at(-1)!.notes.length; r.rounds.at(-1)!.lines = [n ? ['yours', n] : ['yoursNone']]; }
+  Object.values(result?.url ?? {}).forEach((u) => URL.revokeObjectURL(u));
+  const url: Result['url'] = {}; r.recs.forEach(({ k, mr, parts }) => { if (parts.length) url[k] = URL.createObjectURL(new Blob(parts, { type: mr.mimeType || 'audio/webm' })); });
+  const type = r.recs[0]?.mr.mimeType || 'audio/webm';
+  result = { ...r, len, url };
   // The meeting becomes part of who she is: she keeps the last phrase you played.
   const last = listen(r.all, 0, BEAT).phrase; if (last.length >= 3) being.last = last;
   meeting = { at: new Date().toISOString(), len, felt: '', self: {} }; being.meetings.push(meeting); keep(); portrait();
   marks = []; $('ss-status').textContent = '';
   $('ss-wait').hidden = true; $('ss-after').hidden = false; $('ss-logbox').hidden = true; $('ss-open').hidden = false;
   $<HTMLTextAreaElement>('ss-words').value = '';
-  const a = $<HTMLAudioElement>('ss-audio'); a.hidden = !result.url; $('ss-dl').hidden = !result.url; $('ss-mark').hidden = !result.url;
-  $('ss-listen').textContent = result.url ? U.listen : U.noAudio;
-  if (result.url) {
-    a.src = result.url; const dl = $<HTMLAnchorElement>('ss-dl'); dl.href = result.url; dl.download = `session.${type.includes('mp4') ? 'm4a' : 'webm'}`;
-    // Recorded files often have no length until they are read to the end once.
-    a.onloadedmetadata = () => { if (a.duration === Infinity) { a.ontimeupdate = () => { a.ontimeupdate = line; a.currentTime = 0; }; a.currentTime = 1e7; } else a.ontimeupdate = line; };
-  }
+  const has = !!url.all; $('ss-audio').hidden = $('ss-dl').hidden = $('ss-mark').hidden = $('ss-solo').hidden = !has;
+  $('ss-listen').textContent = has ? U.listen : U.noAudio;
+  if (has) { const dl = $<HTMLAnchorElement>('ss-dl'); dl.href = url.all!; dl.download = `session.${type.includes('mp4') ? 'm4a' : 'webm'}`; solo('all', 0, false); }
+  const born = r.she.filter((n) => n.who === 'both').length;
+  $('ss-who').textContent = `${U.whoH}. ${U.whoSum.replace('{a}', String(r.all.length)).replace('{b}', String(r.she.length - born)).replace('{c}', String(born))}`;
   drawMarks(); $('after').scrollIntoView();
 }
 
 /* ---------- afterwards ---------- */
+/** Hear the whole, or one side alone, from the same moment. */
+function solo(k: Rec['k'], from: number, playing: boolean) {
+  if (!result) return; const a = $<HTMLAudioElement>('ss-audio'); a.ontimeupdate = null; a.src = result.url[k]!;
+  const ready = () => { a.ontimeupdate = line; a.currentTime = from; if (playing) void a.play(); };
+  // Recorded files often have no length until they are read to the end once.
+  a.onloadedmetadata = () => { if (a.duration === Infinity) { a.ontimeupdate = ready; a.currentTime = 1e7; } else ready(); };
+  const names: [Rec['k'], string][] = [['all', U.soloAll], ['you', U.soloYou], ['she', U.soloShe]];
+  $('ss-solo').replaceChildren(...names.filter(([x]) => result!.url[x]).map(([x, name]) => { const b = btn(name, () => solo(x, a.currentTime, !a.paused), ''); b.setAttribute('aria-pressed', String(x === k)); return b; }));
+}
+/** Your notes are round, hers are square, and what was born between you is a diamond. */
+function mark(g: CanvasRenderingContext2D, who: Who, x: number, y: number, r: number) {
+  g.beginPath();
+  if (who === 'you') g.arc(x, y, r, 0, 7); else if (who === 'she') g.rect(x - r * 0.9, y - r * 0.9, r * 1.8, r * 1.8);
+  else { g.moveTo(x, y - r * 1.35); g.lineTo(x + r * 1.35, y); g.lineTo(x, y + r * 1.35); g.lineTo(x - r * 1.35, y); g.closePath(); }
+  g.fill();
+}
+const title = (i: number) => (result!.mode === 'turns' ? `${U.turn} ${i + 1} · ${i >= TURNS ? U.soloAll : i % 2 ? U.you : U.she}` : `${U.round} ${i + 1}`);
 function drawMarks() {
   $('ss-marks').replaceChildren(...marks.map((m) => { const li = el('li'); const b = btn(`${clock(m)} ×`, () => { marks = marks.filter((x) => x !== m); drawMarks(); }, ''); b.setAttribute('aria-label', `${U.remove} ${clock(m)}`); li.append(b); return li; }));
   line(); compare();
 }
-const roundAt = (sec: number) => Math.max(0, Math.min(result!.rounds.length - 1, Math.floor((sec + result!.recAt - result!.t0) / ROUND)));
+const roundAt = (sec: number) => Math.max(0, Math.min(result!.rounds.length - 1, Math.floor((sec + result!.recAt - result!.t0) / result!.span)));
 const say = ([code, v]: [string, (string | number)?]) => U[`l_${code}`].replace('{v}', String(v ?? ''));
 const heardText = (h: Heard) => `${U.heard} · ${U.notes}: ${h.count} · ${U.quietBars}: ${h.silentBars.length}${h.out ? ` · ${U.outside}: ${h.out}` : ''}`;
 
@@ -306,28 +388,28 @@ function line() {
   const r = result; const X = (t: number) => ((t - r.recAt) / r.len) * w; const half = h / 2;
   g.direction = 'ltr'; g.textAlign = 'left'; g.font = '12px "IBM Plex Sans Hebrew", sans-serif'; g.strokeStyle = '#2c2b28'; g.fillStyle = '#8f8b82';
   g.beginPath(); g.moveTo(0, half); g.lineTo(w, half);
-  r.rounds.forEach((_, i) => { const x = X(r.t0 + i * ROUND); g.moveTo(x, 0); g.lineTo(x, h); g.fillText(String(i + 1), x + 5, 14); }); g.stroke();
+  r.rounds.forEach((_, i) => { const x = X(r.t0 + i * r.span); g.moveTo(x, 0); g.lineTo(x, h); g.fillText(String(i + 1), x + 5, 14); }); g.stroke();
   g.fillText(U.you, 5, half - 6); g.fillText(U.she, 5, h - 6);
-  g.fillStyle = '#ebe8e0'; r.all.forEach((n) => g.fillRect(X(n.t), half - 20 - (n.deg / DEGREES) * (half - 40), 4, n.out ? 8 : 4));
-  g.fillStyle = '#ffb340'; r.she.forEach((n) => g.fillRect(X(n.t), h - 20 - (n.deg / DEGREES) * (half - 34), 3, 3));
+  g.fillStyle = GLOW.you; r.all.forEach((n) => mark(g, 'you', X(n.t), half - 20 - (n.deg / DEGREES) * (half - 40), n.out ? 4 : 2.5));
+  r.she.forEach((n) => { g.fillStyle = GLOW[n.who]; mark(g, n.who, X(n.t), h - 20 - (n.deg / DEGREES) * (half - 34), 2.5); });
   g.strokeStyle = '#ffb340'; marks.forEach((m) => { const x = (m / r.len) * w; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); });
   const a = $<HTMLAudioElement>('ss-audio'); g.strokeStyle = '#ebe8e0'; const x = (a.currentTime / r.len) * w; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke();
 }
 function compare() {
   if (!result) return; const r = result;
   $('ss-cmp').replaceChildren(...(marks.length ? marks.map((m) => {
-    const i = roundAt(m); const d = r.rounds[i]; const li = el('li'); li.append(el('b', `${clock(m)} · ${U.round} ${i + 1}`));
-    if (!d.changed && i > 0) li.append(el('p', U.cmpQuiet)); else { li.append(el('small', U.cmpDid)); d.lines.forEach((x) => li.append(el('p', say(x)))); }
+    const i = roundAt(m); const d = r.rounds[i]; const li = el('li'); li.append(el('b', `${clock(m)} · ${title(i)}`));
+    if (!d.changed && i > 0 && r.mode === 'live') li.append(el('p', U.cmpQuiet)); else { if (r.mode === 'live' || i % 2 === 0) li.append(el('small', U.cmpDid)); d.lines.forEach((x) => li.append(el('p', say(x)))); }
     return li;
   }) : [el('li', U.cmpNone)]));
 }
 function openLog() {
   if (!result) return;
-  $('ss-log').replaceChildren(...result.rounds.map((d, i) => { const li = el('li'); li.append(el('b', `${U.round} ${i + 1}`)); if (d.heard) li.append(el('small', heardText(d.heard))); d.lines.forEach((x) => li.append(el('p', say(x)))); return li; }));
+  $('ss-log').replaceChildren(...result.rounds.map((d, i) => { const li = el('li'); li.append(el('b', title(i))); if (d.heard) li.append(el('small', heardText(d.heard))); d.lines.forEach((x) => li.append(el('p', say(x)))); return li; }));
   $('ss-logbox').hidden = false; $('ss-open').hidden = true; compare(); reflect();
 }
 /** The way back to the person: her story, quoted from the maker's own words, turned into questions about them. */
-const asks = () => [...(result!.met ? ['since'] : []), ...(['past', 'want', 'fear', 'bond'] as const).filter((k) => being[k].trim()), 'self'];
+const asks = () => ['apart', ...(result!.met ? ['since'] : []), ...(['past', 'want', 'fear', 'bond'] as const).filter((k) => being[k].trim()), 'self'];
 const ask = (k: string) => U[`q_${k}`].replace('{v}', () => quote((being as unknown as Record<string, string>)[k] ?? ''));
 function reflect() {
   $('ss-qs').replaceChildren(...asks().flatMap((k) => {
@@ -342,10 +424,10 @@ function reflect() {
 }
 function save() {
   if (!result) return; const r = result;
-  const txt = [`${being.name} · ${clock(r.len)}`, ...[being.past, being.want, being.fear, being.bond].filter(Boolean), '', ...TRAITS.map((k) => `${question(k)}: ${chosen(k)}`), '',
+  const txt = [`${being.name} · ${clock(r.len)}`, $('ss-who').textContent!, ...[being.past, being.want, being.fear, being.bond].filter(Boolean), '', ...TRAITS.map((k) => `${question(k)}: ${chosen(k)}`), '',
     `${U.yourWords}:`, $<HTMLTextAreaElement>('ss-words').value || '—', '', `${U.logH}:`,
-    ...r.rounds.flatMap((d, i) => [`${U.round} ${i + 1}${d.heard ? ` (${heardText(d.heard)})` : ''}`, ...d.lines.map((x) => `  ${say(x)}`)]), '', `${U.cmpH}:`,
-    ...marks.map((m) => `${clock(m)} · ${U.round} ${roundAt(m) + 1}`), '', `${U.mirrorH}`, ...asks().flatMap((k) => [ask(k), meeting?.self[k] || '—'])].join('\n');
+    ...r.rounds.flatMap((d, i) => [`${title(i)}${d.heard ? ` (${heardText(d.heard)})` : ''}`, ...d.lines.map((x) => `  ${say(x)}`)]), '', `${U.cmpH}:`,
+    ...marks.map((m) => `${clock(m)} · ${title(roundAt(m))}`), '', `${U.mirrorH}`, ...asks().flatMap((k) => [ask(k), meeting?.self[k] || '—'])].join('\n');
   const href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })); const a = el('a'); a.href = href; a.download = `${U.file2}-${lang}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
@@ -418,12 +500,47 @@ function draw() {
   g.strokeStyle = 'rgba(235,232,224,.13)'; g.beginPath(); for (let i = 1; i < DEGREES; i++) { g.moveTo((i / DEGREES) * w, 0); g.lineTo((i / DEGREES) * w, h); } g.stroke();
   // Her ring: how far through the round we are, and a pulse on every note she plays.
   const cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.16; while (sparks.length && now - sparks[0].at > 1500) sparks.shift();
-  const beat = sparks.filter((s) => s.who === 'she').reduce((m, s) => Math.max(m, 1 - (now - s.at) / 500), 0);
-  g.lineWidth = 1.5; g.strokeStyle = 'rgba(255,179,64,.3)'; g.beginPath(); g.arc(cx, cy, R + beat * 8, 0, 7); g.stroke();
-  if (run && ctx) { const f = Math.max(0, ((ctx.currentTime - run.t0) % ROUND) / ROUND); g.lineWidth = 4; g.strokeStyle = '#ffb340'; g.beginPath(); g.arc(cx, cy, R + beat * 8, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); g.stroke(); }
-  sparks.forEach((s) => { const k = (now - s.at) / 1500; if (k >= 1 || k < 0) return; g.lineWidth = 2; g.strokeStyle = s.who === 'you' ? `rgba(235,232,224,${1 - k})` : `rgba(255,179,64,${(1 - k) * 0.6})`; g.beginPath(); g.arc(s.x * w, s.y * h, 6 + k * (s.who === 'you' ? 70 : 36), 0, 7); g.stroke(); });
-  hands.forEach((f) => { g.fillStyle = f.down ? (f.out ? '#ff6b4a' : '#ffb340') : 'rgba(235,232,224,.8)'; g.beginPath(); g.arc(f.x * w, f.y * h, f.down ? 14 : 8, 0, 7); g.fill(); });
+  const beat = sparks.filter((s) => s.who !== 'you').reduce((m, s) => Math.max(m, 1 - (now - s.at) / 500), 0);
+  g.lineWidth = 1.5; const turn: Who = run?.mode === 'turns' ? run.layers.length > TURNS - 1 && (ctx!.currentTime - run.t0) / LOOP >= TURNS ? 'both' : run.layers.at(-1)?.who ?? 'she' : 'she';
+  g.strokeStyle = fadeTo(GLOW[turn], 0.35); g.beginPath(); g.arc(cx, cy, R + beat * 8, 0, 7); g.stroke();
+  if (run && ctx) { const f = Math.max(0, ((ctx.currentTime - run.t0) % run.span) / run.span); g.lineWidth = 4; g.strokeStyle = GLOW[turn]; g.beginPath(); g.arc(cx, cy, R + beat * 8, -Math.PI / 2, -Math.PI / 2 + f * Math.PI * 2); g.stroke(); }
+  sparks.forEach((s) => { const k = (now - s.at) / 1500; if (k >= 1 || k < 0) return; g.lineWidth = 2; g.strokeStyle = fadeTo(GLOW[s.who], 1 - k); g.beginPath(); g.arc(s.x * w, s.y * h, 6 + k * (s.who === 'you' ? 70 : 36), 0, 7); g.stroke(); });
+  hands.forEach((f) => { g.fillStyle = f.down ? GLOW.you : 'rgba(235,232,224,.8)'; g.beginPath(); g.arc(f.x * w, f.y * h, f.down ? 14 : 8, 0, 7); g.fill(); if (f.down && f.out) { g.strokeStyle = '#fff'; g.lineWidth = 3; g.stroke(); } });
+  score();
 }
+
+/** The shared page: like the drawing, it is built in front of you, and every mark keeps the colour of whoever made it. */
+function score() {
+  const cv = $<HTMLCanvasElement>('ss-score'); const r = run ?? result; const w = cv.clientWidth, h = cv.clientHeight; const dpr = Math.min(2, devicePixelRatio || 1);
+  if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
+  const g = cv.getContext('2d')!; g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h); if (!r || !ctx) return;
+  const now = run ? ctx.currentTime : Infinity; const Y = (d: number, top: number, tall: number) => top + tall - 12 - (d / (DEGREES - 1)) * (tall - 24);
+  const stroke = (pts: { x: number; y: number; who: Who }[], thick: number, a: number) => {
+    // A line joins the notes of one phrase, and each piece of it is in the colour of the note it leads to.
+    g.lineWidth = thick; g.lineCap = 'round';
+    pts.forEach((p, i) => { if (!i || p.x < pts[i - 1].x) return; g.strokeStyle = fadeTo(INK[p.who], a * 0.55); g.beginPath(); g.moveTo(pts[i - 1].x, pts[i - 1].y); g.lineTo(p.x, p.y); g.stroke(); });
+    pts.forEach((p) => { g.fillStyle = fadeTo(INK[p.who], a); mark(g, p.who, p.x, p.y, 2.5 + thick); });
+  };
+  if (r.mode === 'turns') {
+    g.strokeStyle = '#ddd9cf'; g.lineWidth = 1; for (let b = 1; b < LOOP_BARS; b++) { g.beginPath(); g.moveTo((b / LOOP_BARS) * w, 0); g.lineTo((b / LOOP_BARS) * w, h); g.stroke(); }
+    const live = r.layers.filter((l) => l.start <= now); const X = (b: number) => 8 + (b / (LOOP_BARS * BEATS)) * (w - 16);
+    live.forEach((l, i) => {
+      const newest = i === live.length - 1; const seen = l.notes.filter((n) => l.who === 'you' || !newest || l.start + n.beat * BEAT <= now);
+      stroke([...seen].sort((a, b) => a.beat - b.beat).map((n) => ({ x: X(n.beat), y: Y(n.deg, 0, h), who: (l.who === 'you' ? 'you' : n.from ? 'both' : 'she') as Who })), newest ? 3 : 1.8, newest ? 1 : 0.7);
+    });
+  } else {
+    // Real time: one strip for every round, the newest at the bottom; you above the line and she below it.
+    const total = run ? Math.max(1, Math.floor((now - r.t0) / r.span) + 1) : r.rounds.length; const first = Math.max(0, total - 3); const tall = h / 3;
+    for (let i = first; i < total; i++) {
+      const top = (i - first) * tall; const from = r.t0 + i * r.span; const X = (t: number) => 8 + ((t - from) / r.span) * (w - 16); const inside = (n: { t: number }) => n.t >= from && n.t < from + r.span && n.t <= now;
+      g.strokeStyle = '#ddd9cf'; g.lineWidth = 1; g.beginPath(); g.moveTo(0, top); g.lineTo(w, top); g.stroke();
+      const rows: [{ t: number; deg: number }[], (n: never) => Who, number][] = [[r.all.filter(inside), () => 'you', 0], [r.she.filter((n) => n.who === 'she' && inside(n)), () => 'she', tall / 2], [r.she.filter((n) => n.who === 'both' && inside(n)), () => 'both', tall / 2]];
+      rows.forEach(([ns, who, dy]) => { let part: { x: number; y: number; who: Who }[] = []; let last = -9; ns.forEach((n) => { if (n.t - last > BEAT * 1.6) { stroke(part, 1.2, 1); part = []; } last = n.t; part.push({ x: X(n.t), y: Y(n.deg, top + dy, tall / 2) , who: who(n as never) }); }); stroke(part, 1.2, 1); });
+    }
+  }
+  if (run) { const f = (((now - r.t0) % r.span) + r.span) % r.span / r.span; g.strokeStyle = '#a39e92'; g.lineWidth = 1; g.beginPath(); g.moveTo(8 + f * (w - 16), 0); g.lineTo(8 + f * (w - 16), h); g.stroke(); }
+}
+document.querySelectorAll<HTMLInputElement>('input[name="ss-mode"]').forEach((m) => { m.onchange = () => document.querySelectorAll<HTMLElement>('[data-mode]').forEach((p) => { p.hidden = p.dataset.mode !== mode(); }); });
 
 $('ss-go').onclick = () => { if (run) void end(); else begin(); };
 $('ss-cam').onclick = () => void camera();

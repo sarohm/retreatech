@@ -95,3 +95,59 @@ export function decide(heard: Heard, prev: Plan, before: Heard | null, me: Trait
   if (!changed) say('nothing', undefined, false);
   return { plan, heard, lines, changed };
 }
+
+/* ---------- playing in turns: each side adds one layer to a shared four-bar loop ---------- */
+export const LOOP_BARS = 4;
+const LOOP = LOOP_BARS * BEATS;
+/** `from` is true when the note was born from something the person played. */
+export type TurnNote = { beat: number; deg: number; vel: number; out: boolean; from: boolean };
+export type Turn = { notes: TurnNote[]; lines: Line[]; colour: 0 | 1 };
+
+/** A phrase of her own: always the same one for the same name, longer the more restless she is. */
+export function motif(name: string, me: Traits): PhraseNote[] {
+  let s = [...name].reduce((h, c) => Math.imul(h ^ c.codePointAt(0)!, 16777619) >>> 0, 2166136261);
+  const rnd = () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 2 ** 32; };
+  const n = { still: 3, calm: 5, restless: 8 }[me.start]; let deg = 2 + Math.floor(rnd() * 5); let beat = 0;
+  return Array.from({ length: n }, () => { const note = { beat, deg }; deg = fold(deg + [-2, -1, 1, 2][Math.floor(rnd() * 4)]); beat += (me.start === 'restless' ? [0.5, 1] : [1, 1.5, 2])[Math.floor(rnd() * (me.start === 'restless' ? 2 : 3))]; return note; });
+}
+
+/** Slide a phrase around the loop to where it covers the fewest notes, so both voices can be heard. */
+export function place(phrase: PhraseNote[], taken: number[]): PhraseNote[] {
+  let best = 0, cost = Infinity;
+  for (let o = 0; o < LOOP; o += 0.5) {
+    const c = phrase.reduce((sum, p) => sum + taken.filter((b) => { const d = Math.abs(((p.beat + o) % LOOP) - b); return Math.min(d, LOOP - d) < 0.4; }).length, 0);
+    if (c < cost) { cost = c; best = o; }
+  }
+  return phrase.map((p) => ({ beat: (p.beat + best) % LOOP, deg: p.deg }));
+}
+
+export function herTurn(yours: TurnNote[], me: Traits, name: string, insisted: number, colour: 0 | 1): Turn {
+  const lines: Line[] = []; const own = motif(name, me); const taken = yours.map((n) => n.beat);
+  const vel = !yours.length || me.loud === 'steady' ? 0.6 : (() => { const v = yours.reduce((s, n) => s + n.vel, 0) / yours.length; return me.loud === 'match' ? v : Math.max(0.3, 1.1 - v); })();
+  const make = (p: PhraseNote[], from: (i: number) => boolean) => place(p, taken).map((n, i) => ({ ...n, vel, out: false, from: from(i) }));
+  if (!yours.length) {
+    if (me.silence === 'wait') return { notes: [], lines: [['passed']], colour };
+    lines.push([me.silence === 'fill' ? 'filled' : 'own']);
+    return { notes: make(me.silence === 'fill' ? [...own, ...own.map((n) => ({ beat: (n.beat + LOOP / 2) % LOOP, deg: fold(n.deg + 2) }))] : own, () => false), lines, colour };
+  }
+  const outs = yours.filter((n) => n.out).length;
+  if (outs >= 2 && me.breaks === 'withdraw') return { notes: [], lines: [['gaveUp']], colour };
+  if (outs && me.breaks === 'ignore') lines.push(['ignoredOut']);
+  if (me.breaks === 'follow') { const c = outs >= 2 ? 1 : 0; if (c !== colour) { lines.push([c ? 'darker' : 'lighter']); colour = c; } }
+
+  const from0 = yours[0].beat; const phrase = answer(yours.slice(0, 12).map((n) => ({ beat: n.beat - from0, deg: n.deg })), me.answer);
+  if (!phrase.length || (me.pace === 'insist' && insisted < 2)) {
+    lines.push([!phrase.length ? 'own' : 'held']); if (phrase.length) lines.push(['own']);
+    return { notes: make(own, () => false), lines, colour };
+  }
+  // How much she says: as much as you, as much as she always does, or just a little.
+  const want = me.much === 'join' ? phrase.length : me.much === 'stay' ? Math.min(phrase.length, own.length) : Math.max(2, Math.round(phrase.length / 3));
+  const said = phrase.slice(-want).map((n, _, a) => ({ beat: n.beat - a[0].beat, deg: n.deg }));
+  if (me.much === 'room' && said.length < phrase.length) lines.push(['little']);
+  if (me.pace === 'slow' && said.length > 1) {
+    const half = Math.ceil(said.length / 2); lines.push([me.answer], ['half']);
+    return { notes: make(said.map((n, i) => (i < half ? n : { beat: n.beat, deg: own[i % own.length].deg })), (i) => i < half), lines, colour };
+  }
+  lines.push([me.answer]);
+  return { notes: make(said, () => true), lines, colour };
+}

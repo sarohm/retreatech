@@ -190,6 +190,31 @@ export const arts = {
     ],
   },
 
+  whoTitle: { en: 'Who made what?', he: 'מי תרם מה?' } as L,
+  whoText: {
+    en: 'A partnership has to be visible. In every art, whoever plays and whoever watches should be able to tell what came from the person, what came from the entity, and what was born between them. In the shared drawings it began with two colours. The same language runs through all five.',
+    he: 'שותפות צריכה להיראות. בכל אומנות, מי שיוצר ומי שצופה צריכים להבחין מה בא מהאדם, מה בא מהישות, ומה נולד ביניהם. בציורים המשותפים זה התחיל בשני צבעים. אותה שפה עוברת בכל החמש.',
+  } as L,
+  whoKeys: { you: { en: 'The person', he: 'האדם' }, she: { en: 'The entity', he: 'הישות' }, both: { en: 'Born between them', he: 'נולד ביניהם' } } as Record<'you' | 'she' | 'both', L>,
+  whoHead: { en: ['Art', 'How you can tell', 'Pace'], he: ['אומנות', 'איך מבחינים', 'קצב'] },
+  whoRows: {
+    en: [
+      ['Music', 'A colour and a place in space for each side. Afterwards you can listen to each one alone.', 'In turns, layer by layer, or in real time'],
+      ['Drawing', 'Every line keeps the colour of the hand that drew it.', 'In turns, line after line'],
+      ['Dance', 'Each movement leaves a trace of light in the colour of the body that began it.', 'Question and answer first, then at the same time'],
+      ['Theatre', 'The light shows who made the offer: who opened, who accepted, who turned the scene.', 'Line after line, then free improvisation'],
+      ['Game', 'Every move stays on the board in its player’s colour, and so does every rule that was changed.', 'In turns, or at once with sealed moves'],
+    ],
+    he: [
+      ['מוסיקה', 'לכל צד יש צבע ומקום במרחב. בסוף אפשר להקשיב לכל אחד לבד.', 'בתורות, שכבה אחרי שכבה, או בזמן אמת'],
+      ['ציור', 'כל קו שומר על הצבע של היד שציירה אותו.', 'בתורות, קו אחרי קו'],
+      ['ריקוד', 'כל תנועה משאירה עקבה של אור בצבע של הגוף שהתחיל אותה.', 'קודם שאלה ותשובה, ואז במקביל'],
+      ['תיאטרון', 'האור מראה מי הציע: מי פתח, מי קיבל, מי הפך את הסצנה.', 'משפט אחרי משפט, ואז אלתור חופשי'],
+      ['משחק', 'כל מהלך נשאר על הלוח בצבע של מי שעשה אותו, וגם כל כלל ששונה.', 'בתורות, או בבת אחת עם מהלכים חתומים'],
+    ],
+  },
+  whoNote: { en: 'Music and drawing already work this way. Dance, theatre and game are proposals.', he: 'במוסיקה ובציור זה כבר עובד כך. בריקוד, בתיאטרון ובמשחק אלה הצעות.' } as L,
+
   talkTitle: { en: 'Then we stop and ask: what happened here?', he: 'ואז עוצרים ושואלים: מה קרה פה בעצם?' } as L,
   talkText: { en: 'The order matters, so that the data does not tell people what they experienced.', he: 'הסדר חשוב, כדי שהנתונים לא יכתיבו לאנשים מה הם חוו.' } as L,
   talkSteps: [

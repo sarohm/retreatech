@@ -53,6 +53,13 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
     <div class="cells three">{a.roles.map((r) => <div class="cell"><h3>{r.t[lang]}</h3><p>{r.d[lang]}</p><span class="meta">{r.q[lang]}</span></div>)}</div>
     <div class="split" style="margin-top:3rem"><h3>{a.playbackTitle[lang]}</h3><p class="muted">{a.playback[lang]}</p></div>
   </Sec>
+  <Sec num="P.3+" name={a.whoTitle[lang]} id="who">
+    <h2>{a.whoTitle[lang]}</h2>
+    <p class="lead">{a.whoText[lang]}</p>
+    <ul class="ar-keys">{(['you', 'she', 'both'] as const).map((k) => <li><i class={k} aria-hidden="true"></i>{a.whoKeys[k][lang]}</li>)}</ul>
+    <Table head={a.whoHead[lang]} rows={a.whoRows[lang]} />
+    <p class="comment">{a.whoNote[lang]}</p>
+  </Sec>
   {a.items.map((x, i) => (
     <Sec num={`P.${i + 4}`} name={x.name[lang]} id={x.key}>
       <span class:list={['ar-status', x.status]}>{a.statuses[x.status][lang]}</span>
@@ -90,6 +97,12 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
   </Sec>
 </Base>
 <style>
+  .ar-keys { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; padding: 0; margin: 1.5rem 0 0; }
+  .ar-keys li { display: flex; align-items: center; gap: 0.6rem; }
+  .ar-keys i { width: 0.85rem; height: 0.85rem; }
+  .ar-keys .you { background: #7ea6ee; border-radius: 50%; }
+  .ar-keys .she { background: #ee6b7b; }
+  .ar-keys .both { background: #c08cf0; transform: rotate(45deg) scale(0.85); }
   .ar-ol { list-style: none; padding: 0; }
   .ar-ol .num { font-size: 2rem; }
   .ar-status { display: inline-block; font: 400 0.8rem/1 var(--sans); padding: 0.4rem 0.6rem; border: 1px dashed var(--line2); color: var(--muted); margin-bottom: 1.25rem; }
