@@ -1,6 +1,6 @@
 // Engine for /arts/session/. Audio is Web Audio, hand tracking is MediaPipe (loaded only when the camera is turned on).
 // tasks-vision is pinned to 0.10.14 on purpose: later versions send usage metrics to Google.
-import { BARS, BEATS, DEGREES, decide, listen, opening, type Character, type Decision, type Heard, type Note, type Plan, type Role } from '../lib/duet';
+import { BARS, BEATS, DEGREES, decide, listen, opening, type Decision, type Heard, type Note, type PhraseNote, type Plan, type Traits } from '../lib/duet';
 import wasmLoader from '../../node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js?url';
 import wasmBinary from '../../node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm?url';
 
@@ -162,25 +162,70 @@ function play(deg: number, vel: number, out: boolean, v = voice, log = true) {
   if (run) { const note = { t, deg, vel, out }; run.notes.push(note); run.all.push(note); }
 }
 
+/* ---------- who she is, and what has been between you ---------- */
+type Meeting = { at: string; len: number; felt: string; self: Record<string, string> };
+type Being = { v: 1; name: string; past: string; want: string; fear: string; bond: string; traits: Partial<Traits>; meetings: Meeting[]; last: PhraseNote[] };
+const STORE = 'rt-entity-v1';
+const TRAITS = ['start', 'much', 'silence', 'loud', 'breaks', 'pace', 'answer'] as const;
+const FIELDS = ['name', 'past', 'want', 'fear', 'bond'] as const;
+const unborn = (): Being => ({ v: 1, name: '', past: '', want: '', fear: '', bond: '', traits: {}, meetings: [], last: [] });
+let being = unborn();
+try { const s = JSON.parse(localStorage.getItem(STORE) || 'null'); if (s?.v === 1) being = { ...being, ...s }; } catch {}
+const keep = () => { try { localStorage.setItem(STORE, JSON.stringify(being)); } catch {} };
+const quote = (v: string) => (v.length > 160 ? `${v.slice(0, 160).trim()}…` : v);
+const radio = (k: string) => document.querySelectorAll<HTMLInputElement>(`input[name="ss-t-${k}"]`);
+const question = (k: string) => radio(k)[0].closest('fieldset')!.querySelector('legend')!.textContent!;
+const chosen = (k: string) => [...radio(k)].find((r) => r.checked)?.parentElement!.textContent ?? '';
+
+function portrait() {
+  const n = being.meetings.length;
+  $('ss-met').textContent = !being.name ? '' : n === 0 ? U.met0 : n === 1 ? U.met1 : U.met.replace('{v}', String(n));
+  $('ss-bye').hidden = !being.name && !Object.keys(being.traits).length;
+  const c = $('ss-card'); c.hidden = !being.name; c.replaceChildren();
+  if (being.name) {
+    c.append(el('span', U.readH, 'label'), el('h3', being.name));
+    [being.past, being.want, being.fear, being.bond].filter(Boolean).forEach((v) => c.append(el('p', v, 'muted')));
+    const told = TRAITS.filter((k) => being.traits[k]).map((k) => `${question(k)} ${chosen(k)}`);
+    if (told.length) c.append(el('p', `${told.join('. ')}.`));
+  }
+}
+function fill() {
+  FIELDS.forEach((k) => { $<HTMLInputElement>(`ss-f-${k}`).value = being[k]; });
+  TRAITS.forEach((k) => radio(k).forEach((r) => { r.checked = being.traits[k] === r.value; }));
+  portrait();
+}
+FIELDS.forEach((k) => { $(`ss-f-${k}`).oninput = (e) => { being[k] = (e.target as HTMLInputElement).value; keep(); portrait(); }; });
+TRAITS.forEach((k) => radio(k).forEach((r) => { r.onchange = () => { being.traits = { ...being.traits, [k]: r.value }; keep(); portrait(); }; }));
+$('ss-bye').onclick = () => { if (!confirm(U.byeQ)) return; being = unborn(); try { localStorage.removeItem(STORE); } catch {} fill(); };
+/** She has to be someone before you can play with her. */
+function missing(): boolean {
+  const open = TRAITS.filter((k) => !being.traits[k]); const st = $('ss-status');
+  if (being.name.trim() && !open.length) return false;
+  st.textContent = `${being.name.trim() ? U.needTraits.replace('{v}', String(open.length)) : U.needName} `;
+  const a = el('a', U.goBuild); a.href = being.name.trim() ? '#world' : '#who'; st.append(a); return true;
+}
+
 /* ---------- the session ---------- */
 type Run = {
   t0: number; recAt: number; step: number; plan: Plan; notes: Note[]; all: Note[]; before: Heard | null; rounds: Decision[];
-  she: { t: number; deg: number }[]; character: Character; role: Role; timer: number; rec: MediaRecorder | null; parts: Blob[];
+  she: { t: number; deg: number }[]; me: Traits; met: number; timer: number; rec: MediaRecorder | null; parts: Blob[];
 };
 let run: Run | null = null;
 type Result = Omit<Run, 'timer' | 'rec' | 'parts'> & { len: number; url: string | null };
 let result: Result | null = null;
 let marks: number[] = [];
+let meeting: Meeting | null = null;
 
-const picked = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.value;
 const degOf = (midi: number) => Math.max(0, Math.min(DEGREES - 1, ((midi - 57) / 24) * DEGREES));
 
 function begin() {
+  if (missing()) return;
+  const me = being.traits as Traits; const met = being.meetings.length; const first = opening(me, being.last);
   const c = audio(); const t0 = c.currentTime + 0.35;
   master.gain.cancelScheduledValues(c.currentTime); master.gain.setValueAtTime(0.8, c.currentTime);
   run = {
-    t0, recAt: c.currentTime, step: 0, plan: opening, notes: [], all: [], before: null, she: [], timer: 0, rec: null, parts: [],
-    rounds: [{ plan: opening, heard: null, lines: [['open']], changed: false }], character: picked('ss-char') as Character, role: picked('ss-role') as Role,
+    t0, recAt: c.currentTime, step: 0, plan: first, notes: [], all: [], before: null, she: [], timer: 0, rec: null, parts: [],
+    rounds: [{ plan: first, heard: null, lines: [[met && first.reply.length ? 'remember' : 'open']], changed: false }], me, met,
   };
   const r = run;
   if (tap && 'MediaRecorder' in window) {
@@ -199,7 +244,7 @@ function step(r: Run, t: number) {
   const perBar = BEATS * 2; const s = r.step % (BARS * perBar); const bar = Math.floor(s / perBar); const e = s % perBar;
   if (s === 0 && r.step > 0) {
     if (r.step / (BARS * perBar) >= MAX_ROUNDS) { void end(); return; }
-    const heard = listen(r.notes, t - ROUND, BEAT); const d = decide(heard, r.plan, r.before, r.character, r.role);
+    const heard = listen(r.notes, t - ROUND, BEAT); const d = decide(heard, r.plan, r.before, r.me);
     r.plan = d.plan; r.before = heard; r.notes = []; r.rounds.push(d);
     $('ss-status').textContent = `${U.round} ${r.rounds.length}`;
   }
@@ -230,6 +275,9 @@ async function end() {
   if (result?.url) URL.revokeObjectURL(result.url);
   const type = r.rec?.mimeType || 'audio/webm';
   result = { ...r, len, url: r.parts.length ? URL.createObjectURL(new Blob(r.parts, { type })) : null };
+  // The meeting becomes part of who she is: she keeps the last phrase you played.
+  const last = listen(r.all, 0, BEAT).phrase; if (last.length >= 3) being.last = last;
+  meeting = { at: new Date().toISOString(), len, felt: '', self: {} }; being.meetings.push(meeting); keep(); portrait();
   marks = []; $('ss-status').textContent = '';
   $('ss-wait').hidden = true; $('ss-after').hidden = false; $('ss-logbox').hidden = true; $('ss-open').hidden = false;
   $<HTMLTextAreaElement>('ss-words').value = '';
@@ -276,14 +324,28 @@ function compare() {
 function openLog() {
   if (!result) return;
   $('ss-log').replaceChildren(...result.rounds.map((d, i) => { const li = el('li'); li.append(el('b', `${U.round} ${i + 1}`)); if (d.heard) li.append(el('small', heardText(d.heard))); d.lines.forEach((x) => li.append(el('p', say(x)))); return li; }));
-  $('ss-logbox').hidden = false; $('ss-open').hidden = true; compare();
+  $('ss-logbox').hidden = false; $('ss-open').hidden = true; compare(); reflect();
+}
+/** The way back to the person: her story, quoted from the maker's own words, turned into questions about them. */
+const asks = () => [...(result!.met ? ['since'] : []), ...(['past', 'want', 'fear', 'bond'] as const).filter((k) => being[k].trim()), 'self'];
+const ask = (k: string) => U[`q_${k}`].replace('{v}', () => quote((being as unknown as Record<string, string>)[k] ?? ''));
+function reflect() {
+  $('ss-qs').replaceChildren(...asks().flatMap((k) => {
+    const l = el('label', ask(k), 'ss-l'); l.htmlFor = `ss-q-${k}`; const x = el('textarea', '', 'ss-in ss-two'); x.id = l.htmlFor;
+    x.oninput = () => { if (meeting) { meeting.self[k] = x.value; keep(); } }; return [l, x];
+  }));
+  const past = being.meetings.filter((m) => m !== meeting); $('ss-hist').hidden = !past.length;
+  $('ss-histl').replaceChildren(...past.map((m) => {
+    const li = el('li'); li.append(el('b', `${new Date(m.at).toLocaleDateString(lang === 'he' ? 'he-IL' : 'en-GB')} · ${clock(m.len)}`));
+    [m.felt, ...Object.values(m.self)].filter(Boolean).forEach((t) => li.append(el('p', t))); return li;
+  }));
 }
 function save() {
   if (!result) return; const r = result;
-  const name = (k: string, v: string) => document.querySelector(`input[name="${k}"][value="${v}"]`)!.parentElement!.querySelector('h3')!.textContent;
-  const txt = [`${name('ss-char', r.character)} · ${name('ss-role', r.role)} · ${clock(r.len)}`, '', `${U.yourWords}:`, $<HTMLTextAreaElement>('ss-words').value || '—', '', `${U.logH}:`,
+  const txt = [`${being.name} · ${clock(r.len)}`, ...[being.past, being.want, being.fear, being.bond].filter(Boolean), '', ...TRAITS.map((k) => `${question(k)}: ${chosen(k)}`), '',
+    `${U.yourWords}:`, $<HTMLTextAreaElement>('ss-words').value || '—', '', `${U.logH}:`,
     ...r.rounds.flatMap((d, i) => [`${U.round} ${i + 1}${d.heard ? ` (${heardText(d.heard)})` : ''}`, ...d.lines.map((x) => `  ${say(x)}`)]), '', `${U.cmpH}:`,
-    ...marks.map((m) => `${clock(m)} · ${U.round} ${roundAt(m) + 1}`)].join('\n');
+    ...marks.map((m) => `${clock(m)} · ${U.round} ${roundAt(m) + 1}`), '', `${U.mirrorH}`, ...asks().flatMap((k) => [ask(k), meeting?.self[k] || '—'])].join('\n');
   const href = URL.createObjectURL(new Blob([txt], { type: 'text/plain;charset=utf-8' })); const a = el('a'); a.href = href; a.download = `${U.file2}-${lang}.txt`; a.click(); setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
@@ -370,4 +432,5 @@ $('ss-open').onclick = openLog; $('ss-exp').onclick = save;
 $('ss-line').onclick = (e) => { if (!result) return; const b = $('ss-line').getBoundingClientRect(); $<HTMLAudioElement>('ss-audio').currentTime = ((e.clientX - b.left) / b.width) * result.len; line(); };
 addEventListener('resize', line);
 document.addEventListener('visibilitychange', () => { if (document.hidden && run) void end(); }); // background timers cannot keep time
-drawSlots(); draw();
+$('ss-words').oninput = (e) => { if (meeting) { meeting.felt = (e.target as HTMLTextAreaElement).value; keep(); } };
+fill(); drawSlots(); draw();

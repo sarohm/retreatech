@@ -22,6 +22,12 @@ const pad = (i: number) => String(i + 1).padStart(2, '0');
       <a class="btn ghost" href={url(lang, 'contact')}>{a.talk[lang]}</a>
     </p>
   </Sec>
+  <Sec num="P.0" name={lang === 'he' ? 'הדרך' : 'The way'} id="way">
+    <h2>{a.pathTitle[lang]}</h2>
+    <p class="lead">{a.pathText[lang]}</p>
+    <ol class="cells four ar-ol">{a.path.map((s, i) => <li class="cell"><span class="num">{pad(i)}</span><h3>{s.t[lang]}</h3><p>{s.d[lang]}</p></li>)}</ol>
+    <p class="actions"><a class="btn ghost" href={url(lang, 'method')}>{lang === 'he' ? 'שלושת השלבים במתודה' : 'The three stages of the method'}</a></p>
+  </Sec>
   <Sec num="P.1" name={a.mapTitle[lang]}>
     <h2>{a.mapTitle[lang]}</h2>
     <p class="muted">{a.mapText[lang]}</p>

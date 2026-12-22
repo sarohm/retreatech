@@ -27,9 +27,18 @@ export const arts = {
     en: 'A living lab: this page is built while we think. It has not been run with a group yet, and it will change.',
     he: 'מעבדה חיה: הדף הזה נבנה תוך כדי חשיבה. התהליך עוד לא רץ עם קבוצה, והוא ישתנה.',
   } as L,
-  play: { en: 'Play a session now', he: 'לנגן סשן עכשיו' } as L,
+  play: { en: 'Try a short experience', he: 'להתנסות קצרה באתר' } as L,
   talk: { en: 'Join the thinking', he: 'להצטרף לחשיבה' } as L,
-  statuses: { play: { en: 'Playable prototype', he: 'אב־טיפוס שאפשר לנגן בו' }, draft: { en: 'Draft process', he: 'טיוטת תהליך' } } as Record<Status, L>,
+  statuses: { play: { en: 'Short experience online', he: 'יש התנסות קצרה באתר' }, draft: { en: 'Draft process', he: 'טיוטת תהליך' } } as Record<Status, L>,
+
+  pathTitle: { en: 'By the time you create together, she is already someone', he: 'כשמגיעים ליצירה המשותפת, היא כבר מישהי' } as L,
+  pathText: { en: 'The creative encounter is not the beginning. It comes after you have built her, and after something has begun between you. And it is not the end either: it leads back to you.', he: 'המפגש היצירתי הוא לא ההתחלה. הוא בא אחרי שבניתם אותה, ואחרי שמשהו כבר התחיל ביניכם. והוא גם לא הסוף: הוא מחזיר אתכם אל עצמכם.' } as L,
+  path: [
+    { t: { en: 'She becomes someone', he: 'היא נעשית מישהי' }, d: { en: 'Character, background, a past. What she longs for, what she is afraid of, how she expresses it.', he: 'אופי, רקע, עבר. למה היא כמהה, ממה היא פוחדת, ואיך היא מביעה את זה.' } },
+    { t: { en: 'She meets the world', he: 'היא פוגשת את העולם' }, d: { en: 'How she reacts to touch, noise, silence and strangers. A relationship with her maker begins.', he: 'איך היא מגיבה למגע, לרעש, לשתיקה ולזרים. מתחילים יחסים עם מי שבנה אותה.' } },
+    { t: { en: 'You create together', he: 'יוצרים יחד' }, d: { en: 'Music, drawing, dance, theatre or a game. She arrives with her character and her history with you.', he: 'מוסיקה, ציור, ריקוד, תיאטרון או משחק. היא מגיעה עם האופי שלה ועם ההיסטוריה שלכם.' } },
+    { t: { en: 'You meet yourself', he: 'פוגשים את עצמכם' }, d: { en: 'What in her is yours? What did you ask of her? A personal and emotional journey, through someone you made.', he: 'מה בה הוא שלכם? מה ביקשתם ממנה? מסע אישי, חווייתי ורגשי, דרך מישהי שיצרתם.' } },
+  ] as { t: L; d: L }[],
 
   mapTitle: { en: 'Partner in what?', he: 'שותפה למה?' } as L,
   mapText: {
@@ -40,14 +49,14 @@ export const arts = {
 
   skeletonTitle: { en: 'Five steps, the same in every art', he: 'חמישה צעדים, אותם צעדים בכל אומנות' } as L,
   skeletonText: {
-    en: 'You find your own voice first. Only then do you meet an entity that has one too, so it is a meeting of two players and not of an operator and a device.',
-    he: 'קודם מוצאים את הקול שלכם. רק אז פוגשים ישות שגם לה יש קול, וכך זה מפגש של שני נגנים ולא של מפעיל ומכשיר.',
+    en: 'This is the third part of the way, opened up. You already know her. Now you find a voice of your own in the art, and invite her in with hers.',
+    he: 'זה החלק השלישי בדרך, מפורט. אתם כבר מכירים אותה. עכשיו מוצאים קול משלכם בתוך האומנות, ומזמינים אותה להיכנס עם הקול שלה.',
   } as L,
   skeleton: [
     { t: { en: 'A founding question', he: 'שאלת יסוד' }, d: { en: 'We start by noticing, with materials that are personal to you.', he: 'מתחילים בהתבוננות ובהקשבה, עם חומרים אישיים שלכם.' } },
     { t: { en: 'An instrument from the body', he: 'כלי מהגוף' }, d: { en: 'A camera or a microphone and your own movement. No hardware yet.', he: 'מצלמה או מיקרופון והתנועה שלכם. עדיין בלי חומרה.' } },
     { t: { en: 'An instrument from material', he: 'כלי מחומר' }, d: { en: 'Electronics you can hold. The gesture you found decides which sensor it needs.', he: 'אלקטרוניקה שאפשר להחזיק ביד. המחווה שמצאתם קובעת איזה חיישן צריך.' } },
-    { t: { en: 'An entity with a character', he: 'ישות עם אופי' }, d: { en: 'She listens, keeps something of her own, and answers in her own way.', he: 'היא מקשיבה, שומרת על משהו משלה, ועונה בדרך שלה.' } },
+    { t: { en: 'The entity you built enters', he: 'הישות שבניתם נכנסת' }, d: { en: 'With her past and her character. You find out together how they sound, move or play.', he: 'עם העבר והאופי שלה. מגלים יחד איך הם נשמעים, זזים או משחקים.' } },
     { t: { en: 'A live encounter', he: 'מפגש חי' }, d: { en: 'In front of others, and documented. Then we talk about what happened.', he: 'מול אנשים, ומתועד. ואז מדברים על מה שקרה.' } },
   ] as { t: L; d: L }[],
 
@@ -81,7 +90,7 @@ export const arts = {
         { en: 'Bring or record five to eight sounds: a key, a stairwell, a breath, a voice you love. When does a noise become a sound? What does it remember?', he: 'מביאים או מקליטים חמישה עד שמונה צלילים: מפתח, חדר מדרגות, נשימה, קול שאוהבים. מתי רעש הופך לצליל? מה הוא זוכר?' },
         { en: 'An instrument in the air. The camera follows your hands, and your movement plays the sounds you collected.', he: 'כלי באוויר. המצלמה עוקבת אחרי הידיים, והתנועה מנגנת את הצלילים שאספתם.' },
         { en: 'The same gesture, now in material: light, breath, touch, distance or tilt.', he: 'אותה מחווה, עכשיו בחומר: אור, נשיפה, מגע, מרחק או הטיה.' },
-        { en: 'The entity lays down a base: a scale, a pulse, a mood. She listens to how you play and changes the next round.', he: 'הישות מניחה בסיס: סולם, דופק, מצב רוח. היא מקשיבה לאיך שאתם מנגנים ומשנה את הסיבוב הבא.' },
+        { en: 'The entity you built lays down a base: a scale, a pulse, a mood. How she listens, and how easily she changes, comes from who she is.', he: 'הישות שבניתם מניחה בסיס: סולם, דופק, מצב רוח. איך היא מקשיבה, וכמה קל לשנות אותה, נובע ממי שהיא.' },
         { en: 'A live session. One holds the base and the other improvises on it: entity and person, or two people. Later, swap.', he: 'סשן חי. אחד מחזיק בסיס והשני מאלתר מעליו: ישות ואדם, או שני אנשים. בהמשך מתחלפים.' },
       ],
       ask: [
@@ -99,7 +108,7 @@ export const arts = {
         { en: 'Collect lines: a crack, a signature, a route you walk every day. When is a mark a line, and whose is it?', he: 'אוספים קווים: סדק, חתימה, מסלול שהולכים בו כל יום. מתי סימן הוא קו, ושל מי הוא?' },
         { en: 'Draw with the whole body in front of a camera, before any pen.', he: 'מציירים עם כל הגוף מול מצלמה, לפני שיש עט.' },
         { en: 'Build a device that leaves a mark, with a will of its own: it drifts, shakes or resists.', he: 'בונים מכשיר שמשאיר סימן ויש לו רצון משלו: הוא סוטה, רועד או מתנגד.' },
-        { en: 'An entity with a hand: hesitant, bold, or one that leaves empty space alone.', he: 'ישות שיש לה יד: מהססת, נועזת, או כזו ששומרת על הריק.' },
+        { en: 'She gets a hand. What does her past do to a line: does it hesitate, press, or leave empty space alone?', he: 'היא מקבלת יד. מה העבר שלה עושה לקו: האם הוא מהסס, לוחץ, או שומר על הריק?' },
         { en: 'One sheet, drawn together, line after line.', he: 'דף אחד שמציירים יחד, קו אחרי קו.' },
       ],
       ask: [
@@ -116,7 +125,7 @@ export const arts = {
         { en: 'Bring a movement that is yours, or that you inherited: how someone at home closes a door.', he: 'מביאים תנועה שהיא שלכם, או שירשתם: איך מישהו בבית סוגר דלת.' },
         { en: 'The camera reads the body and gives something back in light or sound. You learn what it notices and what it misses.', he: 'המצלמה קוראת את הגוף ומחזירה משהו באור או בצליל. לומדים למה היא שמה לב ומה היא מפספסת.' },
         { en: 'A prop or a costume that responds to the body wearing it.', he: 'אביזר או תלבושת שמגיבים לגוף שלובש אותם.' },
-        { en: 'An entity with a weight and a rhythm: she follows, delays or contradicts.', he: 'ישות עם משקל וקצב: היא עוקבת, מתעכבת או סותרת.' },
+        { en: 'Her character becomes weight and rhythm. Does she follow, delay or contradict, and what does that say about the two of you?', he: 'האופי שלה הופך למשקל ולקצב. האם היא עוקבת, מתעכבת או סותרת, ומה זה אומר על שניכם?' },
         { en: 'A duet in which either side can lead, and either side can stop.', he: 'דואט שבו כל צד יכול להוביל, וכל צד יכול לעצור.' },
       ],
       ask: [
@@ -133,7 +142,7 @@ export const arts = {
         { en: 'Put an object on stage and wait. When does it stop being an object?', he: 'שמים חפץ על הבמה ומחכים. מתי הוא מפסיק להיות חפץ?' },
         { en: 'Lend your voice, your gaze and your timing to something that is not you.', he: 'משאילים קול, מבט ותזמון למשהו שהוא לא אתם.' },
         { en: 'Build a mask, a puppet or a talking object.', he: 'בונים מסכה, בובה או חפץ מדבר.' },
-        { en: 'An entity who wants something. She can agree, refuse or stay silent.', he: 'ישות שרוצה משהו. היא יכולה להסכים, לסרב או לשתוק.' },
+        { en: 'What she longs for becomes what she wants in the scene. She can agree, refuse or stay silent.', he: 'מה שהיא כמהה לו הופך למה שהיא רוצה בסצנה. היא יכולה להסכים, לסרב או לשתוק.' },
         { en: 'An improvised scene, or a story from the audience that the troupe plays back.', he: 'סצנה מאולתרת, או סיפור מהקהל שהלהקה מחזירה.' },
       ],
       ask: [
@@ -150,7 +159,7 @@ export const arts = {
         { en: 'Bring a childhood game and the rule everyone argued about.', he: 'מביאים משחק ילדות ואת הכלל שכולם רבו עליו.' },
         { en: 'Play with the body alone: distance, balance, a look.', he: 'משחקים רק עם הגוף: מרחק, שיווי משקל, מבט.' },
         { en: 'Build a board, a controller or an arena.', he: 'בונים לוח, שלט או זירה.' },
-        { en: 'An entity with a way of playing. She commits to her move before you act.', he: 'ישות עם סגנון משחק. היא מתחייבת למהלך שלה לפני שאתם פועלים.' },
+        { en: 'Her character becomes a way of playing: careful, daring, a bad loser. She commits to her move before you act.', he: 'האופי שלה הופך לסגנון משחק: זהירה, נועזת, לא יודעת להפסיד. היא מתחייבת למהלך שלה לפני שאתם פועלים.' },
         { en: 'A match in front of others, together or against each other.', he: 'משחק מול אנשים, יחד או זה מול זה.' },
       ],
       ask: [
@@ -186,9 +195,9 @@ export const arts = {
   talkSteps: [
     { t: { en: 'Talk first', he: 'קודם מדברים' }, d: { en: 'Without listening back. When did you feel heard? Who led?', he: 'בלי להאזין. מתי הרגשתם שמקשיבים לכם? מי הוביל?' } },
     { t: { en: 'Return to the recording', he: 'חוזרים להקלטה' }, d: { en: 'Mark the moments that mattered.', he: 'מסמנים את הרגעים שהיו חשובים.' } },
-    { t: { en: "Open the entity's log", he: 'פותחים את היומן של הישות' }, d: { en: 'What she picked up, what she changed, and why.', he: 'מה היא קלטה, מה היא שינתה, ולמה.' } },
+    { t: { en: "Open the entity's log", he: 'פותחים את היומן של הישות' }, d: { en: 'What she picked up, what she changed, and how it follows from who she is.', he: 'מה היא קלטה, מה היא שינתה, ואיך זה נובע ממי שהיא.' } },
     { t: { en: 'Compare', he: 'משווים' }, d: { en: 'The interesting part is the gap: a moment that felt like listening, while the log says nothing changed.', he: 'החלק המעניין הוא הפער: רגע שהרגיש כמו הקשבה, כשהיומן אומר שלא השתנה כלום.' } },
-    { t: { en: 'Change one thing', he: 'משנים דבר אחד' }, d: { en: 'And play again.', he: 'ומנגנים שוב.' } },
+    { t: { en: 'And you?', he: 'ואתם?' }, d: { en: 'What in her is yours? What did you find out about yourself? Then meet again.', he: 'מה בה הוא שלכם? מה גיליתם על עצמכם? ואז נפגשים שוב.' } },
   ] as { t: L; d: L }[],
 
   careTitle: { en: 'Care', he: 'זהירות' } as L,
@@ -206,6 +215,8 @@ export const arts = {
     en: [
       ['Real-time response is hard for a large model. So the entity holds the base and prepares the next round while you play.', 'Built into the prototype, with simple visible rules and no language model'],
       ['A locked scale is comfortable. Too comfortable? One gesture leaves it on purpose.', 'Built into the prototype'],
+      ['Bring in the entity from the workshop herself, with her body and her memory, instead of describing her again.', 'Next version'],
+      ['How does a past become a sound? For now the maker translates it by hand.', 'Question'],
       ['Swap: the person holds the base and the entity improvises.', 'Next version'],
       ['Role reversal: play the entity while she plays you.', 'Idea'],
       ['A language model that shapes her character between rounds, and can explain her choices in words.', 'Idea'],
@@ -216,6 +227,8 @@ export const arts = {
     he: [
       ['למודל גדול קשה להגיב בזמן אמת. לכן הישות מחזיקה את הבסיס ומכינה את הסיבוב הבא בזמן שאתם מנגנים.', 'קיים באב־הטיפוס, עם כללים פשוטים וגלויים ובלי מודל שפה'],
       ['סולם נעול הוא נוח. אולי נוח מדי? מחווה אחת יוצאת ממנו בכוונה.', 'קיים באב־הטיפוס'],
+      ['להכניס את הישות מהסדנה עצמה, עם הגוף והזיכרון שלה, במקום לתאר אותה מחדש.', 'הגרסה הבאה'],
+      ['איך עבר הופך לצליל? כרגע מי שבנה אותה מתרגם את זה ביד.', 'שאלה'],
       ['חילופים: האדם מחזיק בסיס והישות מאלתרת.', 'הגרסה הבאה'],
       ['היפוך תפקידים: לשחק את הישות בזמן שהיא משחקת אתכם.', 'רעיון'],
       ['מודל שפה שמעצב את האופי שלה בין הסיבובים, ויכול להסביר את הבחירות שלה במילים.', 'רעיון'],
@@ -225,8 +238,8 @@ export const arts = {
     ],
   },
   homeText: {
-    en: 'In music she is a partner in harmony, in dance in movement, in theatre in drama. One process for five arts, and a first session you can play right now in the browser.',
-    he: 'במוסיקה היא שותפה להרמוניה, בריקוד לתנועה, בתיאטרון לדרמה. תהליך אחד לחמש אומנויות, וסשן ראשון שאפשר לנגן כבר עכשיו בדפדפן.',
+    en: 'In music she is a partner in harmony, in dance in movement, in theatre in drama. One process for five arts, and a short experience you can try right now in the browser.',
+    he: 'במוסיקה היא שותפה להרמוניה, בריקוד לתנועה, בתיאטרון לדרמה. תהליך אחד לחמש אומנויות, והתנסות קצרה שאפשר לעשות כבר עכשיו בדפדפן.',
   } as L,
   homeLink: { en: 'See the process', he: 'לתהליך המלא' } as L,
   methodLink: { en: 'The full process for each art', he: 'התהליך המלא לכל אומנות' } as L,
