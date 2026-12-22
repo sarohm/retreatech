@@ -10,6 +10,7 @@ import StageCards from '../../components/StageCards.astro';
 import FormatCards from '../../components/FormatCards.astro';
 import Video from '../../components/Video.astro';
 import WorkshopFilm from '../../components/WorkshopFilm.astro';
+import { arts } from '../../data/arts';
 import { featured } from '../../data/media';
 const h = c.home;
 const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.' : s));
@@ -75,6 +76,11 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
         </div>
       ))}
     </div>
+  </Sec>
+  <Sec num="P" name={arts.label[lang]}>
+    <h2>{arts.title[lang]}</h2>
+    <p class="lead">{arts.homeText[lang]}</p>
+    <p class="actions"><a class="btn" href={url(lang, 'arts/session')}>{arts.play[lang]}</a><a class="btn ghost" href={url(lang, 'arts')}>{arts.homeLink[lang]}</a></p>
   </Sec>
   <Sec num="Q" name={c.challenges.label}>
     <span class="label"><span class="n">●</span>{c.challenges.flagship}</span>

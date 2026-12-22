@@ -124,6 +124,7 @@ const ld = {
         </div>
         <nav aria-label="Footer">
           {nav.map(([key, label]) => <a href={url(lang, key)}><span class="n">{num(key)}</span>{label}</a>)}
+          <a href={url(lang, 'arts')}><span class="n">P</span>{lang === 'he' ? 'חמש האומנויות' : 'The five arts'}</a>
           <a href={url(lang, 'challenges')}><span class="n">Q</span>{c.challenges.label}</a>
           <a href={url(lang, 'collaborate')}><span class="n">R</span>{lang === 'he' ? 'שיתופי פעולה מחקריים' : 'Research collaborations'}</a>
           <a href={url(lang, 'privacy')}><span class="n">—</span>{c.ui.privacy}</a>

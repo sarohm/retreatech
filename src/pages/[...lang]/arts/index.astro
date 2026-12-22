@@ -1,0 +1,99 @@
+---
+// The five arts: one process in which the entity is a partner. Copy in src/data/arts.ts.
+import Base from '../../../layouts/Base.astro';
+import Sec from '../../../components/Sec.astro';
+import Table from '../../../components/Table.astro';
+import { arts as a } from '../../../data/arts';
+import { url, langFrom, getStaticPaths as paths } from '../../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const seo = { title: a.title[lang], description: a.seo[lang] };
+const partner = (p: string) => (lang === 'he' ? `${a.partnerIn.he}${p}` : `${a.partnerIn.en} ${p}`);
+const pad = (i: number) => String(i + 1).padStart(2, '0');
+---
+<Base lang={lang} page="arts" path="arts" seo={seo}>
+  <Sec num="P" name={a.label[lang]} head>
+    <h1>{a.title[lang]}</h1>
+    <p class="lead">{a.lead[lang]}</p>
+    <p>{a.offer[lang]}</p>
+    <p class="comment">{a.live[lang]}</p>
+    <p class="actions">
+      <a class="btn" href={url(lang, 'arts/session')}>{a.play[lang]}</a>
+      <a class="btn ghost" href={url(lang, 'contact')}>{a.talk[lang]}</a>
+    </p>
+  </Sec>
+  <Sec num="P.1" name={a.mapTitle[lang]}>
+    <h2>{a.mapTitle[lang]}</h2>
+    <p class="muted">{a.mapText[lang]}</p>
+    <div class="cells five">
+      {a.items.map((x) => (
+        <a class="cell" href={`#${x.key}`}>
+          <span class="label" style="margin:0">{x.name[lang]}</span>
+          <h3>{partner(x.partner[lang])}</h3>
+          <p>{x.question[lang]}</p>
+          <span class="meta"><span></span><span class="arrow" aria-hidden="true">↓</span></span>
+        </a>
+      ))}
+    </div>
+  </Sec>
+  <Sec num="P.2" name={a.skeletonTitle[lang].split(',')[0]}>
+    <h2>{a.skeletonTitle[lang]}</h2>
+    <p class="lead">{a.skeletonText[lang]}</p>
+    <ol class="cells five ar-ol">{a.skeleton.map((s, i) => <li class="cell"><span class="num">{pad(i)}</span><h3>{s.t[lang]}</h3><p>{s.d[lang]}</p></li>)}</ol>
+  </Sec>
+  <Sec num="P.3" name={a.rolesTitle[lang]} id="roles">
+    <h2>{a.rolesTitle[lang]}</h2>
+    <p class="lead">{a.rolesText[lang]}</p>
+    <div class="cells three">{a.roles.map((r) => <div class="cell"><h3>{r.t[lang]}</h3><p>{r.d[lang]}</p><span class="meta">{r.q[lang]}</span></div>)}</div>
+    <div class="split" style="margin-top:3rem"><h3>{a.playbackTitle[lang]}</h3><p class="muted">{a.playback[lang]}</p></div>
+  </Sec>
+  {a.items.map((x, i) => (
+    <Sec num={`P.${i + 4}`} name={x.name[lang]} id={x.key}>
+      <span class:list={['ar-status', x.status]}>{a.statuses[x.status][lang]}</span>
+      <h2>{x.name[lang]}: {partner(x.partner[lang])}</h2>
+      <p class="ar-q">{x.question[lang]}</p>
+      <ol class="ar-steps">
+        {x.steps.map((s, j) => <li><span class="n">{pad(j)}</span><div><h3>{a.skeleton[j].t[lang]}</h3><p>{s[lang]}</p></div></li>)}
+      </ol>
+      <div class="split prose">
+        <div><h3>{a.labels.ask[lang]}</h3><ul>{x.ask.map((q) => <li>{q[lang]}</li>)}</ul></div>
+        <div><h3>{a.labels.after[lang]}</h3><p class="lead">{x.after[lang]}</p></div>
+      </div>
+      {x.key === 'music' && (
+        <div>
+          <h3 style="margin-top:2.5rem">{a.sensorTitle[lang]}</h3>
+          <Table head={a.sensorHead[lang]} rows={a.sensors[lang]} />
+          <p class="actions"><a class="btn" href={url(lang, 'arts/session')}>{a.play[lang]}</a></p>
+        </div>
+      )}
+      {x.key === 'drawing' && <p class="actions"><a class="btn ghost" href={url(lang, 'lab/oneliner')}>OneLiner</a></p>}
+      {x.key === 'game' && <p class="actions"><a class="btn ghost" href={url(lang, 'game-lab')}>{lang === 'he' ? 'מעבדת המשחק היחסי' : 'Relational Game Lab'}</a></p>}
+    </Sec>
+  ))}
+  <Sec num="P.9" name={lang === 'he' ? 'השיחה שאחרי' : 'The talk afterwards'} id="talk">
+    <h2>{a.talkTitle[lang]}</h2>
+    <p class="lead">{a.talkText[lang]}</p>
+    <ol class="cells five ar-ol">{a.talkSteps.map((s, i) => <li class="cell"><span class="num">{pad(i)}</span><h3>{s.t[lang]}</h3><p>{s.d[lang]}</p></li>)}</ol>
+    <div class="prose"><h3 style="margin-top:3rem">{a.careTitle[lang]}</h3><ul>{a.care.map((x) => <li>{x[lang]}</li>)}</ul></div>
+  </Sec>
+  <Sec num="P.+" name={a.openTitle[lang]} id="open">
+    <h2>{a.openTitle[lang]}</h2>
+    <p class="lead">{a.openText[lang]}</p>
+    <Table head={a.openHead[lang]} rows={a.open[lang]} />
+    <p class="actions"><a class="btn" href={url(lang, 'contact')}>{a.talk[lang]}</a></p>
+  </Sec>
+</Base>
+<style>
+  .ar-ol { list-style: none; padding: 0; }
+  .ar-ol .num { font-size: 2rem; }
+  .ar-status { display: inline-block; font: 400 0.8rem/1 var(--sans); padding: 0.4rem 0.6rem; border: 1px dashed var(--line2); color: var(--muted); margin-bottom: 1.25rem; }
+  .ar-status.play { border: 1px solid var(--amber); color: var(--amber); }
+  .ar-q { font-size: clamp(1.4rem, 2.6vw, 2rem); font-weight: 300; line-height: 1.3; color: var(--amber); }
+  .ar-steps { list-style: none; padding: 0; margin: 2rem 0 2.5rem; border-top: 1px solid var(--line); }
+  .ar-steps li { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+  .ar-steps .n { font-size: 0.8rem; line-height: 2; }
+  .ar-steps div { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 0.4rem 1.5rem; }
+  .ar-steps h3 { margin: 0; font-size: 1.1rem; line-height: 1.5; }
+  .ar-steps p { margin: 0; color: var(--muted); }
+  @media (max-width: 700px) { .ar-steps div { grid-template-columns: 1fr; } }
+</style>

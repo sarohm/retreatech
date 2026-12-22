@@ -5,6 +5,7 @@ import { t, url, num, langFrom, getStaticPaths as paths } from '../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
 const c = t(lang);
+import { arts } from '../../data/arts';
 ---
 <Base lang={lang} page="idea" path="idea">
   <Sec num={num('idea')} name={c.ui.nav.idea} head><h1>{c.idea.title}</h1></Sec>
@@ -14,6 +15,7 @@ const c = t(lang);
         <h2>{s.title}</h2>
         <div>
           <p class="lead">{s.text}</p>
+          {i === 3 && <p><a href={url(lang, 'arts')}>{arts.homeLink[lang]}</a></p>}
           {i === 2 && (
             <svg viewBox="0 0 320 180" role="img" aria-label={c.idea.thirdSpace.join(' · ')} style="margin-top:2rem;max-width:380px">
               <circle cx="115" cy="80" r="68" fill="none" stroke="var(--ink)" stroke-opacity="0.5" />

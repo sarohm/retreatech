@@ -8,6 +8,7 @@ const c = t(lang);
 import Table from '../../components/Table.astro';
 import Wheel from '../../components/Wheel.astro';
 import StageCards from '../../components/StageCards.astro';
+import { arts } from '../../data/arts';
 const m = c.method;
 const n = num('method');
 ---
@@ -35,6 +36,7 @@ const n = num('method');
     <p class="lead">{m.stage3.intro}</p>
     <Table head={m.stage3.tracksHead} rows={m.stage3.tracks} />
     {m.stage3.p.map((p) => <p>{p}</p>)}
+    <p><a href={url(lang, 'arts')}>{arts.methodLink[lang]}</a></p>
   </Sec>
   <Sec num={`${n}.4`} name={m.cycle.name} id="cycle">
     <h2>{m.cycle.title}</h2>
