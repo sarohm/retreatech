@@ -14,18 +14,21 @@ const { lang } = Astro.props as { lang: Lang };
   </div>
   <img class="pod-cover" src={asset('lab/podcast/cover.webp')} alt={p.alt[lang]} width="900" height="900" />
 </div>
-<div class="cells two" style="margin-top:3rem">
+<div class="cells pod-list">
   {p.episodes.map((e, i) => (
     <div class="cell">
       <span class="label"><span class="n">#{i + 1}</span></span>
       <h3><bdi lang="en">{e.title}</bdi></h3>
       <p>{e.text[lang]}</p>
+      {e.voices && <p class="comment">{e.voices[lang]}</p>}
       <div class="pod-play"><button type="button" class="btn ghost small" data-episode={e.id} data-title={e.title}>{p.play[lang]}</button></div>
     </div>
   ))}
 </div>
 <p class="comment">{p.note[lang]}</p>
 <style>
+  .pod-list { margin-top: 3rem; grid-template-columns: minmax(0, 1fr); }
+  .pod-list p { max-width: 62ch; }
   .pod-cover { width: 100%; max-width: 420px; height: auto; display: block; }
   .pod-play { margin-top: auto; padding-top: 1rem; }
 </style>
