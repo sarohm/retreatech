@@ -1,0 +1,38 @@
+---
+// The podcast series. Spotify's player is loaded only when someone presses play.
+import { podcast as p } from '../data/podcast';
+import { asset, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+---
+<p class="comment">{p.status[lang]}</p>
+<div class="split" style="margin-top:1.5rem">
+  <div>
+    <p class="lead">{p.lead[lang]}</p>
+    <p class="lead">{p.voices[lang][0]}<br />{p.voices[lang][1]}</p>
+    <p>{p.how[lang]}</p>
+    <p class="actions"><a class="btn" href={p.show}>{p.listen[lang]}</a></p>
+  </div>
+  <img class="pod-cover" src={asset('lab/podcast/cover.webp')} alt={p.alt[lang]} width="900" height="900" />
+</div>
+<div class="cells two" style="margin-top:3rem">
+  {p.episodes.map((e, i) => (
+    <div class="cell">
+      <span class="label"><span class="n">#{i + 1}</span></span>
+      <h3><bdi lang="en">{e.title}</bdi></h3>
+      <p>{e.text[lang]}</p>
+      <div class="pod-play"><button type="button" class="btn ghost small" data-episode={e.id} data-title={e.title}>{p.play[lang]}</button></div>
+    </div>
+  ))}
+</div>
+<p class="comment">{p.note[lang]}</p>
+<style>
+  .pod-cover { width: 100%; max-width: 420px; height: auto; display: block; }
+  .pod-play { margin-top: auto; padding-top: 1rem; }
+</style>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-episode]').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe'); f.src = `https://open.spotify.com/embed/episode/${b.dataset.episode}`;
+    f.title = `${b.dataset.title} · Spotify`; f.allow = 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture';
+    f.style.cssText = 'width:100%;height:152px;border:0;border-radius:12px;display:block'; b.replaceWith(f);
+  }, { once: true }));
+</script>

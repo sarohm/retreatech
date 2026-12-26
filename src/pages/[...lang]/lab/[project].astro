@@ -4,6 +4,7 @@ import Sec from '../../../components/Sec.astro';
 import WorkshopFilm from '../../../components/WorkshopFilm.astro';
 import OneLiner from '../../../components/OneLiner.astro';
 import MirrorMirror from '../../../components/MirrorMirror.astro';
+import Podcast from '../../../components/Podcast.astro';
 import GroupBody from '../../../components/GroupBody.astro';
 import ArcadeBody from '../../../components/ArcadeBody.astro';
 import CaseNotes from '../../../components/CaseNotes.astro';
@@ -32,7 +33,8 @@ const seo = { title: p.title[lang], description: p.line[lang] };
     {p.key === 'oneliner' && <OneLiner lang={lang} />}
     {p.key === 'mirrormirror' && <MirrorMirror lang={lang} />}
     {p.key === 'ai-arcade' && <ArcadeBody lang={lang} />}
-    {!['workshop', 'oneliner', 'mirrormirror', 'ai-arcade'].includes(p.key) && <GroupBody lang={lang} gkey={p.key} />}
+    {p.key === 'its-not-you-its-ai' && <Podcast lang={lang} />}
+    {!['workshop', 'oneliner', 'mirrormirror', 'its-not-you-its-ai', 'ai-arcade'].includes(p.key) && <GroupBody lang={lang} gkey={p.key} />}
   </Sec>
   <nav class="sec pn" aria-label={back}>
     <div class="wrap pn-row">
