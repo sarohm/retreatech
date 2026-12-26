@@ -2,12 +2,14 @@
 type L = { en: string; he: string };
 export const podcast = {
   show: 'https://open.spotify.com/show/5m0ENjq25UtzfGFyEO0QaO',
+  apple: 'https://podcasts.apple.com/podcast/its-not-you-its-ai/id6852420551',
   alt: { en: "Cover of It's Not You, It's AI.: a black speech bubble above a red one", he: "עטיפת הסדרה It's Not You, It's AI.: בועת דיבור שחורה מעל בועה אדומה" } as L,
   status: { en: 'A podcast series, in progress', he: 'סדרת פודקאסטים, בעבודה' } as L,
   lead: { en: 'A human and an artificial intelligence trying to figure each other out.', he: 'בן אדם ובינה מלאכותית מנסים להבין זה את זה.' } as L,
   voices: { en: ['Both voices are synthetic.', 'The relationship is real.'], he: ['שני הקולות סינתטיים.', 'מערכת היחסים אמיתית.'] },
   how: { en: "Short episodes, four to five minutes each, made from Saron's conversations with an AI. They are edited and partly imagined. In the first two both voices are generated; in the third Saron speaks in his own voice.", he: 'פרקים קצרים, ארבע עד חמש דקות כל אחד, שנולדו מהשיחות של שראון עם בינה מלאכותית. הם ערוכים וחלקם מדומיינים. בשני הפרקים הראשונים שני הקולות נוצרו במחשב, ובשלישי שראון מדבר בקול שלו.' } as L,
   listen: { en: 'Listen on Spotify', he: 'להאזנה בספוטיפיי' } as L,
+  listenApple: { en: 'Listen on Apple Podcasts', he: 'להאזנה באפל פודקאסטס' } as L,
   play: { en: 'Play here', he: 'לנגן כאן' } as L,
   note: { en: 'Playing an episode here loads the Spotify player.', he: 'הפרקים באנגלית. ניגון פרק כאן טוען את הנגן של ספוטיפיי.' } as L,
   episodes: [

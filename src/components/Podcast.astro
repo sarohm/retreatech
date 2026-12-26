@@ -10,7 +10,7 @@ const { lang } = Astro.props as { lang: Lang };
     <p class="lead">{p.lead[lang]}</p>
     <p class="lead">{p.voices[lang][0]}<br />{p.voices[lang][1]}</p>
     <p>{p.how[lang]}</p>
-    <p class="actions"><a class="btn" href={p.show}>{p.listen[lang]}</a></p>
+    <p class="actions"><a class="btn" href={p.show}>{p.listen[lang]}</a><a class="btn ghost" href={p.apple}>{p.listenApple[lang]}</a></p>
   </div>
   <img class="pod-cover" src={asset('lab/podcast/cover.webp')} alt={p.alt[lang]} width="900" height="900" />
 </div>
