@@ -322,7 +322,7 @@ export default {
       { key: `games`, status: `dev`, title: `Human–AI games`, text: `Digi-physical games where a person plays with an AI or against it, and the open question of how to make it a fair fight. Today it is the game track in the workshop's third stage.`, links: [[`Relational Game Lab`, `game-lab`], [`AI Arcade`, `lab/ai-arcade`]] },
       { key: `partner`, status: `inside`, title: `AI as a creative partner`, text: `Music, drawing, dance, theatre and play made together with an entity, in the collaboration stage, and experiments in co-creation that go on outside the workshop.`, links: [[`OneLiner`, `lab/oneliner`], [`MirrorMirror`, `lab/mirrormirror`]] },
       { key: `making`, status: `past`, title: `Physical–digital making`, text: `Workshops in animatronics, toy hacking and digi-physical games, from years of teaching and building. They are where the hands-on method comes from.`, links: [[`Animatronics`, `lab/animatronics`], [`Toy hacking`, `lab/toy-hacking`]] },
-      { key: `org`, status: `idea`, title: `Making and organisational innovation`, text: `Maker practices as a way for teams to think, experiment and innovate together, drawing on experience building makers programmes in organisations.`, links: [] },
+      { key: `org`, status: `dev`, title: `OpenSpace`, text: `AI entities that live in organisations: on every desk, around the office and out to visitors, built with an in-house team that we train. It grows out of years of building makers programmes in organisations.`, links: [[`Entities for organisations`, `openspace`]] },
     ],
   },
 

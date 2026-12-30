@@ -1,0 +1,53 @@
+---
+// OpenSpace: AI entities for organisations. The fourth branch of RetreaTech (see "What grows out of it" on the home page).
+import Base from '../../layouts/Base.astro';
+import Sec from '../../components/Sec.astro';
+import Video from '../../components/Video.astro';
+import { openspace as o } from '../../data/openspace';
+import { url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const seo = { title: `${o.name} · ${o.title[lang].replace(/\.$/, '')}`, description: o.seo[lang] };
+const arrow = lang === 'he' ? '←' : '→';
+---
+<Base lang={lang} page="openspace" path="openspace" seo={seo} closing={false}>
+  <Sec num="+4" name={o.name} head>
+    <p class="label"><span class="n">●</span>{o.name}</p>
+    <h1>{o.title[lang]}</h1>
+    <p class="lead">{o.lead[lang]}</p>
+    <p style="max-width:66ch">{o.about[lang]}</p>
+    <p class="comment">{o.forWho[lang]}</p>
+    <p class="actions"><a class="btn" href={url(lang, 'contact')}>{o.cta[lang]}</a></p>
+  </Sec>
+  <Sec num="+4.1" name={o.belongH[lang]}>
+    <h2>{o.belongH[lang]}</h2>
+    <div class="cells three">{o.belong.map((x) => <div class="cell"><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
+  </Sec>
+  <Sec num="+4.2" name={o.labH[lang]}>
+    <h2>{o.labH[lang]}</h2>
+    <p class="lead">{o.lab[lang]}</p>
+  </Sec>
+  <Sec num="+4.3" name={o.stagesH[lang]}>
+    <h2>{o.stagesH[lang]}</h2>
+    <div class="cells three">{o.stages.map((x, i) => <div class="cell"><span class="label"><span class="n">{i + 1}</span></span><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
+  </Sec>
+  <Sec num="+4.4" name={o.builtH[lang]}>
+    <h2>{o.builtH[lang]}</h2>
+    <div class="cells two">
+      {o.built.map((x) => {
+        const to = x.link ? url(lang, x.link) : x.href;
+        return <div class="cell"><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p>{to && <span class="meta"><a href={to}>{o.more[lang]} {arrow}</a></span>}</div>;
+      })}
+    </div>
+    <div class="video-grid">{o.videos.map((v) => <Video video={v} lang={lang} />)}</div>
+  </Sec>
+  <Sec num="+4.5" name={o.setupH[lang]}>
+    <h2>{o.setupH[lang]}</h2>
+    <div class="cells five">{o.setup.map((x, i) => <div class="cell"><span class="label"><span class="n">{i + 1}</span></span><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
+  </Sec>
+  <Sec num="+4.6" name={o.cta[lang]}>
+    <h2>{o.startH[lang]}</h2>
+    <p class="lead">{o.price[lang]}</p>
+    <p class="actions"><a class="btn" href={url(lang, 'contact')}>{o.cta[lang]}</a></p>
+  </Sec>
+</Base>
