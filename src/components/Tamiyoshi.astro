@@ -1,0 +1,28 @@
+---
+// Tamiyoshi: what it is, a link and QR to raise one, and a silent clip of it being played.
+import { tamiyoshi as m } from '../data/tamiyoshi';
+import { asset, type Lang } from '../lib/i18n';
+const { lang } = Astro.props as { lang: Lang };
+---
+<div class="split" style="margin-top:1.5rem">
+  <div>
+    <p class="lead">{m.lead[lang]}</p>
+    {m.p[lang].map((x) => <p>{x}</p>)}
+    <p class="actions"><a class="btn" href={m.link[lang]}>{m.open[lang]}</a></p>
+    <div class="tami-qr"><img src={asset(`lab/tamiyoshi/qr-${lang}.png`)} alt={m.alt[lang]} width="1410" height="1410" loading="lazy" /><span>{m.scan[lang]}</span></div>
+    <p class="comment">{m.saved[lang]}</p>
+  </div>
+  <figure class="tami-video">
+    <video src={asset('lab/tamiyoshi/play.mp4')} poster={asset('lab/tamiyoshi/play.jpg')} controls muted playsinline preload="none"></video>
+    <figcaption>{m.video[lang]}<span class="n">{m.silent[lang]}</span></figcaption>
+  </figure>
+</div>
+<style>
+  .tami-qr { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; color: var(--muted); }
+  .tami-qr img { width: 150px; height: auto; background: #fff; }
+  .tami-video { margin: 0; max-width: 360px; display: flex; flex-direction: column; gap: 0.6rem; }
+  .tami-video video { width: 100%; aspect-ratio: 9 / 16; background: #000; border: 1px solid var(--line); display: block; }
+  .tami-video figcaption { display: flex; justify-content: space-between; gap: 0.75rem; font-size: 0.88rem; }
+  .tami-video .n { font: 400 0.72rem var(--mono); color: var(--dim); white-space: nowrap; }
+  @media (max-width: 700px) { .tami-qr { display: none; } }
+</style>
