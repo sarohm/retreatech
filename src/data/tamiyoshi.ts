@@ -11,6 +11,5 @@ export const tamiyoshi = {
   scan: { en: 'Or scan with your phone', he: 'או סרקו עם הטלפון' } as L,
   saved: { en: 'Free, with no sign-up. Your pet is saved only in your own browser.', he: 'בחינם ובלי הרשמה. החיה נשמרת רק בדפדפן שלכם.' } as L,
   video: { en: 'An outing, a game of bricks, the skate park and the hospital', he: 'טיול, משחק לבנים, סקייטפארק ובית חולים' } as L,
-  silent: { en: 'no sound', he: 'ללא קול' } as L,
   alt: { en: 'QR code that opens Tamiyoshi', he: 'קוד QR שפותח את טמיושי' } as L,
 };
