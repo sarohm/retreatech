@@ -65,7 +65,8 @@ html[lang='he'] .comment { font-family: var(--sans); font-size: 0.92rem; }
   background: var(--amber); color: var(--amber-ink); text-decoration: none; font-weight: 500; white-space: nowrap;
 }
 .brand:hover { color: var(--amber-ink); }
-.brand svg { width: 22px; height: 22px; }
+/* The handle runs down to the edge of the header, as if held from below. */
+.brand svg { width: 34px; height: 51px; align-self: flex-end; }
 .nav { display: flex; flex: 1; }
 .nav a {
   flex: 1; display: flex; align-items: center; gap: 0.45em; padding-inline: 0.9rem;

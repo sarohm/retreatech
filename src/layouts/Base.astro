@@ -35,7 +35,7 @@ const ld = {
   '@graph': [
     {
       '@type': 'Organization', '@id': `${home}#org`, name: brand, alternateName: [c.siteName],
-      url: home, logo: new URL(asset('og/og-en.png'), Astro.site).href,
+      url: home, logo: new URL(asset('logos/retreatech.svg'), Astro.site).href,
       description: c.seo.home.description,
       founder: { '@id': `${home}#saron` },
       ...(site.email ? { email: site.email } : {}),
