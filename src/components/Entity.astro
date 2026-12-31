@@ -27,7 +27,8 @@ const markDots = Array.from({ length: 12 }, (_, i) => {
 ) : (
   <div class="entity-wrap" data-on={ui.soundOn} data-off={ui.soundOff}>
     <button class="entity-poke" type="button" aria-label={ui.entityPoke}>
-      <svg class="entity" viewBox="-10 -10 220 230" aria-hidden="true">
+      <svg class="entity" viewBox="-10 -10 220 322" aria-hidden="true">
+        <path class="handle" d="M82 188.2 L91.5 207 V271.5 a8.5 8.5 0 0 0 17 0 V207 L118 188.2" fill="var(--bg2)" stroke="var(--line2)" />
         <circle cx="100" cy="100" r="90" fill="none" stroke="var(--line2)" />
         <path class="scan" d="M100 10 A90 90 0 0 1 190 100" fill="none" stroke="var(--amber)" stroke-opacity="0.5" />
         {leds.map((l) => <circle class="led" cx={l.x} cy={l.y} r="3.5" fill="var(--amber)" style={`animation-delay:${l.d}s`} />)}
@@ -36,10 +37,10 @@ const markDots = Array.from({ length: 12 }, (_, i) => {
           <rect class="eye" x="82" y="86" width="9" height="24" rx="4.5" fill="var(--amber)" />
           <rect class="eye" x="109" y="86" width="9" height="24" rx="4.5" fill="var(--amber)" />
         </g>
-        <line x1="52" y1="204" x2="148" y2="204" stroke="var(--dim)" />
-        <line x1="52" y1="198" x2="52" y2="210" stroke="var(--dim)" />
-        <line x1="148" y1="198" x2="148" y2="210" stroke="var(--dim)" />
-        <text x="100" y="220" text-anchor="middle" font-size="9" fill="var(--dim)" font-family="IBM Plex Mono, monospace">Ø 1.43" AMOLED · 16 LED</text>
+        <line x1="52" y1="294" x2="148" y2="294" stroke="var(--dim)" />
+        <line x1="52" y1="288" x2="52" y2="300" stroke="var(--dim)" />
+        <line x1="148" y1="288" x2="148" y2="300" stroke="var(--dim)" />
+        <text x="100" y="310" text-anchor="middle" font-size="9" fill="var(--dim)" font-family="IBM Plex Mono, monospace">Ø 1.43" AMOLED · 16 LED</text>
       </svg>
     </button>
     <button class="sound-toggle" type="button" aria-pressed="true"><span class="dot"></span><span class="txt">{ui.soundOn}</span></button>
