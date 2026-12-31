@@ -7,6 +7,7 @@ import EntityBuilder from '../../../components/EntityBuilder.astro';
 import '../../../styles/arts.css';
 import { session as s } from '../../../data/session';
 import { drawing as w } from '../../../data/drawing';
+import { squiggle as q } from '../../../data/squiggle';
 import { url, langFrom, getStaticPaths as paths } from '../../../lib/i18n';
 export function getStaticPaths() { return paths(); }
 const lang = langFrom(Astro.params.lang);
@@ -29,6 +30,11 @@ const legend = { you: s.legend.you[lang], she: s.legend.she[lang], both: w.legen
     <h2>{w.h[lang]}</h2>
     <div id="ss-card" class="ss-card" hidden></div>
     <div class="ss-how">{w.how[lang].map((h) => <p class="comment">{h}</p>)}</div>
+    <details class="sq" id="squiggle">
+      <summary>{q.tryH[lang]}</summary>
+      <ol>{q.tryP[lang].map((x) => <li>{x}</li>)}</ol>
+      <p class="note">{q.tryFrom[lang]} · <a href={`${url(lang, 'lab/oneliner')}#squiggle`}>{q.more[lang]}</a></p>
+    </details>
     <div class="ss-bar">
       <button type="button" class="btn" id="ss-go">{u.start}</button>
       <button type="button" class="btn ghost" id="ss-pass" hidden>{u.pass}</button>
@@ -75,3 +81,12 @@ const legend = { you: s.legend.you[lang], she: s.legend.she[lang], both: w.legen
 <script>
   import '../../../scripts/drawing';
 </script>
+<script>
+  // Arriving through a link to the exercise opens it.
+  if (location.hash === '#squiggle') document.querySelector<HTMLDetailsElement>('#squiggle')!.open = true;
+</script>
+<style>
+  .sq { max-width: 66ch; margin: 1.5rem 0; border: 1px solid var(--line2); padding: 0.9rem 1.1rem; scroll-margin-top: 80px; }
+  .sq summary { cursor: pointer; }
+  .sq ol { padding-inline-start: 1.4rem; margin: 1rem 0; display: grid; gap: 0.5rem; }
+</style>

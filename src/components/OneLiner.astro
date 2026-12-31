@@ -2,7 +2,8 @@
 // OneLiner: a turn-taking drawing experiment (person in blue, machine in red).
 // Drawings are "plates"; clicking one plays its time-lapse in place.
 import { sessions } from '../data/oneliner';
-import { t, asset, type Lang } from '../lib/i18n';
+import { squiggle as q } from '../data/squiggle';
+import { t, url, asset, type Lang } from '../lib/i18n';
 const { lang } = Astro.props as { lang: Lang };
 const o = t(lang).oneliner;
 const play = lang === 'he' ? 'הפעלת ההילוך המהיר' : 'Play the time-lapse';
@@ -41,7 +42,15 @@ const play = lang === 'he' ? 'הפעלת ההילוך המהיר' : 'Play the ti
   <figcaption class="note">{o.reviewCaption}</figcaption>
 </figure>
 
+<section id="squiggle" class="ol-squiggle">
+  <h3>{q.h[lang]}</h3>
+  {q.p[lang].map((x) => <p>{x}</p>)}
+  <p class="note">{q.source[lang]}</p>
+  <p class="actions"><a class="btn ghost" href={`${url(lang, 'arts/drawing')}#squiggle`}>{q.tryLink[lang]}</a></p>
+</section>
+
 <style is:global>
+  .ol-squiggle { margin-top: 3rem; max-width: 66ch; scroll-margin-top: 80px; }
   .ol-stats { display: grid; border-top: 1px solid var(--line); }
   .ol-stats .stat { padding: 0.8rem 0; }
   .ol-stats .stat:first-child b { color: var(--amber); }

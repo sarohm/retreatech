@@ -2,7 +2,10 @@
 // Grid of project cards with type filters, like the portfolio on saronpaz.com, in the lab style.
 import { projects, kinds } from '../data/projects';
 import { url, asset, num, type Lang } from '../lib/i18n';
-const { lang, filters = true } = Astro.props as { lang: Lang; filters?: boolean };
+// `only` shows a hand-picked few, in the given order, keeping their lab numbers.
+const { lang, filters = true, only } = Astro.props as { lang: Lang; filters?: boolean; only?: string[] };
+const numbered = projects.map((p, i) => ({ p, i }));
+const shown = only ? only.map((k) => numbered.find((x) => x.p.key === k)!) : numbered;
 const allLabel = lang === 'he' ? 'הכול' : 'All';
 const cover = (c: string) => (c.startsWith('yt:') ? `https://i.ytimg.com/vi/${c.slice(3)}/hqdefault.jpg` : asset(c));
 const n = num('lab');
@@ -14,8 +17,8 @@ const n = num('lab');
       {Object.entries(kinds).map(([k, v]) => <button type="button" class="pc-filter" data-f={k}>{v[lang]}</button>)}
     </div>
   )}
-  <div class="cells three pc-grid">
-    {projects.map((p, i) => (
+  <div class:list={['cells', only ? 'four' : 'three', 'pc-grid']}>
+    {shown.map(({ p, i }) => (
       <a class="cell pc-card" href={url(lang, `lab/${p.key}`)} data-kind={p.kind}>
         <span class:list={['pc-cover', { contain: p.coverFit === 'contain', yt: p.cover.startsWith('yt:') }]}><img src={cover(p.cover)} alt="" loading="lazy" decoding="async" /></span>
         <span class="label"><span class="n">{n}.{i + 1}</span>{kinds[p.kind].one[lang]} · {p.years}</span>

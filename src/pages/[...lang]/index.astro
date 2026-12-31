@@ -9,7 +9,7 @@ import Entity from '../../components/Entity.astro';
 import StageCards from '../../components/StageCards.astro';
 import FormatCards from '../../components/FormatCards.astro';
 import Video from '../../components/Video.astro';
-import WorkshopFilm from '../../components/WorkshopFilm.astro';
+import ProjectCards from '../../components/ProjectCards.astro';
 import { arts } from '../../data/arts';
 import { featured } from '../../data/media';
 const h = c.home;
@@ -39,8 +39,10 @@ const lines = h.headline.split('. ').map((s, i, a) => (i < a.length - 1 ? s + '.
       </div>
     </div>
   </section>
-  <Sec num="00" name={c.workshop.label}>
-    <WorkshopFilm lang={lang} link />
+  <Sec num="00" name={c.lab.meetLabel}>
+    <h2>{c.lab.meetTitle}</h2>
+    <ProjectCards lang={lang} filters={false} only={['tamalulli', 'oneliner', 'mirrormirror', 'klara']} />
+    <p class="actions"><a class="btn ghost" href={url(lang, 'lab')}>{c.lab.meetAll}</a></p>
   </Sec>
   <Sec num={num('idea')} name={c.ui.nav.idea}>
     <div class="split">

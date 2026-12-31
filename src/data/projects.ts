@@ -12,9 +12,12 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { key: 'workshop', kind: 'experiment', years: '2026', cover: 'lab/workshop/first-workshop.jpg',
-    title: { en: 'Workshop tryouts', he: 'הרצות ניסיון' },
-    line: { en: 'Two people, two entities, two relationships.', he: 'שני אנשים, שתי ישויות, שתי מערכות יחסים.' } },
+  { key: 'tamalulli', kind: 'experiment', years: '2026', cover: 'lab/tamalulli/cover.jpg',
+    title: { en: 'Tamalulli', he: 'טמלולי' },
+    line: { en: 'A pocket pet on a round screen that feels touch.', he: 'חיית כיס על מסך עגול, שמרגישה מגע.' } },
+  { key: 'tamiyoshi', kind: 'experiment', years: '2026', cover: 'lab/tamiyoshi/cover.png', coverFit: 'contain',
+    title: { en: 'Tamiyoshi', he: 'טמיושי' },
+    line: { en: 'A pixel pet that lives in your phone, with needs and a temper.', he: 'חיית פיקסלים שגרה בטלפון, עם צרכים ומזג משלה.' } },
   { key: 'oneliner', kind: 'experiment', years: '2026', cover: 'lab/oneliner/2026-11-15_1948.jpg', coverFit: 'contain',
     title: { en: 'OneLiner', he: 'OneLiner' },
     line: { en: 'Drawing together with an entity, one line each.', he: 'רישום משותף עם ישות, קו אחרי קו.' } },
@@ -24,9 +27,9 @@ export const projects: Project[] = [
   { key: 'its-not-you-its-ai', kind: 'experiment', years: '2026', cover: 'lab/podcast/cover.webp', coverFit: 'contain',
     title: { en: "It's Not You, It's AI.", he: "It's Not You, It's AI.\u200e" },
     line: { en: 'A podcast: a human and an AI trying to figure each other out.', he: 'פודקאסט: בן אדם ובינה מלאכותית מנסים להבין זה את זה.' } },
-  { key: 'tamiyoshi', kind: 'experiment', years: '2026', cover: 'lab/tamiyoshi/cover.png', coverFit: 'contain',
-    title: { en: 'Tamiyoshi', he: 'טמיושי' },
-    line: { en: 'A pixel pet that lives in your phone, with needs and a temper.', he: 'חיית פיקסלים שגרה בטלפון, עם צרכים ומזג משלה.' } },
+  { key: 'workshop', kind: 'experiment', years: '2026', cover: 'lab/workshop/first-workshop.jpg',
+    title: { en: 'Workshop tryouts', he: 'הרצות ניסיון' },
+    line: { en: 'Two people, two entities, two relationships.', he: 'שני אנשים, שתי ישויות, שתי מערכות יחסים.' } },
   { key: 'doppelganger', kind: 'entity', years: '2014–2017', cover: 'yt:gI6PaABY3XQ',
     title: { en: 'DoppelGanger', he: 'דופלגנגר' },
     line: { en: 'An installation with several personalities, shown at Science Gallery Dublin.', he: 'מיצב עם כמה אישיויות, שהוצג ב־Science Gallery בדבלין.' } },
