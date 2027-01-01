@@ -17,7 +17,12 @@ const play = lang === 'he' ? 'הפעלת ההילוך המהיר' : 'Play the ti
   </div>
 </div>
 
-<h3 style="margin-top:3rem">{o.platesTitle}</h3>
+<h3 style="margin-top:3rem">{q.mode.gamesH[lang]}</h3>
+<div class="ol-games">
+  {q.mode.games.map((g) => <a href={g.href}><b>{g.h[lang]}</b><span>{g.p[lang]}</span><span class="ol-more">{g.more[lang]} ↓</span></a>)}
+</div>
+
+<h3 id="sessions" style="margin-top:3rem; scroll-margin-top:80px">{o.platesTitle}</h3>
 <p class="note">{o.platesNote}</p>
 <div class="ol-plates">
   {sessions.map((s, i) => (
@@ -46,11 +51,31 @@ const play = lang === 'he' ? 'הפעלת ההילוך המהיר' : 'Play the ti
   <h3>{q.h[lang]}</h3>
   {q.p[lang].map((x) => <p>{x}</p>)}
   <p class="note">{q.source[lang]}</p>
+  <h4>{q.mode.h[lang]}</h4>
+  <p>{q.mode.p[lang]}</p>
+  <div class="ol-sq">
+    <figure><img src={asset('lab/oneliner/squiggle-line.svg')} alt="" width="752" height="487" loading="lazy" decoding="async" /><figcaption>{q.mode.before[lang]}</figcaption></figure>
+    <figure><img src={asset('lab/oneliner/squiggle-sea-lion.svg')} alt={q.mode.after[lang]} width="752" height="487" loading="lazy" decoding="async" /><figcaption>{q.mode.after[lang]}</figcaption></figure>
+  </div>
+  <p class="note">{q.mode.note[lang]}</p>
   <p class="actions"><a class="btn ghost" href={`${url(lang, 'arts/drawing')}#squiggle`}>{q.tryLink[lang]}</a></p>
 </section>
 
 <style is:global>
-  .ol-squiggle { margin-top: 3rem; max-width: 66ch; scroll-margin-top: 80px; }
+  .ol-squiggle { margin-top: 3rem; scroll-margin-top: 80px; }
+  .ol-squiggle > p { max-width: 66ch; }
+  .ol-squiggle h4 { margin: 2.25rem 0 0.75rem; font-size: 1.15rem; font-weight: 400; }
+  .ol-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 1.25rem; margin-top: 1rem; }
+  .ol-games a { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem; border: 1px solid var(--line); text-decoration: none; color: inherit; }
+  .ol-games a:hover { background: var(--bg2); }
+  .ol-games b { font-size: 1.25rem; font-weight: 400; }
+  .ol-games span { color: var(--muted); }
+  .ol-games .ol-more { margin-top: auto; color: var(--amber); font-size: 0.9rem; }
+  .ol-sq { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.5rem 0 0.75rem; }
+  .ol-sq figure { margin: 0; }
+  .ol-sq img { display: block; width: 100%; height: auto; background: #f7f6f2; border: 1px solid var(--line); }
+  .ol-sq figcaption { margin-top: 0.6rem; font-size: 0.92rem; }
+  @media (max-width: 700px) { .ol-sq { grid-template-columns: 1fr; } }
   .ol-stats { display: grid; border-top: 1px solid var(--line); }
   .ol-stats .stat { padding: 0.8rem 0; }
   .ol-stats .stat:first-child b { color: var(--amber); }
