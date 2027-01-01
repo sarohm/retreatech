@@ -8,6 +8,12 @@ const c = t(lang);
 import Form from '../../components/Form.astro';
 import site from '../../data/site.json';
 import { talks, ui } from '../../data/talks';
+import { community } from '../../data/community';
+const prefill = Object.fromEntries([
+  ...talks.map((x) => [`talk:${x.key}`, `${ui.prefill[lang]}: ${x.title[lang]}`]),
+  ...community.who.map((x) => [`partner:${x.key}`, `${community.prefill[lang]}: ${x.t[lang]}`]),
+  ['partner:general', community.prefill[lang]],
+]);
 ---
 <Base lang={lang} page="contact" path="contact" closing={false}>
   <Sec num={num('contact')} name={c.ui.nav.contact} head>
@@ -17,13 +23,22 @@ import { talks, ui } from '../../data/talks';
   </Sec>
   <section class="sec"><div class="wrap forms-grid">
     <Form lang={lang} kind="registration" />
-    <div id="book" style="scroll-margin-top:80px" data-talks={JSON.stringify(Object.fromEntries(talks.map((x) => [x.key, `${ui.prefill[lang]}: ${x.title[lang]}`])))}><Form lang={lang} kind="organisations" /></div>
+    <div id="book" style="scroll-margin-top:80px" data-prefill={JSON.stringify(prefill)} data-partner-title={community.cta[lang]}><Form lang={lang} kind="organisations" /></div>
   </div></section>
 </Base>
 <script>
-  // Coming from a talk page (?talk=...): the talk is already written in the message.
+  // Coming from a talk (?talk=...) or the community page (?partner=...): the subject is already written in the message.
   const book = document.querySelector<HTMLElement>('#book')!;
-  const talk = JSON.parse(book.dataset.talks!)[new URLSearchParams(location.search).get('talk') || ''];
+  const q = new URLSearchParams(location.search);
+  const partner = q.get('partner');
+  const text = JSON.parse(book.dataset.prefill!)[partner ? `partner:${partner}` : `talk:${q.get('talk')}`];
   const message = book.querySelector<HTMLTextAreaElement>('textarea[name=message]')!;
-  if (talk && !message.value) message.value = talk + '\n';
+  if (text && !message.value) message.value = text + '\n';
+  if (text && partner) {
+    // A partnership can come from one person: no organisation needed.
+    const title = book.dataset.partnerTitle!;
+    book.querySelector('h3')!.textContent = title;
+    book.querySelector<HTMLFormElement>('form')!.dataset.subject = `RetreaTech — ${title}`;
+    book.querySelector<HTMLInputElement>('input[name=organisation]')!.required = false;
+  }
 </script>

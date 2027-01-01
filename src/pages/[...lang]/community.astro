@@ -1,0 +1,87 @@
+---
+// Community and partnerships: an open call, five ways in, and projects waiting for a partner.
+import Base from '../../layouts/Base.astro';
+import Sec from '../../components/Sec.astro';
+import { community as k } from '../../data/community';
+import { url, langFrom, getStaticPaths as paths } from '../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const seo = { title: k.label[lang], description: k.seo[lang] };
+const arrow = lang === 'he' ? '←' : '→';
+const ask = (key = 'general') => `${url(lang, 'contact')}?partner=${key}#book`;
+const join = 'https://creativeengagers.com/#join';
+---
+<Base lang={lang} page="community" path="community" seo={seo} closing={false}>
+  <Sec num="C" name={k.label[lang]} head>
+    <p class="label"><span class="n">●</span>{k.label[lang]}</p>
+    <h1>{k.title[lang]}</h1>
+    <p class="lead">{k.lead[lang]}</p>
+    <p class="comment">{k.status[lang]}</p>
+    <p class="actions"><a class="btn" href={ask()}>{k.cta[lang]}</a><a class="btn ghost" href={join}>{k.join[lang]}</a></p>
+  </Sec>
+  <Sec num="C.1" name={k.whoH[lang]}>
+    <h2>{k.whoH[lang]}</h2>
+    <div class="cm-who">
+      {k.who.map((w, i) => (
+        <article class="cm-row" id={w.key}>
+          <div><span class="label"><span class="n">{i + 1}</span></span><h3>{w.t[lang]}</h3></div>
+          <dl>
+            <div><dt>{k.offerK[lang]}</dt><dd>{w.offer[lang]}</dd></div>
+            <div><dt>{k.seekK[lang]}</dt><dd>{w.seek[lang]}</dd></div>
+            <div><dt>{k.firstK[lang]}</dt><dd>{w.first[lang]}</dd></div>
+          </dl>
+          <p class="cm-go">
+            <a href={w.key === 'makers' ? join : ask(w.key)}>{w.key === 'makers' ? k.join[lang] : k.talk[lang]} {arrow}</a>
+            <a href={w.go.link ? url(lang, w.go.link) : w.go.href}>{w.go.label[lang]}</a>
+          </p>
+        </article>
+      ))}
+    </div>
+  </Sec>
+  <Sec num="C.2" name={k.waitH[lang]}>
+    <h2>{k.waitH[lang]}</h2>
+    <p>{k.waitP[lang]}</p>
+    <div class="cells three">
+      {k.wait.map((x) => (
+        <a class="cell" href={x.link ? url(lang, x.link) : x.href}>
+          <span class="label"><span class="n">{x.s[lang]}</span></span>
+          <h3>{x.t[lang]}</h3><p>{x.d[lang]}</p>
+          <span class="meta"><span></span><span class="arrow" aria-hidden="true">{arrow}</span></span>
+        </a>
+      ))}
+    </div>
+  </Sec>
+  <Sec num="C.3" name={k.howH[lang]}>
+    <h2>{k.howH[lang]}</h2>
+    <div class="cells three">{k.how.map((x, i) => <div class="cell"><span class="label"><span class="n">{i + 1}</span></span><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
+    <p style="margin-top:1.75rem">{k.agree[lang]}</p>
+  </Sec>
+  <Sec num="C.4" name={k.joinH[lang]} id="join">
+    <h2>{k.joinT[lang]}</h2>
+    <p class="lead">{k.joinP[lang]}</p>
+    <p class="note">{k.joinNote[lang]}</p>
+    <p class="actions"><a class="btn ghost" href={join}>{k.join[lang]}</a></p>
+  </Sec>
+  <Sec num="→" name={k.cta[lang]}>
+    <h2>{k.cta[lang]}</h2>
+    <p class="lead">{k.endP[lang]}</p>
+    <p class="actions"><a class="btn" href={ask()}>{k.cta[lang]}</a></p>
+  </Sec>
+</Base>
+<style>
+  .cm-who { border-top: 1px solid var(--line2); margin-top: 2rem; }
+  .cm-row { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.75rem 2rem; padding: 1.75rem 0; border-bottom: 1px solid var(--line); scroll-margin-top: 80px; }
+  .cm-row h3 { margin: 0; }
+  .cm-row .label { margin-bottom: 0.4rem; }
+  .cm-row dl { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .cm-row dt { color: var(--dim); font-size: 0.85rem; margin-bottom: 0.35rem; }
+  .cm-row dd { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .cm-row dl div:last-child dd { color: var(--ink); }
+  .cm-go { grid-column: 2; margin: 0.25rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.75rem; font-size: 0.95rem; }
+  .cm-go a:first-child { color: var(--amber); }
+  @media (max-width: 860px) {
+    .cm-row { grid-template-columns: 1fr; }
+    .cm-row dl { grid-template-columns: 1fr; gap: 1rem; }
+    .cm-go { grid-column: 1; }
+  }
+</style>

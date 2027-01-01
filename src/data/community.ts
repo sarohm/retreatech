@@ -1,0 +1,73 @@
+// Community and partnerships (/community/): an open call under the CreativeEngagers community.
+// No partners are claimed here. Projects "waiting for a partner" are Explorations from saronpaz.com, with their real status.
+type L = { en: string; he: string };
+const P = 'https://saronpaz.com/portfolio/';
+type Go = { label: L; link?: string; href?: string };
+export const community = {
+  label: { en: 'Community and partnerships', he: 'קהילה ושותפויות' } as L,
+  title: { en: 'Build it with us.', he: 'בואו לבנות איתנו.' } as L,
+  seo: {
+    en: 'An open call to hosts, educators, cities, cultural institutions, artists, makers and researchers: join the CreativeEngagers community and build experiments on people and technology together.',
+    he: 'קריאה פתוחה למארחים, אנשי חינוך, רשויות, מוסדות תרבות, אמנים, מייקרים וחוקרים: להצטרף לקהילת CreativeEngagers ולבנות יחד ניסויים על אנשים וטכנולוגיה.',
+  } as L,
+  lead: {
+    en: 'RetreaTech grows out of CreativeEngagers, a community of people from different fields who look for new links between people, material and technology. We are looking for partners who want to host, build, teach and research with us.',
+    he: 'RetreaTech צומח מתוך CreativeEngagers, קהילה של אנשים מתחומים שונים שמחפשים קשרים חדשים בין אנשים, חומר וטכנולוגיה. אנחנו מחפשים שותפים שרוצים לארח, לבנות, ללמד ולחקור יחד איתנו.',
+  } as L,
+  status: { en: 'This is an open call. Partners will be listed here once there are partnerships, and with their approval.', he: 'זו קריאה פתוחה. שמות של שותפים יופיעו כאן כשיהיו שותפויות, ובאישורם.' } as L,
+  cta: { en: 'Propose a partnership', he: 'להציע שותפות' } as L,
+  whoH: { en: 'Five ways in', he: 'חמש דרכים להיכנס' } as L,
+  offerK: { en: 'What we bring', he: 'מה אנחנו מביאים' } as L,
+  seekK: { en: 'What we are looking for', he: 'מה אנחנו מחפשים' } as L,
+  firstK: { en: 'A first step', he: 'צעד ראשון' } as L,
+  talk: { en: 'Let’s talk', he: 'בואו נדבר' } as L,
+  who: [
+    { key: 'hosts', t: { en: 'Hosts and venues', he: 'מארחים ומקומות' },
+      offer: { en: 'A workshop, a series or a retreat that arrives with its kits, its materials and its facilitation.', he: 'סדנה, סדרה או ריטריט שמגיעים עם הערכות, החומרים וההנחיה.' },
+      seek: { en: 'Places with character, in the city or out of it, where a group can work with its hands and stay late.', he: 'מקומות עם אופי, בעיר או מחוצה לה, שקבוצה יכולה לעבוד בהם עם הידיים ולהישאר עד מאוחר.' },
+      first: { en: 'One intro workshop of 4 hours at your place.', he: 'סדנת מבוא אחת של 4 שעות אצלכם.' }, go: { label: { en: 'The formats', he: 'הפורמטים' }, link: 'formats' } },
+    { key: 'educators', t: { en: 'Educators', he: 'אנשי חינוך' },
+      offer: { en: 'A way to learn about AI through building, and activities that a teaching team can run on its own.', he: 'דרך ללמוד על בינה מלאכותית דרך בנייה, ופעילויות שצוות חינוכי יכול להעביר בעצמו.' },
+      seek: { en: 'Schools, community centres and libraries that want to develop the first training with us.', he: 'בתי ספר, מתנ״סים וספריות שרוצים לפתח איתנו את ההשתלמות הראשונה.' },
+      first: { en: 'The talk on raising humans, for a teaching team or a parents’ evening.', he: 'ההרצאה על גידול בני אדם, לצוות החינוכי או לערב הורים.' }, go: { label: { en: 'The talk', he: 'להרצאה' }, link: 'talks/raising-humans' } },
+    { key: 'cities', t: { en: 'Cities and cultural institutions', he: 'רשויות ומוסדות תרבות' },
+      offer: { en: 'Experience with works in public space, and prototypes that can be tried on site with residents.', he: 'ניסיון בעבודות במרחב הציבורי, ואבות טיפוס שאפשר לנסות במקום עצמו, עם התושבים.' },
+      seek: { en: 'A square, a lobby, a museum or a festival that is ready to begin with something temporary.', he: 'כיכר, לובי, מוזיאון או פסטיבל שמוכנים להתחיל במשהו זמני.' },
+      first: { en: 'A walk together through the place, and one question worth testing there.', he: 'סיור משותף במקום, ושאלה אחת ששווה לבדוק בו.' }, go: { label: { en: 'The talk', he: 'להרצאה' }, link: 'talks/public-space' } },
+    { key: 'makers', t: { en: 'Artists and makers', he: 'אמנים ומייקרים' },
+      offer: { en: 'A place on the community’s map, among people working on nearby ideas, and a lab to try things in.', he: 'מקום על המפה של הקהילה, ליד אנשים שעובדים על רעיונות קרובים, ומעבדה לנסות בה דברים.' },
+      seek: { en: 'People from music, theatre, movement, craft, code and electronics who want to make a work with an entity.', he: 'אנשי מוזיקה, תיאטרון, תנועה, מלאכה, קוד ואלקטרוניקה שרוצים ליצור עבודה עם ישות.' },
+      first: { en: 'Join the community with a project you made, or one you imagine.', he: 'להצטרף לקהילה עם פרויקט שעשיתם, או כזה שאתם מדמיינים.' }, go: { label: { en: 'Open challenges', he: 'אתגרים פתוחים' }, link: 'challenges' } },
+    { key: 'researchers', t: { en: 'Researchers', he: 'חוקרים' },
+      offer: { en: 'A field where people build an entity and live with it, with defined experiments and working instruments.', he: 'שדה שבו אנשים בונים ישות וחיים איתה, עם ניסויים מוגדרים וכלים עובדים.' },
+      seek: { en: 'Labs and researchers in interaction, education, creativity and social robotics.', he: 'מעבדות וחוקרים באינטראקציה, חינוך, יצירתיות ורובוטיקה חברתית.' },
+      first: { en: 'One shared question, tested within a single workshop.', he: 'שאלה משותפת אחת, שנבדקת בסדנה אחת.' }, go: { label: { en: 'Research collaborations', he: 'שיתופי פעולה מחקריים' }, link: 'collaborate' } },
+  ] as { key: string; t: L; offer: L; seek: L; first: L; go: Go }[],
+  waitH: { en: 'Waiting for a partner', he: 'מחכים לשותפים' } as L,
+  waitP: { en: 'Projects and formats that need a place, a team or an institution to take the next step.', he: 'פרויקטים ופורמטים שצריכים מקום, צוות או מוסד כדי לעשות את הצעד הבא.' } as L,
+  wait: [
+    { t: { en: 'TimeFrame', he: 'TimeFrame' }, s: { en: 'Working prototype', he: 'אב טיפוס עובד' }, d: { en: 'A public clock whose digits are videos made by the community. Looking for an institution to run it on six physical screens.', he: 'שעון ציבורי שהספרות שלו הן סרטונים של הקהילה. מחפש מוסד שיפעיל אותו על שישה מסכים פיזיים.' }, href: `${P}timeframe/` },
+    { t: { en: 'TouchDown', he: 'TouchDown' }, s: { en: 'Developed proposal', he: 'הצעה מפותחת' }, d: { en: 'A semester-long Mars mission for schools. Looking for a science museum and a first class for one remote mission on a tabletop.', he: 'משימה למאדים לאורך סמסטר, לבתי ספר. מחפש מוזיאון מדע וכיתה ראשונה למשימה אחת מרחוק, על משטח שולחני.' }, href: `${P}touchdown/` },
+    { t: { en: 'FlashLight', he: 'FlashLight' }, s: { en: 'Concept', he: 'קונספט' }, d: { en: 'A removable layer of light for an existing playground. Looking for a municipality with one playground to start from.', he: 'שכבת אור נשלפת לגן שעשועים קיים. מחפש רשות עם גן שעשועים אחד להתחיל בו.' }, href: `${P}flashlight/` },
+    { t: { en: 'Street lab', he: 'מעבדת רחוב' }, s: { en: 'Format in development', he: 'פורמט בפיתוח' }, d: { en: 'Three hours in a public place: observe, build a model and try it there. Looking for a first street.', he: 'שלוש שעות במקום ציבורי: מתבוננים, בונים דגם ומנסים אותו בשטח. מחפש רחוב ראשון.' }, link: 'talks/public-space' },
+    { t: { en: 'The family game', he: 'המשחק של המשפחה' }, s: { en: 'Format in development', he: 'פורמט בפיתוח' }, d: { en: 'Every family invents a game with a button, light and sound. Looking for a community centre or a library.', he: 'כל משפחה ממציאה משחק עם כפתור, אור וצליל. מחפש מתנ״ס או ספרייה.' }, link: 'talks/raising-humans' },
+    { t: { en: 'Training for education teams', he: 'השתלמות לצוות חינוכי' }, s: { en: 'Format in development', he: 'פורמט בפיתוח' }, d: { en: 'A team builds a game and plans one classroom activity. Looking for a school to develop it with.', he: 'צוות בונה משחק ומתכנן פעילות אחת לכיתה. מחפש בית ספר לפתח אותה איתו.' }, link: 'talks/raising-humans' },
+  ] as { t: L; s: L; d: L; link?: string; href?: string }[],
+  howH: { en: 'How a partnership begins', he: 'איך שותפות מתחילה' } as L,
+  how: [
+    { t: { en: 'A conversation', he: 'שיחה' }, d: { en: 'What interests you, what you have, and what is missing.', he: 'מה מעניין אתכם, מה כבר יש לכם ומה חסר.' } },
+    { t: { en: 'One small experiment', he: 'ניסוי אחד קטן' }, d: { en: 'Something that can be run soon, with a question we both want answered.', he: 'משהו שאפשר להריץ בקרוב, עם שאלה ששני הצדדים רוצים לענות עליה.' } },
+    { t: { en: 'A decision together', he: 'החלטה משותפת' }, d: { en: 'We look at what happened and decide whether to continue, to change or to stop.', he: 'מסתכלים על מה שקרה ומחליטים אם להמשיך, לשנות או לעצור.' } },
+  ],
+  agree: { en: 'Before we begin, we agree in writing on budget, credit, documentation and what happens to whatever is made.', he: 'לפני שמתחילים מסכמים בכתב על תקציב, קרדיט, תיעוד ומה קורה עם מה שנוצר.' } as L,
+  joinH: { en: 'The community', he: 'הקהילה' } as L,
+  joinT: { en: 'You join with a project.', he: 'מצטרפים עם פרויקט.' } as L,
+  joinP: {
+    en: 'It can be something you already made, or something you imagine and have not made yet. Either way it becomes a work on the CreativeEngagers map, near the ideas it touches, so others can find you. Every project is read before it appears, and your name is shown only if you choose.',
+    he: 'זה יכול להיות משהו שכבר עשיתם, או משהו שאתם מדמיינים ועוד לא עשיתם. כך או כך הוא הופך לעבודה על המפה של CreativeEngagers, ליד הרעיונות שהוא נוגע בהם, כדי שאחרים ימצאו אתכם. כל פרויקט נקרא לפני שהוא מופיע, והשם שלכם מוצג רק אם תבחרו.',
+  } as L,
+  join: { en: 'Join the community', he: 'להצטרפות לקהילה' } as L,
+  joinNote: { en: 'The community’s site is in English.', he: 'האתר של הקהילה באנגלית.' } as L,
+  endP: { en: 'Tell us who you are, what you would like to try, and where.', he: 'ספרו לנו מי אתם, מה הייתם רוצים לנסות ואיפה.' } as L,
+  prefill: { en: 'Partnership', he: 'שותפות' } as L,
+};
