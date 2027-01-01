@@ -26,13 +26,13 @@ export const openspace = {
   built: [
     { t: { en: 'Klara, BackOffice (Klarna, 2017)', he: 'קלרה, BackOffice (Klarna, 2017)' }, d: { en: 'A robot that joined daily office life. In a makeathon, the employees built new features for it, made for their own workplace.', he: 'רובוט שהצטרף לחיי היום־יום במשרד. במייקתון העובדים בנו לו יכולות חדשות, שמתאימות למקום העבודה שלהם.' }, link: 'lab/klara' },
     { t: { en: 'Dusty, mondayMakers (monday.com)', he: 'Dusty, mondayMakers (monday.com)' }, d: { en: 'An office robot that greets guests, celebrates birthdays and plays.', he: 'רובוט משרדי שמקבל אורחים, חוגג ימי הולדת ומשחק.' } },
-    { t: { en: 'FocusTime, LightHouse, TimeLine, RoboGong, mondayMakers', he: 'FocusTime, LightHouse, TimeLine, RoboGong, mondayMakers' }, d: { en: 'Desk and office entities that turn company culture into everyday moments and real-time data.', he: 'ישויות לשולחן ולמשרד, שהופכות את תרבות החברה לרגעים יומיומיים ולנתונים בזמן אמת.' }, href: 'https://saronpaz.com/portfolio/mondaymakers/' },
+    { t: { en: 'mFocus, LightHouse, TimeLine, RoboGong, mondayMakers', he: 'mFocus, LightHouse, TimeLine, RoboGong, mondayMakers' }, d: { en: 'Desk and office entities that turn company culture into everyday moments and real-time data.', he: 'ישויות לשולחן ולמשרד, שהופכות את תרבות החברה לרגעים יומיומיים ולנתונים בזמן אמת.' }, href: 'https://saronpaz.com/portfolio/mondaymakers/' },
     { t: { en: 'MakeLab Abuja and Accra', he: 'MakeLab אבוג׳ה ואקרה' }, d: { en: 'Innovation centres built from empty halls and handed to the local teams who still run them. In one bootcamp, 28 fellows went from a drawing to a working prototype.', he: 'מרכזי חדשנות שנבנו מאולמות ריקים ונמסרו לצוותים המקומיים, שמפעילים אותם עד היום. בבוטקמפ אחד 28 משתתפים עברו משרטוט לאב־טיפוס עובד.' }, href: 'https://saronpaz.com/portfolio/makelab-global-network/' },
   ] as Item[],
   videos: [
     { id: '4_8x-MhT5Mc', en: 'BackOffice · Klara', he: 'BackOffice · קלרה', year: 2017 },
     { id: 'Mp_LGW0bY9E', en: 'mondayMakers · intro', he: 'mondayMakers · היכרות', year: '\u20662024–2026\u2069' },
-    { id: '_vPXTlkKew0', en: 'FocusTime', he: 'FocusTime', year: '\u20662024–2026\u2069' },
+    { id: '_vPXTlkKew0', en: 'mFocus', he: 'mFocus', year: '\u20662024–2026\u2069' },
     { id: '8inHYPOb-6o', en: 'LightHouse', he: 'LightHouse', year: '\u20662024–2026\u2069' },
     { id: 'IlOCu9bHONE', en: 'TimeLine', he: 'TimeLine', year: '\u20662024–2026\u2069' },
     { id: '7nq-DRixfrg', en: 'RoboGong', he: 'RoboGong', year: '\u20662024–2026\u2069' },

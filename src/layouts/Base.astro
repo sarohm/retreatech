@@ -17,8 +17,8 @@ import Analytics from '../components/Analytics.astro';
 import site from '../data/site.json';
 import { t, url, asset, num, type Lang } from '../lib/i18n';
 
-interface Props { lang: Lang; page: string; path?: string; closing?: boolean; seo?: { title: string; description: string }; schema?: Record<string, unknown>[] }
-const { lang, page, path = '', closing = true, seo: seoOverride, schema = [] } = Astro.props;
+interface Props { lang: Lang; page: string; path?: string; closing?: boolean; image?: string; seo?: { title: string; description: string }; schema?: Record<string, unknown>[] }
+const { lang, page, path = '', closing = true, image, seo: seoOverride, schema = [] } = Astro.props;
 const c = t(lang);
 const seo = seoOverride ?? (c.seo as Record<string, { title: string; description: string }>)[page];
 const brand = 'RetreaTech';
@@ -28,7 +28,7 @@ const nav = Object.entries(c.ui.nav) as [string, string][];
 const active = (key: string) => (page === key || (key === 'formats' && ['intro', 'series', 'retreat', 'organisations'].includes(page)) ? 'page' : undefined);
 const canonical = new URL(url(lang, path), Astro.site).href;
 const home = new URL(url('en'), Astro.site).href;
-const ogImage = new URL(asset(lang === 'he' ? 'og/og-he.png' : 'og/og-en.png'), Astro.site).href;
+const ogImage = new URL(asset(image ?? (lang === 'he' ? 'og/og-he.png' : 'og/og-en.png')), Astro.site).href;
 // Structured data (schema.org): who runs the site, plus anything the page adds (e.g. a Service on format pages).
 const ld = {
   '@context': 'https://schema.org',
@@ -83,7 +83,7 @@ const ld = {
       <div class="wrap">
         <a class="brand" href={url(lang)}><Entity small /><span class="brand-text"><b>{brand}</b><small>{c.siteName}</small></span></a>
         <nav class="nav" aria-label="Main">
-          {nav.map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}><span class="n">{num(key)}</span>{label}</a>)}
+          {nav.filter(([key]) => key !== 'faq').map(([key, label]) => <a href={url(lang, key)} aria-current={active(key)}><span class="n">{num(key)}</span>{label}</a>)}
         </nav>
         <a class="lang-switch" href={url(other, path)} hreflang={other} lang={other} title={c.ui.switchTitle}>{c.ui.switchLabel}</a>
         <details class="menu">

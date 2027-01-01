@@ -1,0 +1,92 @@
+---
+// One live talk.
+import Base from '../../../layouts/Base.astro';
+import Sec from '../../../components/Sec.astro';
+import Table from '../../../components/Table.astro';
+import Video from '../../../components/Video.astro';
+import { talks, ui } from '../../../data/talks';
+import { url, asset, num, langFrom } from '../../../lib/i18n';
+export function getStaticPaths() {
+  return [undefined, 'he'].flatMap((lang) => talks.map((x) => ({ params: { lang, talk: x.key } })));
+}
+const lang = langFrom(Astro.params.lang);
+const i = talks.findIndex((x) => x.key === Astro.params.talk);
+const x = talks[i];
+const next = talks[(i + 1) % talks.length];
+const n = `${num('talks')}.${i + 1}`;
+const he = lang === 'he';
+const book = `${url(lang, 'contact')}?talk=${x.key}#book`;
+const path = `talks/${x.key}`;
+const service = { '@type': 'Service', name: x.title[lang], serviceType: ui.seoTitle[lang], description: x.seo[lang], url: new URL(url(lang, path), Astro.site).href, provider: { '@id': `${new URL(url('en'), Astro.site).href}#org` } };
+---
+<Base lang={lang} page="talks" path={path} seo={{ title: x.title[lang], description: x.seo[lang] }} image={`og/talk-${x.key}.jpg`} schema={[service]} closing={false}>
+  <Sec num={n} name={ui.label[lang]} head>
+    <a class="label" href={url(lang, 'talks')}><span class="n">{he ? '→' : '←'}</span>{ui.all[lang]}</a>
+    <h1>{x.title[lang]}</h1>
+    <p class="lead">{x.question[lang]}</p>
+    <p class="actions"><a class="btn" href={book}>{ui.book[lang]}</a></p>
+    <div class:list={['tk-hero', { contain: x.fit }]}><img src={asset(x.image)} alt={x.alt[lang]} decoding="async" /></div>
+  </Sec>
+  <Sec num={`${n}.1`} name={ui.stageH[lang]}>
+    <h2>{ui.stageH[lang]}</h2>
+    <p class="lead">{x.stage[lang]}</p>
+    <div class="cells three">
+      <div class="cell"><h3>{ui.demoH[lang]}</h3><p>{x.demo[lang]}</p></div>
+      <div class="cell"><h3>{ui.forWho[lang]}</h3><p>{x.who[lang]}</p></div>
+      <div class="cell"><h3>{ui.homeH[lang]}</h3><p>{x.home[lang]}</p></div>
+    </div>
+  </Sec>
+  <Sec num={`${n}.2`} name={ui.runH[lang]}>
+    <h2>{ui.runH[lang]}</h2>
+    <div class="tk-run" style={`--on-screen: '${ui.runHead[lang][2]}: '`}><Table head={ui.runHead[lang]} rows={x.run.map((r) => [`\u2066${r.time}\u2069`, r.stage[lang], r.screen[lang]])} /></div>
+    <p class="note">{ui.lengths.map((l) => `${l.t[lang]}: ${l.d[lang]}`).join(' ')}</p>
+  </Sec>
+  <Sec num={`${n}.3`} name={ui.worksH[lang]}>
+    <h2>{ui.worksH[lang]}</h2>
+    <div class="video-grid">{x.videos.map((v) => <Video video={v} lang={lang} />)}</div>
+    <p class="tk-links">{x.links.map((l) => <a href={l.link ? url(lang, l.link) : l.href}>{l.label[lang]}</a>)}</p>
+  </Sec>
+  <Sec num={`${n}.4`} name={ui.followH[lang]}>
+    <h2>{ui.followH[lang]}</h2>
+    <p>{ui.followP[lang]}</p>
+    <div class="cells three">
+      {x.follow.map((f) => (
+        <div class="cell">
+          <h3>{f.name[lang]}</h3>
+          <p class="tk-facts">{f.facts[lang]}</p>
+          <p>{f.text[lang]}</p>
+          <span class="meta">{f.link ? <a href={url(lang, f.link)}>{ui.details[lang]}</a> : <span class="tk-dev">{ui.dev[lang]}</span>}</span>
+        </div>
+      ))}
+    </div>
+  </Sec>
+  <Sec num={`${n}.5`} name={ui.hostH[lang]}>
+    <h2>{ui.hostH[lang]}</h2>
+    <p><b>{ui.hostThis[lang]}:</b> {x.host[lang]}</p>
+    <ul class="facts">{ui.hostAll[lang].map((h) => <li>{h}</li>)}</ul>
+    <p class="note">{ui.hostNote[lang]}</p>
+  </Sec>
+  <Sec num="→" name={ui.bookH[lang]}>
+    <h2>{ui.bookH[lang]}</h2>
+    <p class="lead">{ui.bookP[lang]}</p>
+    <p class="actions"><a class="btn" href={book}>{ui.book[lang]}</a><a class="btn ghost" href={url(lang, `talks/${next.key}`)}>{next.title[lang]} {he ? '←' : '→'}</a></p>
+  </Sec>
+</Base>
+<style>
+  .tk-hero { margin-top: 2.5rem; border: 1px solid var(--line); background: #000; }
+  .tk-hero img { width: 100%; max-height: 520px; object-fit: cover; }
+  .tk-hero.contain { background: #fff; }
+  .tk-hero.contain img { object-fit: contain; padding: 1.5rem; }
+  .tk-facts { font: 400 0.8rem var(--mono) !important; color: var(--ink) !important; }
+  .tk-dev { color: var(--amber); }
+  .tk-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 1.75rem; }
+  .tk-run :global(td:first-child) { white-space: nowrap; font-family: var(--mono); color: var(--amber); }
+  .tk-run :global(td:nth-child(2)) { color: var(--ink); min-width: 15rem; }
+  .tk-run :global(td:nth-child(3)) { min-width: 11rem; }
+  @media (max-width: 700px) {
+    .tk-run :global(thead) { display: none; }
+    .tk-run :global(tr) { display: grid; gap: 0.35rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+    .tk-run :global(td) { border: 0; padding: 0 !important; }
+    .tk-run :global(td:nth-child(3))::before { content: var(--on-screen); color: var(--dim); }
+  }
+</style>

@@ -7,6 +7,7 @@ const lang = langFrom(Astro.params.lang);
 const c = t(lang);
 import Form from '../../components/Form.astro';
 import site from '../../data/site.json';
+import { talks, ui } from '../../data/talks';
 ---
 <Base lang={lang} page="contact" path="contact" closing={false}>
   <Sec num={num('contact')} name={c.ui.nav.contact} head>
@@ -16,6 +17,13 @@ import site from '../../data/site.json';
   </Sec>
   <section class="sec"><div class="wrap forms-grid">
     <Form lang={lang} kind="registration" />
-    <Form lang={lang} kind="organisations" />
+    <div id="book" style="scroll-margin-top:80px" data-talks={JSON.stringify(Object.fromEntries(talks.map((x) => [x.key, `${ui.prefill[lang]}: ${x.title[lang]}`])))}><Form lang={lang} kind="organisations" /></div>
   </div></section>
 </Base>
+<script>
+  // Coming from a talk page (?talk=...): the talk is already written in the message.
+  const book = document.querySelector<HTMLElement>('#book')!;
+  const talk = JSON.parse(book.dataset.talks!)[new URLSearchParams(location.search).get('talk') || ''];
+  const message = book.querySelector<HTMLTextAreaElement>('textarea[name=message]')!;
+  if (talk && !message.value) message.value = talk + '\n';
+</script>

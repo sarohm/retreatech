@@ -32,8 +32,9 @@ export function asset(path: string) {
 }
 
 /** Section numbers follow the main navigation order. */
-export const navOrder = ['idea', 'method', 'formats', 'research', 'lab', 'about', 'pricing', 'faq', 'contact'];
+export const navOrder = ['idea', 'method', 'formats', 'talks', 'research', 'lab', 'about', 'pricing', 'contact'];
 export function num(key: string) {
+  if (key === 'faq') return '?'; // in the footer and the phone menu, not in the top bar
   const i = navOrder.indexOf(key);
   return i < 0 ? '00' : String(i + 1).padStart(2, '0');
 }

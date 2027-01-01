@@ -1,0 +1,63 @@
+---
+// Live talks: four cards, lengths, what hosts need, the speaker.
+import Base from '../../../layouts/Base.astro';
+import Sec from '../../../components/Sec.astro';
+import { talks, ui } from '../../../data/talks';
+import { url, asset, num, langFrom, getStaticPaths as paths } from '../../../lib/i18n';
+export function getStaticPaths() { return paths(); }
+const lang = langFrom(Astro.params.lang);
+const n = num('talks');
+---
+<Base lang={lang} page="talks" path="talks" seo={{ title: ui.seoTitle[lang], description: ui.seo[lang] }} closing={false}>
+  <Sec num={n} name={ui.label[lang]} head>
+    <h1>{ui.title[lang]}</h1>
+    <p class="lead">{ui.lead[lang]}</p>
+    <p>{ui.me[lang]}</p>
+  </Sec>
+  <Sec num={`${n}.0`} name={ui.four[lang]}>
+    <h2>{ui.four[lang]}</h2>
+    <div class="cells two">
+      {talks.map((x, i) => (
+        <a class="cell tk-card" href={url(lang, `talks/${x.key}`)}>
+          <span class:list={['tk-cover', { contain: x.fit }]}><img src={asset(x.image)} alt="" loading="lazy" decoding="async" /></span>
+          <span class="label"><span class="n">{n}.{i + 1}</span></span>
+          <h3>{x.title[lang]}</h3>
+          <p class="tk-hook">{x.hook[lang]}</p>
+          <p><span class="tk-k">{ui.forWho[lang]}:</span> {x.who[lang]}</p>
+          <span class="meta"><span></span><span class="arrow" aria-hidden="true">{lang === 'he' ? '←' : '→'}</span></span>
+        </a>
+      ))}
+    </div>
+  </Sec>
+  <Sec num={`${n}.5`} name={ui.lengthH[lang]}>
+    <h2>{ui.lengthH[lang]}</h2>
+    <div class="cells two">{ui.lengths.map((x) => <div class="cell"><h3>{x.t[lang]}</h3><p>{x.d[lang]}</p></div>)}</div>
+    <p style="margin-top:1.5rem"><a href={url(lang, 'pricing')}>{ui.price[lang]}</a></p>
+  </Sec>
+  <Sec num={`${n}.6`} name={ui.hostH[lang]}>
+    <h2>{ui.hostH[lang]}</h2>
+    <ul class="facts">{ui.hostAll[lang].map((x) => <li>{x}</li>)}</ul>
+    <p class="note">{ui.hostNote[lang]}</p>
+  </Sec>
+  <Sec num={`${n}.7`} name={ui.meH[lang]}>
+    <h2>{ui.meH[lang]}</h2>
+    <p>{ui.bio[lang]}</p>
+    <p><a href={url(lang, 'about')}>{ui.aboutLink[lang]}</a></p>
+  </Sec>
+  <Sec num="→" name={ui.bookH[lang]}>
+    <h2>{ui.bookH[lang]}</h2>
+    <p class="lead">{ui.bookP[lang]}</p>
+    <p class="actions"><a class="btn" href={`${url(lang, 'contact')}#book`}>{ui.bookH[lang]}</a></p>
+  </Sec>
+</Base>
+<style>
+  .tk-card { gap: 0.7rem; }
+  .tk-cover { display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--line); margin-bottom: 0.75rem; }
+  .tk-cover img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.85) brightness(0.8); transition: filter 0.4s ease, transform 0.6s ease; }
+  .tk-cover.contain { background: #fff; }
+  .tk-cover.contain img { object-fit: contain; padding: 3%; filter: none; }
+  .tk-card:hover .tk-cover img { filter: none; transform: scale(1.02); }
+  .tk-card .label { margin: 0; }
+  .tk-card .tk-hook { color: var(--ink); font-size: 1.1rem; font-weight: 300; }
+  .tk-k { color: var(--dim); }
+</style>

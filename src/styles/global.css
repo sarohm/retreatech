@@ -86,7 +86,7 @@ html[lang='he'] .lang-switch { font-family: var(--mono); }
 .menu summary::-webkit-details-marker { display: none; }
 .menu nav { position: absolute; inset-inline: 0; top: 57px; background: var(--bg); border-bottom: 1px solid var(--line2); display: grid; }
 .menu nav a { text-decoration: none; padding: 0.9rem var(--pad); border-top: 1px solid var(--line); display: flex; gap: 0.75rem; }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .nav { display: none; }
   .menu { display: block; }
   .site-header .lang-switch { margin-inline-start: auto; }
